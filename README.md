@@ -83,6 +83,49 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 
 [![bink_bik_to_smk.png](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)
 
+
+# Starlight Mini — Render Times & Hardware Guide
+
+## 10-Second Clip (RTX 5090, 240 frames @ 24fps)
+
+| Scenario | Source → Output | Reported Speed | Time for 10s Clip |
+|---|---|---|---|
+| **Best case** | 480p → 960p (2×) | ~0.9–1.0 fps | **~4–4.5 min** |
+| **Animation/clean source** | 640×480 → 1440p (3×) | ~0.4–0.53 fps | **~8–10 min** |
+| **Typical HD** | 1080p → 4K (2×) | ~0.1–0.175 fps | **~23–40 min** |
+| **Heavy/worst case** | 1080p → 4K (2×), complex motion | ~0.1 fps | **~40 min** |
+
+**Notes:**
+- All figures are for the **RTX 5090 32GB** — the fastest consumer card for this workload.
+- The 1080p→4K range (0.1–0.175 fps) reflects the spread across user reports; 0.1 fps is the conservative figure, 0.175 fps the optimistic one.
+- A 4090 is ~12–15% slower than these numbers, so add roughly 15% if testing on one.
+- Topaz officially warns renders can take "hours to multiple days" for longer clips — a 10-second test is the sane way to benchmark before committing.
+
+**Practical takeaway:** test with a 10-second clip at your *actual* target resolution. If you're feeding it 1080p and doubling to 4K, budget **~30–40 minutes per 10 seconds** and plan accordingly.
+
+---
+
+## 10-Minute Video (RTX 5090, 14,400 frames @ 24fps)
+
+| Scenario | Measured Speed (RTX 5090) | Estimated Time for 10-Minute Video |
+|---|---|---|
+| **Low-resolution animation** (640×480, 3× magnification) | ~0.53 fps | **~7.5 hours** |
+| **1080p source** (2× magnification) | ~0.1–0.175 fps | **~22.8–40 hours** |
+
+**Key data source:** In user tests, the RTX 5090 renders 1080p 2× magnification at only about 0.175 fps, roughly 12–15% faster than the RTX 4090. Another user directly reported 1080p 2× magnification only achieves 0.1 fps. Additionally, reports of rendering a 20-second clip taking 2–3 hours also align with the order of magnitude above.
+
+---
+
+## "Best Graphics Card" Assessment
+
+For Starlight Mini, the conclusion is very clear: **the RTX 5090 32GB is the best choice for consumer/prosumer users, and there is no "next tier" option worth the extra expense.**
+
+- **RTX 5090 vs RTX 4090:** The 5090 is approximately **12–15% faster**, with limited improvement, but it is indeed the fastest consumer-grade card.
+- **RTX 5090 vs RTX PRO 6000 (96GB):** Professional-grade cards show almost no advantage. Topaz official unofficial testing showed that the RTX PRO 6000 renders a 10-second clip in 31 minutes, while the 5090 takes 37 minutes — a difference of only **6 minutes**. Other users have observed that Starlight Mini's VRAM usage never exceeds 30GB, so the 5090's 32GB is basically sufficient, and the extra VRAM on professional cards goes to waste.
+- **Puget Systems' professional testing** also confirms: if you don't need professional drivers or multi-GPU, **the RTX 5090's performance is comparable to the RTX PRO 6000**.
+
+**In simple terms:** don't count on the H100 or RTX PRO 6000 to save you. Their high prices don't translate into faster rendering speeds for Starlight Mini. The RTX 5090 is the current performance ceiling, but even so, for 1080p footage, a 10-minute clip basically means **rendering overnight or longer**.
+
 [![SDHD_Comparator_Async_GPU_Decode.1.png](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)
 
 [![sw_jkdf2_videos_hd_titlescreen.png](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)
