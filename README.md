@@ -161,3 +161,7 @@ The NVIDIA GeForce RTX 5090 features **32 GB of GDDR7 VRAM** on a **512-bit memo
 - **Gaming:** Handles 4K and high-refresh/8K workloads with full ray tracing and DLSS 4 without memory bottlenecks.
 - **AI & Local LLMs:** Supports larger models, longer context windows, and higher batch sizes for fine-tuning (such as 7B–30B models) or quantized 70B+ inference compared to 24 GB cards.
 - **3D & Creative Work:** Fits most complex 3D rendering scenes, heavy textures, and generative video/image pipelines in VRAM.
+
+[![starlight-mini-model.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model.png)
+
+[![starlight-mini-model-example.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model-example.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model-example.png)
