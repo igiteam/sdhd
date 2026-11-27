@@ -73,7 +73,7 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 <table>
   <tr>
     <td width="220" align="center" valign="middle">
-      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/nvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA GeForce RTX 5090">
+      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/nvidia-rtx-5090.png" width="200" alt="NVIDIA GeForce RTX 5090">
     </td>
     <td valign="middle">
       <strong>RTX 5090 — 32GB</strong><br><br>
@@ -82,7 +82,7 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
   </tr>
   <tr>
     <td width="220" align="center" valign="middle">
-      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/mainnvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA RTX PRO 6000">
+      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/nvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA RTX PRO 6000">
     </td>
     <td valign="middle">
       <strong>RTX PRO 6000 — 96GB</strong><br><br>
