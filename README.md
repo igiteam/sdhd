@@ -348,6 +348,48 @@ Noise cleanup, grain restoration and final colour correction.
 
 This is a sensible architecture. Each stage has a different responsibility.
 
+## SDHD – Video Restoration, Conversion & Production
+
+### Core Areas
+
+1. **Video restoration:** Topaz Starlight Mini, Proteus, Chronos and Nyx.
+2. **Legacy game video conversion:** BINK, Smacker (`.smk`) and `.bik` workflows.
+3. **Hardware research:** RTX 5090, RTX 4090, RTX PRO 6000 and H200 comparisons.
+4. **Production planning:** Render-time benchmarks, storage, RAM, GPU and workstation specifications.
+5. **Integration with igiteam:** A pipeline connecting original game assets, the Mac development environment and restored cinematics.
+
+### Eight-GPU Parallel Video Processing
+
+An eight-GPU server can process eight separate videos simultaneously, with one video assigned to each GPU. This is the key advantage when restoring large collections of game cinematics and video footage.
+
+The distinction:
+
+- **1 GPU:** Processes 1 video at a time.
+- **8 GPUs:** Can process 8 independent videos concurrently.
+- **Total throughput:** Potentially 8 videos in the time it takes one GPU to process one video, assuming comparable per-GPU performance and no shared-resource bottlenecks.
+
+### Example: Eight Simultaneous Restoration Jobs
+
+| GPU | Assigned workload |
+|---|---|
+| GPU 1 | Dark Forces 2 cinematics |
+| GPU 2 | Red Alert 2 cinematics |
+| GPU 3 | Project IGI cinematics |
+| GPU 4 | Hidden & Dangerous cinematics |
+| GPU 5 | Jedi Knight cinematics |
+| GPU 6 | GoldenEye cinematics |
+| GPU 7 | Medal of Honor cinematics |
+| GPU 8 | Wii cutscene restoration |
+
+### The Actual Advantage
+
+**Eight simultaneous restoration jobs instead of eight sequential jobs.**
+
+This is a completely different proposition when processing entire game libraries containing hours of footage.
+
+The goal is to maximise total restoration throughput by running independent video-processing workloads across all eight GPUs, rather than attempting to make a single video render eight times faster.
+
+Topaz must support independent concurrent processing across the GPUs. The system also needs sufficient licensing, memory, CPU capacity and storage bandwidth to keep all eight GPUs working efficiently.
 
 # Multi-GPU Server Comparison — RTX PRO 6000 vs H200
 
