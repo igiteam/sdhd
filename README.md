@@ -75,3 +75,14 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 2. **Watch Text & UI Elements:** Diffusion models can garble small text, HUD numbers, or distant flags—keep overlay/UI elements separate in game engines when possible, or mask them in post.
 3. **Disable Windows Auto-Restart:** Pause Windows Updates and sleep timers before starting 12–35 hour batch jobs.
 4. **Archive Your Local Setup:** Back up your tested **Topaz Video Pro 1.7.2 (x64)** installer alongside its downloaded `models` cache folder (`C:\ProgramData\Topaz Labs LLC\...`) and export finished game cutscenes as high-bitrate intermediate masters.
+
+
+[![BINK-RAD-TOOL-background.png](https://raw.githubusercontent.com/igiteam/sdhd/main/BINK-RAD-TOOL-background.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/BINK-RAD-TOOL-background.png)
+
+[![OPENJKF2_VIDEO_SMK_CONVERT.png](https://raw.githubusercontent.com/igiteam/sdhd/main/OPENJKF2_VIDEO_SMK_CONVERT.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/OPENJKF2_VIDEO_SMK_CONVERT.png)
+
+[![bink_bik_to_smk.png](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)
+
+[![SDHD_Comparator_Async_GPU_Decode.1.png](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)
+
+[![sw_jkdf2_videos_hd_titlescreen.png](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)
