@@ -306,8 +306,6 @@ The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. **AMD
 
 [![Computer Icon](https://wp-cdn.pugetsystems.com/2022/12/computer-icon-150x150.png)](https://wp-cdn.pugetsystems.com/2022/12/computer-icon-150x150.png)
 
-[![Talking Head Icon](https://wp-cdn.pugetsystems.com/2022/08/talking-icon-150x150.png)](https://wp-cdn.pugetsystems.com/2022/08/talking-icon-150x150.png)
-
 ---
 
 **Note on discrepancies with your earlier README data:** Puget's testing shows the RTX 5090 at **~8 sec/frame for Starlight Mini** on 1080p 2× input. That's **0.125 fps** — which sits right in the middle of the "0.1–0.175 fps" range you already have. Good, that corroborates rather than contradicts. But note Puget tested **Starlight Mini 1.6.1**, before the 1.7.0 "~2× faster on >12GB VRAM" update — so real-world 5090 performance on 1.7.0+ should be roughly **~4 sec/frame** (~0.25 fps), which is *faster* than your README's optimistic 0.175 fps figure. Worth flagging if you want the doc to stay current.
