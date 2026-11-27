@@ -478,5 +478,41 @@ Here is the reality:
 
 **Neither the H200 server nor the RTX PRO 6000 server will make Starlight Mini faster on a single video.** For single-video rendering, a single RTX 5090 or a single RTX PRO 6000 Workstation Edition performs comparably to any of these eight-GPU servers.
 
-**The H200 server costs significantly more and delivers nothing extra for this specific workload.** You would be paying a premium for memory bandwidth, NVLink, and HBM3e capacity that Starlight Mini cannot utilize.
+
+## **igiteam remastering pipeline**
+
+1. **Original game**
+
+   Extract original cinematics, FMVs, textures and audio from the source game.
+
+2. **Mac development environment**
+
+   Develop the remake, rebuild environments, implement gameplay and integrate assets.
+
+3. **SDHD restoration**
+
+   Process original video through Starlight Mini, Proteus, Chronos and Nyx.
+
+4. **Post-production**
+
+   Review the restored footage, correct colour, preserve audio and prepare final video masters.
+
+5. **Back to the remake**
+
+   Integrate the finished cinematics into the game, test playback and check synchronisation.
+
+6. **Release**
+
+   Deliver the finished remake with improved presentation and preserved original content.
+
+
+| Original material | Potential improvement |
+|---|---|
+| PS1/PS2 cinematics | AI reconstruction and 4K output |
+| PC `.smk` videos | Improved resolution and frame rate |
+| Wii cutscenes | Restoration and cleanup |
+| DVD game footage | Noise reduction and upscaling |
+| Gameplay recordings | Higher-resolution presentation |
+| Original audio | Separate restoration and synchronisation |
+
 
