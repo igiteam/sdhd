@@ -83,6 +83,9 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 
 [![bink_bik_to_smk.png](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png)
 
+[![SDHD_Comparator_Async_GPU_Decode.1.png](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)
+
+[![sw_jkdf2_videos_hd_titlescreen.png](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)
 
 # Starlight Mini — Render Times & Hardware Guide
 
@@ -126,6 +129,4 @@ For Starlight Mini, the conclusion is very clear: **the RTX 5090 32GB is the bes
 
 **In simple terms:** don't count on the H100 or RTX PRO 6000 to save you. Their high prices don't translate into faster rendering speeds for Starlight Mini. The RTX 5090 is the current performance ceiling, but even so, for 1080p footage, a 10-minute clip basically means **rendering overnight or longer**.
 
-[![SDHD_Comparator_Async_GPU_Decode.1.png](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png)
 
-[![sw_jkdf2_videos_hd_titlescreen.png](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png)
