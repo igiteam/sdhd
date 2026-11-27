@@ -72,32 +72,29 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 
 <table>
   <tr>
-    <td width="120" align="center">
-      <img src="https://images.openai.com/static-rsc-4/az_WDr4ccpaTEBMAyfZQ-Rychdr_s9nF3hVf6SldxXA2Xmwwg-mQaMCIYmo9f9CmDYo6_0-amiRdsw80Yk-wm99d73RUkm8VgJVsPkrFkjnFNnUYhOTJUDfkroiwbncr-eZW3Jo6lWF7r9c1Z-T6IRAXUCtWnWYSKJP-0kCMvqQ?purpose=inline" width="100">
+    <td width="220" align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/nvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA GeForce RTX 5090">
     </td>
-    <td>
-      **RTX 5090 — 32GB**
-
+    <td valign="middle">
+      <strong>RTX 5090 — 32GB</strong><br><br>
       Excellent single-GPU workstation foundation for your restoration workload.
     </td>
   </tr>
   <tr>
-    <td width="120" align="center">
-      <img src="https://images.openai.com/static-rsc-4/7cgHaK9MjWicoGbkPEgk-mgstVMKrCavkBH54Aao7-2PPKsIgxYuDle1wRkKoKkDH52ak-J67evNO48KVZba2IYDyIasb-l0liGqFEr77Ch69Z5nY4R7cMuBEg3K79aqgtKt3iQxCruM_F_fIi5P28k2eSDYjLigwbE0kg-q4Z4?purpose=inline" width="100">
+    <td width="220" align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/mainnvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA RTX PRO 6000">
     </td>
-    <td>
-      **RTX PRO 6000 — 96GB**
-
+    <td valign="middle">
+      <strong>RTX PRO 6000 — 96GB</strong><br><br>
       For workloads that genuinely need the additional VRAM, professional features or larger local AI models.
     </td>
   </tr>
   <tr>
-    <td width="120" align="center">
-      <img src="https://images.openai.com/static-rsc-4/jj88cNyBNHZOIshDQBZU-qRnLtvkJEUos3Gqlw1VD0q5MwJpJkWdiJreLDvByTEMTi5k91A1kP2TbabFFiCqxcHeJZVAufx0f3bnVgJiAk-Br7RPOdSCabm-4dcgRarlMfZaL_gGZJYcR9wl7JPLL-9kvOL2p1zT9Tr-pMj3IQA?purpose=inline" width="100">
+    <td width="220" align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/nvidia-8-gpu-server.png" width="200" alt="Supermicro 8-GPU AI Server">
     </td>
-    <td>
-      **8-GPU server**
-
+    <td valign="middle">
+      <strong>8-GPU server</strong><br><br>
       Only makes economic sense when you have enough independent jobs to keep multiple GPUs busy.
     </td>
   </tr>
