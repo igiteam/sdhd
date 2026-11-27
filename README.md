@@ -143,3 +143,21 @@ Starlight Mini needs **Windows + a display driver + DirectX support**. Running i
 | **Shadow PC Pro (Power)** | ✅ Native Windows 11 | RTX A4500 (20GB VRAM) | 20GB | Monthly subscription | **Not billed hourly** | **Not a 5090**; VRAM insufficient; Max 8-hour sessions (Always On extra) |
 | **Vast.ai / RunPod (Linux)** | ❌ Linux | RTX 5090 | 32GB | $0.37–$1.19/hr | Low | **Cannot run Starlight Mini GUI**, ruled out |
 
+
+
+# NVIDIA GeForce RTX 5090 — Key Specifications
+
+The NVIDIA GeForce RTX 5090 features **32 GB of GDDR7 VRAM** on a **512-bit memory bus**, delivering up to **1,792 GB/s (~1.79 TB/s)** of memory bandwidth on the Blackwell architecture.
+
+## Key Specifications
+
+- **VRAM:** 32 GB GDDR7 (512-bit bus, ~1.79 TB/s bandwidth)
+- **GPU & Cores:** Blackwell GB202, **21,760 CUDA cores**, 170 4th-gen RT cores, 680 5th-gen Tensor cores (**3,352 AI TOPS**)
+- **Clock Speeds:** 2.01 GHz base / ~2.41 GHz reference boost (higher on factory-OC partner models)
+- **Power & Interface:** **575W TDP** (1000W+ PSU recommended), PCIe 5.0 x16, DisplayPort 2.1 / HDMI 2.1, DLSS 4
+
+## What 32 GB GDDR7 Enables
+
+- **Gaming:** Handles 4K and high-refresh/8K workloads with full ray tracing and DLSS 4 without memory bottlenecks.
+- **AI & Local LLMs:** Supports larger models, longer context windows, and higher batch sizes for fine-tuning (such as 7B–30B models) or quantized 70B+ inference compared to 24 GB cards.
+- **3D & Creative Work:** Fits most complex 3D rendering scenes, heavy textures, and generative video/image pipelines in VRAM.
