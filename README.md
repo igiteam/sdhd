@@ -69,6 +69,40 @@ Starlight Mini scales primarily with **NVIDIA Tensor Core throughput** and **VRA
 
 ---
 
+## **2. My biggest hardware recommendation**
+
+I agree with your conclusion about the RTX 5090, but I'd make one important distinction.
+
+<div align="center">
+
+![NVIDIA GeForce RTX 5090 32GB Founder Edition Graphic Card](https://images.openai.com/static-rsc-4/az_WDr4ccpaTEBMAyfZQ-Rychdr_s9nF3hVf6SldxXA2Xmwwg-mQaMCIYmo9f9CmDYo6_0-amiRdsw80Yk-wm99d73RUkm8VgJVsPkrFkjnFNnUYhOTJUDfkroiwbncr-eZW3Jo6lWF7r9c1Z-T6IRAXUCtWnWYSKJP-0kCMvqQ?purpose=inline)
+
+**RTX 5090 — 32GB**
+
+Excellent single-GPU workstation foundation for your restoration workload.
+
+</div>
+
+<div align="center">
+
+![NVIDIA RTX PRO 6000 Blackwell Workstation Edition](https://images.openai.com/static-rsc-4/7cgHaK9MjWicoGbkPEgk-mgstVMKrCavkBH54Aao7-2PPKsIgxYuDle1wRkKoKkDH52ak-J67evNO48KVZba2IYDyIasb-l0liGqFEr77Ch69Z5nY4R7cMuBEg3K79aqgtKt3iQxCruM_F_fIi5P28k2eSDYjLigwbE0kg-q4Z4?purpose=inline)
+
+**RTX PRO 6000 — 96GB**
+
+For workloads that genuinely need the additional VRAM, professional features or larger local AI models.
+
+</div>
+
+<div align="center">
+
+![Supermicro 8U 8-GPU AI Server SYS-821GE-TNHR](https://images.openai.com/static-rsc-4/jj88cNyBNHZOIshDQBZU-qRnLtvkJEUos3Gqlw1VD0q5MwJpJkWdiJreLDvByTEMTi5k91A1kP2TbabFFiCqxcHeJZVAufx0f3bnVgJiAk-Br7RPOdSCabm-4dcgRarlMfZaL_gGZJYcR9wl7JPLL-9kvOL2p1zT9Tr-pMj3IQA?purpose=inline)
+
+**8-GPU server**
+
+Only makes economic sense when you have enough independent jobs to keep multiple GPUs busy.
+
+</div>
+
 ## 4. Practical Tips Before Starting Long Renders
 
 1. **Always 2× First, Scale to 4K Second:** Feed `640×300` or `720×576` sources into **Starlight Mini** at `2×` (`1080p` / `720p` class), then run **Proteus** + **Chronos Fast** + **Nyx** in a second pass.
