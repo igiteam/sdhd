@@ -285,9 +285,6 @@ The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. **AMD
 
 ## Images
 
-[![Topaz Video Performance Series: Starlight Model Performance on Consumer GPUs](https://wp-cdn.pugetsystems.com/2026/09/FeartureImage-Article-TopazVideoPerformance_Starlight.png)](https://wp-cdn.pugetsystems.com/2026/09/FeartureImage-Article-TopazVideoPerformance_Starlight.png)
-
-[![Topaz For Web User Video Enhancement Interface](https://wp-cdn.pugetsystems.com/2026/09/Screenshot-2026-09-03-142417.png)](https://wp-cdn.pugetsystems.com/2026/09/Screenshot-2026-09-03-142417.png)
 
 [![Starlight Video Clip](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)
 
