@@ -283,7 +283,11 @@ The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. **AMD
 
 **AMD RX 9070 XT** is technically compatible with Precise 2.5 only, and performance is too low to recommend. NVIDIA with ≥16GB is better for all Starlight variants plus Topaz's classical GAN models.
 
-## Images
+
+| # | Full Official Name | VRAM | RunPod Price | Notes |
+|---|---|---|---|---|
+| 1 | **NVIDIA RTX PRO 6000 Blackwell Server Edition** | **96GB** | **$2.69/hr** | The "best" card on the list. Server-grade Blackwell. Fastest for Starlight Mini, but 96GB goes unused (model never exceeds ~30GB). |
+| 2 | **NVIDIA GeForce RTX 5090** | **32GB** | **$1.39/hr** | Consumer flagship. ~16% slower than the PRO 6000 on Starlight Mini, but half the rental price and enough VRAM. |
 
 
 [![Starlight Video Clip](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)
