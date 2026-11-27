@@ -130,3 +130,16 @@ For Starlight Mini, the conclusion is very clear: **the RTX 5090 32GB is the bes
 **In simple terms:** don't count on the H100 or RTX PRO 6000 to save you. Their high prices don't translate into faster rendering speeds for Starlight Mini. The RTX 5090 is the current performance ceiling, but even so, for 1080p footage, a 10-minute clip basically means **rendering overnight or longer**.
 
 
+# Windows Cloud Host Rental — Starlight Mini Reality Check
+
+Starlight Mini needs **Windows + a display driver + DirectX support**. Running it on cloud Windows VMs is itself a major minefield: Topaz officially does not support VM licensing, and users have reported that even with an H100 on Azure Windows VMs, the GPU is not recognized at all because H100 lacks Windows display drivers.
+
+## Windows Cloud Host Rental Cost Comparison (RTX 5090 level)
+
+| Provider / Solution | Windows Support | Graphics Card Model | VRAM | Price (USD) | Price per Hour | Key Limitations |
+|---|---|---|---|---|---|---|
+| **HOSTKEY** | Virtual server (Windows optional) | RTX 5090 | 32GB | €449/month (≈$0.624/hr) | **~$0.62/hr** | Actual hourly availability uncertain; server-grade environment, may also have driver issues |
+| **LowEndTalk listing (LA)** | Windows VPS | RTX 5090 | Not specified | $300/month | **~$0.41/hr** | Forum listing, reliability unknown, no formal SLA |
+| **Shadow PC Pro (Power)** | ✅ Native Windows 11 | RTX A4500 (20GB VRAM) | 20GB | Monthly subscription | **Not billed hourly** | **Not a 5090**; VRAM insufficient; Max 8-hour sessions (Always On extra) |
+| **Vast.ai / RunPod (Linux)** | ❌ Linux | RTX 5090 | 32GB | $0.37–$1.19/hr | Low | **Cannot run Starlight Mini GUI**, ruled out |
+
