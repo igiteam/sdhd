@@ -165,3 +165,154 @@ The NVIDIA GeForce RTX 5090 features **32 GB of GDDR7 VRAM** on a **512-bit memo
 [![starlight-mini-model.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model.png)
 
 [![starlight-mini-model-example.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model-example.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-model-example.png)
+
+
+I've read the Puget Systems article. Here's the cleaned-up version, stripped of ads, navigation, Disqus, and tracking junk, keeping the hardware testing data and image links stacked vertically as you asked.
+
+---
+
+# Best Consumer GPUs for Topaz's Starlight Models (Puget Systems)
+
+## Introduction
+
+Enhancing video footage can be hardware-intensive, especially with AI models. Some models are cloud-only because their requirements exceed even high-end desktops. Topaz Video is available via web and desktop app, with proprietary AI models. Some are "precise" (improve specific aspects without altering pixels), others are "creative"/generative diffusion models like Starlight, which reconstruct each frame while maintaining temporal consistency.
+
+Each Starlight variant targets specific enhancement types, and access depends on local vs. remote processing. Topaz's web platform offers some Starlight models plus the more complex Astra set, but processing is cloud-only, costs credits, and limits models/codecs. High-end workstations can run Topaz Video locally via NeuroServer to process all Starlight variants without cloud costs. No public benchmark existed for current-gen GPU performance on these models locally, so Puget conducted their own tests.
+
+## Testing Methodology
+
+All testing was manual in **Topaz Video version 1.6.1**. Scope: Starlight Mini, Starlight Sharp, Starlight Fast 2, Starlight Precise 2.5. (Starlight Precise 2.6 was not available during testing; now in v1.7.)
+
+Source clip: **1920×1080, H.264 8-bit 4:2:0 AVC, .mp4, 23.976 FPS, 10 seconds runtime.** For each variant, **60 frames (~2.5 seconds)** were processed rather than the full 10 seconds to keep testing manageable. All clips upscaled **2×** (max output 4K/3840×2160).
+
+Five back-to-back exports per card to capture variance. Total Processing Time (TPT) extracted from Topaz log files, averaged across five runs, divided by 60 frames = **seconds per frame (SPF)**. SPF chosen over FPS because even the fastest model takes >1 second per frame.
+
+TPT reflects only actual processing work — **not** model loading, NeuroServer optimization, or export. Real-world usage takes longer.
+
+| Source Video Format | Frames Processed | Upscale Settings | Starlight Variant | # of Processing Runs | SPF Calculation |
+|---|---|---|---|---|---|
+| 1920×1080 8bit 4:2:0, 23.976 FPS | 60 Frames (2.5 seconds) | 2x | Mini / Fast 2 (Local) / Sharp / Precise 2.5 | 5 | Average TPT of Runs 1–5 ÷ 60 frames |
+
+Processing settings: max process 1, max memory 100%, single GPU. GPU settings optimized for single-video processing; default image sequence frame rate matched clip at 23.976 FPS. Encoding codec: **ProRes 422 LT** for all exports (to isolate processing from encoding performance). Other codecs, input resolutions, and output settings were not tested. Longer clips should scale directly with frame count.
+
+## Test Setup
+
+**Test Platform:**
+- CPU: AMD Ryzen Threadripper PRO 9965WX
+- Cooler: Asetek 836S-M1A 360mm
+- Motherboard: ASUS Pro WS WRX90E-SAGE SE (BIOS 1317)
+- RAM: 2× DDR5-6400 ECC Reg. 16GB (128GB total)
+- PSU: EVGA SuperNOVA 1600W P2
+- Storage: Samsung 980 Pro 2TB
+- OS: Windows 11 Pro 64-bit (26200)
+
+**AMD GPU:** Sapphire Nitro+ Radeon RX 9070 XT OC (Driver 26.6.4)
+
+**NVIDIA GPUs:** RTX 5090, RTX 5080, ASUS PRIME RTX 5070 Ti OC, RTX 5070, PNY RTX 5060 Ti (16GB) (Driver 610.62)
+
+**Software:** Topaz Video 1.6.1
+
+The Threadripper PRO 9965WX platform was chosen after testing several CPUs; it performed **10% faster** than consumer-class models like Intel Core Ultra 7 270K Plus and AMD Ryzen 9 9950X3D. Consumer CPUs are acceptable (Topaz Video is mainly GPU-intensive), but Threadripper eliminates bottlenecks and provides extra PCIe bandwidth. Workstation-class Threadripper PRO chosen over standard Threadripper for additional PCIe bandwidth to test 1–4 GPU scaling (upcoming article). Intel Arc B580 excluded (incompatible with all these models). Drivers were latest at testing start; newer versions may change results.
+
+## Starlight Consumer GPU Performance Analysis
+
+Each variant serves a specific purpose — some optimize speed, others detail recovery. Workflows may use one variant or a combination.
+
+### Starlight Mini
+
+Designed to restore heavily degraded footage (film, archival). **NVIDIA only.**
+
+| GPU | Seconds per Frame (SPF) | Relative Performance |
+|---|---|---|
+| **RTX 5090** | **~8 sec** | **Fastest** (baseline) |
+| RTX 5080 | ~13 sec | ~60% slower than 5090 |
+| RTX 5070 Ti | ~14.3 sec | ~10% slower than 5080 |
+| RTX 5070 | ~20 sec | Much slower |
+| RTX 5060 Ti (16GB) | ~27 sec | ~26% slower than 5070 |
+
+For archival restoration without strict time constraints, a slower budget GPU is viable. Faster cards matter for longer clips or larger volumes.
+
+### Starlight Sharp
+
+Enhances low-resolution footage, specializes in recovering fine facial features and small distant faces. **NVIDIA only; requires ≥16GB VRAM** (RTX 5070 excluded).
+
+| GPU | Seconds per Frame (SPF) | Relative Performance |
+|---|---|---|
+| **RTX 5090** | **~1 sec** | **Fastest** (baseline) |
+| RTX 5080 | <3 sec | Near-identical to 5070 Ti |
+| RTX 5070 Ti | <3 sec | Near-identical to 5080 |
+| RTX 5060 Ti (16GB) | ~5 sec | Slowest |
+
+For Starlight Sharp, the **RTX 5070 Ti offers the best cost-to-performance ratio**; the 5090 suits multi-variant workflows or high volume.
+
+### Starlight Fast 2 (Local)
+
+Works with higher-quality footage, optimized for speed on consumer NVIDIA GPUs. **NVIDIA only; requires ≥16GB VRAM** (RTX 5070 excluded).
+
+| GPU | Seconds per Frame (SPF) | Relative Performance |
+|---|---|---|
+| **RTX 5090** | **~1 sec** | **Fastest** (>10× faster than others) |
+| RTX 5060 Ti (16GB) | ~14–16 sec | Edges out RTX 5080 |
+| RTX 5070 Ti | ~14–16 sec | — |
+| RTX 5080 | ~14–16 sec | — |
+
+The 5060 Ti edging out the 5080 suggests a **memory bottleneck**: the faster 5080 is more affected by VRAM constraints relative to its compute potential. All current-gen consumer cards cap at 16GB, so >16GB behavior is untested. The 5090 is the clear choice for best performance (>10× faster, far eclipsing its price).
+
+### Starlight Precise 2.5
+
+Works best with high-quality video, **not** well-suited for heavily degraded footage. Designed to improve AI-generated content with a soft/plastic/artificial look. **Only model supporting AMD.**
+
+| GPU | Seconds per Frame (SPF) | Relative Performance |
+|---|---|---|
+| **RTX 5090** | **~5 sec** | **Fastest** (baseline) |
+| RTX 5080 | ~6.85 sec | 37% slower than 5090 |
+| RTX 5070 Ti | ~8.2 sec | ~20% gap vs 5080 |
+| RTX 5070 | ~14 sec | Substantially slower |
+| RTX 5060 Ti (16GB) | ~16.8 sec | 20% slower than 5070 |
+| AMD RX 9070 XT | ~54 sec | >3× slower than slowest NVIDIA |
+
+The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. **AMD not recommended** — NVIDIA delivers much better performance and compatibility across all variants (assuming VRAM requirements met).
+
+## Which GPU Is Best for Topaz Video's Starlight?
+
+**RTX 5090** is the clear choice for single consumer GPU maximizing performance across all Starlight variants — but it's expensive. For full flexibility across all variants on a budget, the pool narrows to **RTX 5080, 5070 Ti, and 5060 Ti (16GB)**. The **5080** maximizes performance in that group; the **5070 Ti** is often very close for budget-constrained users.
+
+**RTX 5060 Ti (16GB)** is most affordable but has extremely long processing times — only for non-time-constrained users with short clips. The 16GB version is hard to find; the 8GB version is insufficient for most models.
+
+**RTX 5070's 12GB VRAM** only supports Starlight Mini and Precise 2.5 — poor fit for all variants.
+
+**AMD RX 9070 XT** is technically compatible with Precise 2.5 only, and performance is too low to recommend. NVIDIA with ≥16GB is better for all Starlight variants plus Topaz's classical GAN models.
+
+## Images
+
+[![Topaz Video Performance Series: Starlight Model Performance on Consumer GPUs](https://wp-cdn.pugetsystems.com/2026/09/FeartureImage-Article-TopazVideoPerformance_Starlight.png)](https://wp-cdn.pugetsystems.com/2026/09/FeartureImage-Article-TopazVideoPerformance_Starlight.png)
+
+[![Topaz For Web User Video Enhancement Interface](https://wp-cdn.pugetsystems.com/2026/09/Screenshot-2026-09-03-142417.png)](https://wp-cdn.pugetsystems.com/2026/09/Screenshot-2026-09-03-142417.png)
+
+[![Starlight Video Clip](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)](https://wp-cdn.pugetsystems.com/2026/09/Starlight-Video-Clip-1024x575.png)
+
+[![Topaz Video Starlight Screenshot](https://wp-cdn.pugetsystems.com/2026/09/Topaz-Video-Starlight-Screenshot-1024x558.png)](https://wp-cdn.pugetsystems.com/2026/09/Topaz-Video-Starlight-Screenshot-1024x558.png)
+
+[![Processing Settings](https://wp-cdn.pugetsystems.com/2026/09/Settings-1-of-3.png)](https://wp-cdn.pugetsystems.com/2026/09/Settings-1-of-3.png)
+
+[![GPU Settings](https://wp-cdn.pugetsystems.com/2026/09/Settings-2-of-3.png)](https://wp-cdn.pugetsystems.com/2026/09/Settings-2-of-3.png)
+
+[![Default Export Settings](https://wp-cdn.pugetsystems.com/2026/09/Settings-3-of-3.png)](https://wp-cdn.pugetsystems.com/2026/09/Settings-3-of-3.png)
+
+[![Consumer Starlight Mini Score](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightMini_Score_Topaz161_v04-978x1024.png)](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightMini_Score_Topaz161_v04-978x1024.png)
+
+[![Consumer Starlight Sharp Score](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightSharp_Score_Topaz161_v03-978x1024.png)](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightSharp_Score_Topaz161_v03-978x1024.png)
+
+[![Consumer Starlight Fast 2 Score](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightFast2_Score_Topaz161_v03-978x1024.png)](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightFast2_Score_Topaz161_v03-978x1024.png)
+
+[![Consumer Starlight Precise 2.5 Score](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightPrecise25_Score_Topaz161_v03-978x1024.png)](https://wp-cdn.pugetsystems.com/2026/09/Consumer_StarlightPrecise25_Score_Topaz161_v03-978x1024.png)
+
+[![Computer Icon](https://wp-cdn.pugetsystems.com/2022/12/computer-icon-150x150.png)](https://wp-cdn.pugetsystems.com/2022/12/computer-icon-150x150.png)
+
+[![Talking Head Icon](https://wp-cdn.pugetsystems.com/2022/08/talking-icon-150x150.png)](https://wp-cdn.pugetsystems.com/2022/08/talking-icon-150x150.png)
+
+---
+
+**Note on discrepancies with your earlier README data:** Puget's testing shows the RTX 5090 at **~8 sec/frame for Starlight Mini** on 1080p 2× input. That's **0.125 fps** — which sits right in the middle of the "0.1–0.175 fps" range you already have. Good, that corroborates rather than contradicts. But note Puget tested **Starlight Mini 1.6.1**, before the 1.7.0 "~2× faster on >12GB VRAM" update — so real-world 5090 performance on 1.7.0+ should be roughly **~4 sec/frame** (~0.25 fps), which is *faster* than your README's optimistic 0.175 fps figure. Worth flagging if you want the doc to stay current.
+
+Want me to merge this cleaned Puget section into the README as a "Third-Party Benchmark (Puget Systems)" section, with a note about the 1.6.1 vs 1.7.0 version difference?
