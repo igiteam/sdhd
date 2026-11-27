@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale</title>
+
+    <link rel="icon" href="https://cdn.ofpigi.com/rtx/images/prosub_astra-favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="https://cdn.ofpigi.com/rtx/images/prosub_astra-favicon.png" sizes="180x180">
+    <link rel="icon" type="image/png" href="https://cdn.ofpigi.com/rtx/images/prosub_astra-favicon.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="https://cdn.ofpigi.com/rtx/images/prosub_astra-favicon.png" sizes="512x512">
+    <meta itemprop="name" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta property="og:title" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta property="og:type" content="website">
+    <meta name="twitter:title" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            user-select: none;
+        }
+
+        body {
+            background-color: #0f0f10;
+            overflow-x: hidden;
+        }
+
+        /* Custom scrollbar for filmstrip */
+        .filmstrip-container {
+            scrollbar-width: thin;
+            scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+            overflow-y: hidden;
+            cursor: grab;
+        }
+
+        .filmstrip-container:active {
+            cursor: grabbing;
+        }
+
+        .filmstrip-container::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .filmstrip-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .filmstrip-container::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* Filmstrip frame styles */
+        .filmstrip-frame {
+            transition: all 0.15s ease;
+            cursor: pointer;
+            position: relative;
+            flex-shrink: 0;
+            border: 2px solid transparent;
+        }
+
+        .filmstrip-frame:hover {
+            transform: scaleY(1.08);
+            filter: brightness(1.1);
+            border-color: rgba(59, 130, 246, 0.6);
+            z-index: 10;
+        }
+
+        .filmstrip-frame.active-frame {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+            transform: scaleY(1.02);
+        }
+
+        /* Range slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.12);
+            height: 4px;
+            border-radius: 10px;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+            box-shadow: 0 0 8px #3b82f6;
+            border: 2px solid white;
+        }
+
+        /* Collapsible panel animations */
+        .panel-content {
+            max-height: 550px;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
+        }
+
+        .panel-content.collapsed {
+            max-height: 0 !important;
+            padding-top: 0 !important;
+            padding-bottom: 0 !important;
+            margin-top: 0 !important;
+            opacity: 0;
+        }
+
+        .chevron-icon {
+            transition: transform 0.25s ease;
+        }
+
+        .chevron-icon.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* Video container */
+        .video-wrapper {
+            background: radial-gradient(circle at 20% 30%, rgba(10, 10, 15, 0.9), #050508);
+        }
+
+        /* Prevent layout shift */
+        .filmstrip-frame img {
+            display: block;
+            background: #1a1a1e;
+        }
+
+        select option {
+            background-color: #18181b;
+            color: #ffffff;
+        }
+
+        /* Real-time CSS filter preview driven by sidebar controls */
+        #videoPlayer.mode-precise {
+            filter: contrast(1.06) saturate(1.05) brightness(1.02);
+        }
+        #videoPlayer.mode-creative {
+            filter: contrast(1.16) saturate(1.22) brightness(1.04);
+        }
+        #videoPlayer.denoise-nyx {
+            filter: contrast(1.08) saturate(1.06) brightness(1.02);
+        }
+    </style>
+</head>
+
+<body class="text-white font-sans antialiased">
+
+    <div class="min-h-screen flex flex-col md:flex-row bg-[#0f0f10]">
+
+        <!-- ================= SIDEBAR (Left Panel - Collapsible Sections) ================= -->
+        <aside class="w-full md:w-[380px] border-r border-white/10 bg-black/30 backdrop-blur-xl p-6 flex flex-col gap-5 overflow-y-auto md:max-h-screen shrink-0">
+
+            <!-- Logo -->
+            <div class="flex items-center justify-between mb-1">
+                <div class="flex items-center gap-3 text-3xl font-semibold tracking-tight">
+                    <div class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl">
+                        ✦
+                    </div>
+                    <span class="text-white/90">Astra</span>
+                </div>
+                <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-1 rounded-full font-medium">
+                    DF2: Jedi Knight
+                </span>
+            </div>
+
+            <!-- ENHANCE Section (Collapsible) -->
+            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="enhancePanel">
+                    <h2 class="text-xl font-semibold">Enhance</h2>
+                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
+                </div>
+                <div id="enhancePanel" class="panel-content p-5 pt-0 space-y-5">
+                    <div class="flex rounded-2xl overflow-hidden border border-white/10 mt-2">
+                        <button id="preciseBtn" class="flex-1 py-3 bg-white/15 text-white font-medium transition-all">Precise</button>
+                        <button id="creativeBtn" class="flex-1 py-3 bg-transparent text-white/70 font-medium transition-all">Creative</button>
+                    </div>
+                    <p id="modeDescription" class="text-sm text-white/60 leading-relaxed">
+                        Precise mode retains the mid-late 90s live-action character of the original 640×300 .smk cutscenes while sharpening details.
+                    </p>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2 text-sm text-white/80">
+                            <i class="fas fa-microchip text-xs text-blue-400"></i> <span>Primary Upscale Model</span>
+                        </div>
+                        <select id="modelSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-white/90 text-sm">
+                            <option value="Starlight Mini" selected>Topaz Starlight Mini (Generative AI)</option>
+                            <option value="Starlight Precise 2.5">Starlight Precise 2.5</option>
+                            <option value="Starlight Creative 1.8">Starlight Creative 1.8</option>
+                            <option value="Proteus Fine Tune">Proteus Fine Tune v4</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2.5">
+                        <div class="flex items-center gap-2 text-sm text-white/80">
+                            <i class="fas fa-sparkles text-xs text-blue-400"></i> <span>Secondary Denoise Pass</span>
+                        </div>
+                        <select id="denoiseSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-white/90 text-sm">
+                            <option value="Nyx" selected>Topaz Nyx (Denoise Pass)</option>
+                            <option value="Nyx Fast">Nyx Fast</option>
+                            <option value="Off">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-sm text-white/80">Include Dark Side cutscenes</span>
+                        <div id="toggleAllScenes" class="w-14 h-8 rounded-full bg-blue-500 relative cursor-pointer transition-all duration-200">
+                            <div class="absolute top-1 w-6 h-6 bg-white rounded-full shadow-md transition-all duration-200" style="right: 4px; left: auto;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPSCALE Section (Collapsible) -->
+            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="upscalePanel">
+                    <h2 class="text-xl font-semibold">Upscale</h2>
+                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
+                </div>
+                <div id="upscalePanel" class="panel-content p-5 pt-0 space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between text-sm text-white/80">
+                            <span>Output resolution</span>
+                            <span class="text-xs text-white/40">Source: 640 × 300 (.smk)</span>
+                        </div>
+                        <select id="resolutionSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-sm">
+                            <option value="1080p" selected>1080p (1920 × 1080)</option>
+                            <option value="2K">2K (2560 × 1440)</option>
+                            <option value="4K">4K (3840 × 2160)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frame interpolation (Collapsible) -->
+            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
+                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="interpolationPanel">
+                    <h2 class="text-xl font-semibold">Frame interpolation</h2>
+                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
+                </div>
+                <div id="interpolationPanel" class="panel-content p-5 pt-0 space-y-4">
+                    <p class="text-sm text-white/60">2× frame rate doubling (15 fps → 30 fps) via Topaz Chronos Fast.</p>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs text-white/70">
+                            <span>Interpolation model:</span>
+                            <span class="text-blue-400 font-medium">Chronos Fast (2×)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-white/70">15 fps → 30 fps</span>
+                            <div class="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
+                                <div class="w-full h-full bg-blue-500 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto space-y-3 pt-4 text-xs text-white/40 text-center border-t border-white/10">
+                <p>~35 hrs render • Starlight Mini + Chronos Fast + Nyx</p>
+                <p class="flex justify-center gap-4">
+                    <button id="loadNewVideoBtn" class="hover:text-white/80 transition cursor-pointer">
+                        <i class="fas fa-folder-open mr-1"></i>Load local video
+                    </button>
+                    <button id="resetDemoBtn" class="hover:text-white/80 transition cursor-pointer">
+                        <i class="fas fa-rotate-left mr-1"></i>Reset DF2 preview
+                    </button>
+                </p>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT ================= -->
+        <main class="flex-1 flex flex-col p-5 md:p-7 overflow-hidden">
+
+            <!-- Video Preview Panel -->
+            <div class="video-wrapper rounded-3xl border border-white/10 bg-black/40 backdrop-blur-sm overflow-hidden w-full flex flex-col">
+                <div class="relative aspect-video bg-black/90 flex items-center justify-center overflow-hidden">
+                    <!-- HTML5 Video Player (active when user loads a video file) -->
+                    <video id="videoPlayer" class="w-full h-full object-contain mode-precise hidden" playsinline preload="auto"></video>
+
+                    <!-- Default Astra Canvas Stage (renders animated Dark Forces 2: Jedi Knight 1080p Upscale showcase by default) -->
+                    <canvas id="defaultStageCanvas" width="1280" height="720" class="w-full h-full object-contain"></canvas>
+
+                    <!-- Top-left floating badge -->
+                    <div class="absolute top-3 left-3 flex items-center gap-2 bg-black/65 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/85 pointer-events-none">
+                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                        <span id="stageSourceBadge">Starlight Mini 1080p • 30fps (Chronos Fast + Nyx)</span>
+                    </div>
+
+                    <!-- Top-right quick load button -->
+                    <div class="absolute top-3 right-3 flex items-center gap-2">
+                        <label for="videoUploadInput" class="px-3.5 py-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 rounded-full text-xs font-medium cursor-pointer transition flex items-center gap-1.5">
+                            <i class="fas fa-upload text-blue-400"></i>
+                            <span>Import video</span>
+                        </label>
+                        <input id="videoUploadInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
+                    </div>
+                </div>
+
+                <!-- iOS Style Filmstrip (full video thumbnails scrollable) -->
+                <div class="px-4 pt-3 pb-2 border-t border-white/10">
+                    <div class="flex justify-between items-center mb-2 px-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-medium text-white/60 tracking-wide">
+                                <i class="far fa-images mr-1"></i> FILMSTRIP
+                            </span>
+                            <span id="activeSceneLabel" class="text-[11px] text-blue-400 font-medium">
+                                Scene 01 — Valley of the Jedi (Light Side)
+                            </span>
+                        </div>
+                        <span id="frameCountBadge" class="text-[11px] bg-white/10 px-2 py-0.5 rounded-full">24 frames</span>
+                    </div>
+
+                    <!-- Scrollable filmstrip container with grab scroll -->
+                    <div id="filmstripContainer" class="filmstrip-container flex gap-2 pb-3 pt-1" style="cursor: grab; overflow-x: auto;">
+                    </div>
+
+                    <!-- Timeline scrubber -->
+                    <div class="mt-2 flex items-center gap-3">
+                        <button id="playPauseBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
+                            <i class="fas fa-pause text-sm"></i>
+                        </button>
+                        <div class="flex-1 relative">
+                            <input type="range" id="timelineSlider" class="w-full" min="0" max="100" value="0" step="0.01">
+                            <div class="flex justify-between text-[11px] text-white/40 mt-1">
+                                <span id="currentTimeDisplay">00:00</span>
+                                <span id="durationDisplay">42:18</span>
+                            </div>
+                        </div>
+                        <div class="text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap">
+                            <i class="fas fa-magic text-blue-400 mr-1"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Status indicators -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
+                    <i class="fas fa-wand-magic text-blue-400 text-sm"></i>
+                    <div><span class="font-semibold">Model:</span> <span id="enhanceModeIndicator">Starlight Mini (Precise)</span></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
+                    <i class="fas fa-expand-alt text-blue-400 text-sm"></i>
+                    <div><span class="font-semibold">Upscale:</span> <span id="upscaleIndicator">640×300 → 1080p</span></div>
+                </div>
+                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
+                    <i class="fas fa-film text-blue-400 text-sm"></i>
+                    <div><span class="font-semibold">Pass 2:</span> <span id="globalEffectSpan">Chronos Fast 30fps + Nyx</span></div>
+                </div>
+            </div>
+
+            <!-- Project Notes / Creator Log Card -->
+            <div class="mt-4 rounded-2xl bg-white/5 border border-white/10 p-4 md:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-sm font-semibold text-white/95">Star Wars Jedi Knight: Dark Forces II — All Cutscenes (1080p AI Upscale)</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                        <span class="bg-white/10 text-white/80 px-2.5 py-0.5 rounded-full">640×300 15fps .smk → 1080p 30fps</span>
+                        <span class="bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full">~35 hrs render</span>
+                    </div>
+                </div>
+                <p class="text-xs md:text-sm text-white/75 leading-relaxed">
+                    So, it took some 35 hours of processing on a fairly high end machine, but here's my upscale of all the cutscenes from <span class="text-white font-medium">Dark Forces 2: Jedi Knight</span> in 1080p. The original <span class="text-white/90 font-mono">640×300 15 fps .smk</span> video files were upscaled using <span class="text-blue-300">Topaz Video AI</span> using the new <span class="text-blue-300">Starlight Mini</span> generative AI model. Secondary processing using Topaz again, this time doubling the frame rate with <span class="text-blue-300">Chronos Fast</span> and denoising with <span class="text-blue-300">Nyx</span>. The Dark Side alternate cutscenes are at the end.
+                </p>
+                <p class="text-xs md:text-sm text-white/65 leading-relaxed border-t border-white/10 pt-2.5">
+                    I'm pretty happy with the results, they look much better and I think faithfully retain the mid-late 90s cheesiness of the originals. This isn't perfect though - the tech is still a work in progress. Still a bit of a milestone I think though.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            // ---------- DOM Elements ----------
+            const video = document.getElementById('videoPlayer');
+            const defaultCanvas = document.getElementById('defaultStageCanvas');
+            const defaultCtx = defaultCanvas.getContext('2d');
+            const fileInput = document.getElementById('videoUploadInput');
+            const playPauseBtn = document.getElementById('playPauseBtn');
+            const timelineSlider = document.getElementById('timelineSlider');
+            const currentTimeSpan = document.getElementById('currentTimeDisplay');
+            const durationSpan = document.getElementById('durationDisplay');
+            const filmstripContainer = document.getElementById('filmstripContainer');
+            const frameCountBadge = document.getElementById('frameCountBadge');
+            const activeSceneLabel = document.getElementById('activeSceneLabel');
+            const stageSourceBadge = document.getElementById('stageSourceBadge');
+
+            // Sidebar controls
+            const preciseBtn = document.getElementById('preciseBtn');
+            const creativeBtn = document.getElementById('creativeBtn');
+            const modeDescription = document.getElementById('modeDescription');
+            const enhanceModeIndicator = document.getElementById('enhanceModeIndicator');
+            const modelSelect = document.getElementById('modelSelect');
+            const denoiseSelect = document.getElementById('denoiseSelect');
+            const resolutionSelect = document.getElementById('resolutionSelect');
+            const upscaleIndicator = document.getElementById('upscaleIndicator');
+            const globalToggle = document.getElementById('toggleAllScenes');
+            const globalEffectSpan = document.getElementById('globalEffectSpan');
+            const pipelineBadge = document.getElementById('pipelineBadge');
+            const loadNewVideoBtn = document.getElementById('loadNewVideoBtn');
+            const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+            // State
+            let usingCustomVideo = false;
+            let currentMode = 'Precise';
+            let includeDarkSide = true;
+            let isPlaying = true;
+            let animationId = null;
+            let currentFilmstripFrames = [];
+
+            // Default showcase timeline state (42m 18s total cutscene reel)
+            const DEFAULT_DURATION = 42 * 60 + 18; // 2538 seconds
+            let demoCurrentTime = 0;
+            let lastRafTime = performance.now();
+
+            const df2Cutscenes = [
+                { title: "01. Nar Shaddaa Cantina — Kyle & 8t88", side: "Light", palette: ["#0c192c", "#1d4ed8", "#38bdf8"] },
+                { title: "02. Jerec's Vengeance — Sulon Homestead", side: "Light", palette: ["#1c1917", "#b45309", "#f59e0b"] },
+                { title: "03. Morgan Katarn's Holodisc & Lightsaber", side: "Light", palette: ["#052e16", "#15803d", "#4ade80"] },
+                { title: "04. Baron's Hed — Yun & Sariss Confrontation", side: "Light", palette: ["#1e1b4b", "#4338ca", "#818cf8"] },
+                { title: "05. Fuel Station Launch — Pursuit of Jerec", side: "Light", palette: ["#172554", "#2563eb", "#93c5fd"] },
+                { title: "06. Falling Tower — Boc Destroys the Map", side: "Light", palette: ["#27150c", "#c2410c", "#fb923c"] },
+                { title: "07. Valley of the Jedi — Maw Duel", side: "Light", palette: ["#1f1218", "#be123c", "#fda4af"] },
+                { title: "08. Light Side Ending — Valley Liberated", side: "Light", palette: ["#082f49", "#0284c7", "#7dd3fc"] },
+                { title: "09. [DARK SIDE] Yun Spared / Path Turns", side: "Dark", palette: ["#18080c", "#991b1b", "#f87171"] },
+                { title: "10. [DARK SIDE] Jan Ors Refusal on Sulon", side: "Dark", palette: ["#1a090d", "#b91c1c", "#ef4444"] },
+                { title: "11. [DARK SIDE] Defeating Jerec in the Valley", side: "Dark", palette: ["#23070b", "#dc2626", "#fca5a5"] },
+                { title: "12. [DARK SIDE] Emperor Kyle Katarn Ending", side: "Dark", palette: ["#140508", "#7f1d1d", "#f87171"] }
+            ];
+
+            // Collapsible panels logic
+            function initCollapsiblePanels() {
+                const headers = document.querySelectorAll('[data-panel]');
+                headers.forEach(header => {
+                    header.addEventListener('click', () => {
+                        const panelId = header.getAttribute('data-panel');
+                        const panel = document.getElementById(panelId);
+                        const chevron = header.querySelector('.chevron-icon');
+                        if (panel.classList.contains('collapsed')) {
+                            panel.classList.remove('collapsed');
+                            chevron.classList.remove('rotated');
+                        } else {
+                            panel.classList.add('collapsed');
+                            chevron.classList.add('rotated');
+                        }
+                    });
+                });
+                document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('collapsed'));
+            }
+            initCollapsiblePanels();
+
+            // Update indicators
+            function syncSidebarIndicators() {
+                const res = resolutionSelect.value;
+                upscaleIndicator.innerText = `640×300 → ${res}`;
+
+                const model = modelSelect.value;
+                enhanceModeIndicator.innerText = `${model} (${currentMode})`;
+
+                const denoise = denoiseSelect.value;
+                globalEffectSpan.innerText = denoise === 'Off'
+                    ? 'Chronos Fast 30fps'
+                    : `Chronos Fast 30fps + ${denoise}`;
+                pipelineBadge.innerText = denoise === 'Off'
+                    ? `${model}`
+                    : `${model} + ${denoise}`;
+
+                stageSourceBadge.innerText = `${model} ${res} • 30fps (Chronos Fast${denoise !== 'Off' ? ' + ' + denoise : ''})`;
+
+                if (usingCustomVideo) {
+                    video.classList.toggle('mode-precise', currentMode === 'Precise');
+                    video.classList.toggle('mode-creative', currentMode === 'Creative');
+                }
+            }
+
+            resolutionSelect.addEventListener('change', syncSidebarIndicators);
+            modelSelect.addEventListener('change', syncSidebarIndicators);
+            denoiseSelect.addEventListener('change', syncSidebarIndicators);
+
+            // Enhance mode handler
+            function setMode(mode) {
+                currentMode = mode;
+                if (mode === 'Precise') {
+                    modeDescription.innerText = 'Precise mode retains the mid-late 90s live-action character of the original 640×300 .smk cutscenes while sharpening details.';
+                    preciseBtn.classList.add('bg-white/15', 'text-white');
+                    preciseBtn.classList.remove('bg-transparent', 'text-white/70');
+                    creativeBtn.classList.add('bg-transparent', 'text-white/70');
+                    creativeBtn.classList.remove('bg-white/15', 'text-white');
+                } else {
+                    modeDescription.innerText = 'Creative mode applies stronger generative detail synthesis to 90s FMV textures and lighting.';
+                    creativeBtn.classList.add('bg-white/15', 'text-white');
+                    creativeBtn.classList.remove('bg-transparent', 'text-white/70');
+                    preciseBtn.classList.add('bg-transparent', 'text-white/70');
+                    preciseBtn.classList.remove('bg-white/15', 'text-white');
+                }
+                syncSidebarIndicators();
+            }
+            preciseBtn?.addEventListener('click', () => setMode('Precise'));
+            creativeBtn?.addEventListener('click', () => setMode('Creative'));
+
+            // Toggle Dark Side cutscenes inclusion
+            function updateToggleUI() {
+                const knob = globalToggle.querySelector('div');
+                if (includeDarkSide) {
+                    globalToggle.classList.add('bg-blue-500');
+                    globalToggle.classList.remove('bg-white/20');
+                    knob.style.right = '4px';
+                    knob.style.left = 'auto';
+                } else {
+                    globalToggle.classList.add('bg-white/20');
+                    globalToggle.classList.remove('bg-blue-500');
+                    knob.style.right = 'auto';
+                    knob.style.left = '4px';
+                }
+                if (!usingCustomVideo) {
+                    buildDefaultDemoFilmstrip();
+                }
+            }
+            globalToggle?.addEventListener('click', () => {
+                includeDarkSide = !includeDarkSide;
+                updateToggleUI();
+            });
+
+            // Format seconds to mm:ss
+            function formatTime(seconds) {
+                if (isNaN(seconds) || !isFinite(seconds)) return "00:00";
+                const mins = Math.floor(seconds / 60);
+                const secs = Math.floor(seconds % 60);
+                return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }
+
+            // Render a stylized Dark Forces 2 FMV frame onto a canvas (for stage & filmstrip)
+            function drawDf2Frame(ctx, w, h, scene, timeSec, isThumb = false) {
+                const [c0, c1, c2] = scene.palette;
+                const grad = ctx.createLinearGradient(0, 0, w, h);
+                grad.addColorStop(0, c0);
+                grad.addColorStop(0.55, c1);
+                grad.addColorStop(1, '#07070a');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Subtle 90s FMV anamorphic letterbox glow & lightsaber beam
+                const pulse = 0.5 + 0.5 * Math.sin(timeSec * 3.2);
+                ctx.save();
+                ctx.strokeStyle = c2;
+                ctx.shadowColor = c2;
+                ctx.shadowBlur = isThumb ? 6 : 24;
+                ctx.lineWidth = isThumb ? 2 : 5;
+                ctx.beginPath();
+                const x1 = w * 0.22 + Math.sin(timeSec * 0.9) * (w * 0.04);
+                const y1 = h * 0.72;
+                const x2 = w * 0.62 + Math.cos(timeSec * 1.1) * (w * 0.05);
+                const y2 = h * 0.28;
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+
+                // Core white saber blade
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = isThumb ? 0.8 : 2;
+                ctx.stroke();
+                ctx.restore();
+
+                // Subtle 640x300 -> 1080p split comparison guide line in main view
+                if (!isThumb) {
+                    const splitX = w * (0.5 + 0.18 * Math.sin(timeSec * 0.35));
+                    // Left side subtle 90s scanlines representing 640x300 .smk source
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+                    for (let y = 0; y < h; y += 4) {
+                        ctx.fillRect(0, y, splitX, 1.5);
+                    }
+
+                    // Divider line
+                    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+                    ctx.lineWidth = 1.5;
+                    ctx.beginPath();
+                    ctx.moveTo(splitX, 0);
+                    ctx.lineTo(splitX, h);
+                    ctx.stroke();
+
+                    // Labels on stage
+                    ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif';
+                    ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                    ctx.fillText('ORIGINAL .SMK (640×300 • 15fps)', 24, h - 24);
+
+                    ctx.fillStyle = '#93c5fd';
+                    const rightLabel = `STARLIGHT MINI (${resolutionSelect.value} • 30fps)`;
+                    const metrics = ctx.measureText(rightLabel);
+                    ctx.fillText(rightLabel, w - metrics.width - 24, h - 24);
+
+                    // Center cutscene title card
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+                    ctx.font = '600 22px ui-sans-serif, system-ui, sans-serif';
+                    ctx.fillText(scene.title, w / 2, h / 2 - 8);
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+                    ctx.font = '400 14px ui-sans-serif, system-ui, sans-serif';
+                    ctx.fillText(`Dark Forces II: Jedi Knight • ${scene.side} Side Cutscene Reel • Alpha ${ (0.85 + pulse * 0.15).toFixed(2) }`, w / 2, h / 2 + 20);
+                    ctx.textAlign = 'left';
+                }
+            }
+
+            function getActiveDefaultDuration() {
+                return includeDarkSide ? DEFAULT_DURATION : Math.floor(DEFAULT_DURATION * (8 / 12));
+            }
+
+            function getSceneForTime(sec, totalDur) {
+                const pool = includeDarkSide
+                    ? df2Cutscenes
+                    : df2Cutscenes.filter(s => s.side === "Light");
+                const idx = Math.min(pool.length - 1, Math.max(0, Math.floor((sec / Math.max(1, totalDur)) * pool.length)));
+                return { scene: pool[idx], index: idx, pool };
+            }
+
+            function buildDefaultDemoFilmstrip() {
+                const totalDur = getActiveDefaultDuration();
+                durationSpan.innerText = formatTime(totalDur);
+                if (demoCurrentTime > totalDur) demoCurrentTime = 0;
+
+                const numFrames = 24;
+                const interval = totalDur / numFrames;
+                const frames = [];
+                const thumbCanvas = document.createElement('canvas');
+                thumbCanvas.width = 120;
+                thumbCanvas.height = 68;
+                const thumbCtx = thumbCanvas.getContext('2d');
+
+                for (let i = 0; i < numFrames; i++) {
+                    const t = i * interval;
+                    const { scene } = getSceneForTime(t, totalDur);
+                    drawDf2Frame(thumbCtx, 120, 68, scene, t, true);
+                    frames.push({
+                        time: t,
+                        imgUrl: thumbCanvas.toDataURL('image/jpeg', 0.72),
+                        index: i,
+                        label: scene.title
+                    });
+                }
+                renderFilmstrip(frames);
+                updateDefaultDemoFrame(0);
+            }
+
+            function updateDefaultDemoFrame(dt) {
+                const totalDur = getActiveDefaultDuration();
+                if (isPlaying) {
+                    demoCurrentTime += dt * 12; // gentle showcase scrub speed
+                    if (demoCurrentTime >= totalDur) demoCurrentTime = 0;
+                }
+                const { scene } = getSceneForTime(demoCurrentTime, totalDur);
+                drawDf2Frame(defaultCtx, defaultCanvas.width, defaultCanvas.height, scene, performance.now() / 1000, false);
+
+                const percent = (demoCurrentTime / totalDur) * 100;
+                timelineSlider.value = percent;
+                currentTimeSpan.innerText = formatTime(demoCurrentTime);
+                activeSceneLabel.innerText = scene.title;
+
+                highlightActiveFilmstrip(demoCurrentTime);
+            }
+
+            function highlightActiveFilmstrip(currentSec) {
+                if (!currentFilmstripFrames.length) return;
+                let activeIndex = 0;
+                for (let i = 0; i < currentFilmstripFrames.length; i++) {
+                    if (currentSec >= currentFilmstripFrames[i].time) {
+                        activeIndex = i;
+                    } else {
+                        break;
+                    }
+                }
+                document.querySelectorAll('.filmstrip-frame').forEach((frame, idx) => {
+                    frame.classList.toggle('active-frame', idx === activeIndex);
+                });
+            }
+
+            // Update timeline from real <video>
+            function updateTimelineFromVideo() {
+                if (!video.duration || isNaN(video.duration)) return;
+                const percent = (video.currentTime / video.duration) * 100;
+                timelineSlider.value = percent;
+                currentTimeSpan.innerText = formatTime(video.currentTime);
+                highlightActiveFilmstrip(video.currentTime);
+            }
+
+            // Seek event
+            timelineSlider.addEventListener('input', (e) => {
+                const pct = parseFloat(e.target.value) / 100;
+                if (usingCustomVideo) {
+                    if (!video.duration) return;
+                    video.currentTime = pct * video.duration;
+                    updateTimelineFromVideo();
+                    if (isPlaying) {
+                        video.pause();
+                        isPlaying = false;
+                        playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
+                    }
+                } else {
+                    const totalDur = getActiveDefaultDuration();
+                    demoCurrentTime = pct * totalDur;
+                    updateDefaultDemoFrame(0);
+                }
+            });
+
+            // Unified RAF loop
+            function startMainLoop() {
+                if (animationId) cancelAnimationFrame(animationId);
+                lastRafTime = performance.now();
+                function loop(now) {
+                    const dt = (now - lastRafTime) / 1000;
+                    lastRafTime = now;
+                    if (usingCustomVideo) {
+                        if (video && !video.paused && video.duration) {
+                            updateTimelineFromVideo();
+                        }
+                    } else {
+                        updateDefaultDemoFrame(dt);
+                    }
+                    animationId = requestAnimationFrame(loop);
+                }
+                animationId = requestAnimationFrame(loop);
+            }
+
+            function togglePlayPause() {
+                if (usingCustomVideo) {
+                    if (!video.src || video.paused || video.ended) {
+                        video.play().catch(e => console.log("play error", e));
+                        isPlaying = true;
+                        playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
+                    } else {
+                        video.pause();
+                        isPlaying = false;
+                        playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
+                    }
+                } else {
+                    isPlaying = !isPlaying;
+                    playPauseBtn.innerHTML = isPlaying
+                        ? '<i class="fas fa-pause text-sm"></i>'
+                        : '<i class="fas fa-play text-sm ml-0.5"></i>';
+                }
+            }
+
+            playPauseBtn.addEventListener('click', togglePlayPause);
+
+            video.addEventListener('ended', () => {
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
+                updateTimelineFromVideo();
+            });
+            video.addEventListener('loadedmetadata', () => {
+                durationSpan.innerText = formatTime(video.duration);
+                timelineSlider.max = 100;
+                updateTimelineFromVideo();
+            });
+            video.addEventListener('timeupdate', updateTimelineFromVideo);
+            video.addEventListener('play', () => {
+                isPlaying = true;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
+            });
+            video.addEventListener('pause', () => {
+                isPlaying = false;
+                playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
+            });
+
+            // ---------- OPTIMIZED FILMSTRIP GENERATION ----------
+            async function generateFilmstrip(videoFile) {
+                return new Promise((resolve) => {
+                    const videoUrl = URL.createObjectURL(videoFile);
+                    const tempVideo = document.createElement('video');
+                    tempVideo.preload = 'auto';
+                    tempVideo.src = videoUrl;
+                    tempVideo.muted = true;
+
+                    tempVideo.addEventListener('loadedmetadata', async () => {
+                        const duration = tempVideo.duration;
+                        let numFrames = Math.min(28, Math.max(16, Math.floor(duration / 1.2)));
+                        if (duration < 5) numFrames = 12;
+                        const interval = duration / numFrames;
+
+                        const captureFrame = (time, idx) => {
+                            return new Promise((captureResolve) => {
+                                const captureVideo = document.createElement('video');
+                                captureVideo.preload = 'auto';
+                                captureVideo.muted = true;
+                                captureVideo.currentTime = time;
+                                captureVideo.src = videoUrl;
+                                captureVideo.crossOrigin = 'anonymous';
+
+                                const onSeeked = () => {
+                                    captureVideo.removeEventListener('seeked', onSeeked);
+                                    const canvas = document.createElement('canvas');
+                                    const ctx = canvas.getContext('2d');
+                                    canvas.width = 120;
+                                    canvas.height = 68;
+                                    ctx.drawImage(captureVideo, 0, 0, canvas.width, canvas.height);
+                                    const imgUrl = canvas.toDataURL('image/jpeg', 0.65);
+                                    captureVideo.pause();
+                                    captureVideo.removeAttribute('src');
+                                    captureVideo.load();
+                                    captureResolve({ time, imgUrl, index: idx });
+                                };
+
+                                captureVideo.addEventListener('seeked', onSeeked, { once: true });
+                                captureVideo.addEventListener('error', () => captureResolve(null));
+                                captureVideo.load();
+                            });
+                        };
+
+                        const capturePromises = [];
+                        for (let i = 0; i < numFrames; i++) {
+                            const time = Math.min(i * interval, Math.max(0, duration - 0.05));
+                            capturePromises.push(captureFrame(time, i));
+                        }
+                        const results = await Promise.all(capturePromises);
+                        const validFrames = results.filter(f => f !== null);
+                        URL.revokeObjectURL(videoUrl);
+                        tempVideo.remove();
+                        resolve(validFrames);
+                    });
+
+                    tempVideo.addEventListener('error', () => {
+                        URL.revokeObjectURL(videoUrl);
+                        resolve([]);
+                    });
+                });
+            }
+
+            // Render filmstrip in scrollable container
+            function renderFilmstrip(frames) {
+                filmstripContainer.innerHTML = '';
+                if (!frames || frames.length === 0) {
+                    filmstripContainer.innerHTML = '<div class="text-white/40 text-sm w-full text-center py-6">No preview frames available</div>';
+                    frameCountBadge.innerText = '0 frames';
+                    currentFilmstripFrames = [];
+                    return;
+                }
+
+                currentFilmstripFrames = frames;
+                frameCountBadge.innerText = `${frames.length} frames`;
+
+                frames.forEach((frame) => {
+                    const frameDiv = document.createElement('div');
+                    frameDiv.className = 'filmstrip-frame rounded-lg overflow-hidden bg-black/60';
+                    frameDiv.style.width = '96px';
+                    frameDiv.style.minWidth = '96px';
+                    if (frame.label) frameDiv.title = frame.label;
+                    frameDiv.innerHTML = `
+                        <img src="${frame.imgUrl}" class="w-full h-14 object-cover" loading="lazy" alt="frame" />
+                        <div class="text-[9px] text-center py-1 text-white/50 bg-black/40">${formatTime(frame.time)}</div>
+                    `;
+                    frameDiv.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (usingCustomVideo) {
+                            if (video.duration && frame.time <= video.duration) {
+                                video.currentTime = frame.time;
+                                updateTimelineFromVideo();
+                                if (isPlaying) {
+                                    video.pause();
+                                    isPlaying = false;
+                                    playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
+                                }
+                            }
+                        } else {
+                            demoCurrentTime = frame.time;
+                            updateDefaultDemoFrame(0);
+                        }
+                        frameDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                    });
+                    filmstripContainer.appendChild(frameDiv);
+                });
+            }
+
+            // Drag to scroll functionality
+            function makeScrollableDrag(container) {
+                let isDown = false;
+                let startX;
+                let scrollLeft;
+                container.addEventListener('mousedown', (e) => {
+                    if (e.target.closest('.filmstrip-frame')) return;
+                    isDown = true;
+                    container.style.cursor = 'grabbing';
+                    startX = e.pageX - container.offsetLeft;
+                    scrollLeft = container.scrollLeft;
+                });
+                container.addEventListener('mouseleave', () => {
+                    isDown = false;
+                    container.style.cursor = 'grab';
+                });
+                container.addEventListener('mouseup', () => {
+                    isDown = false;
+                    container.style.cursor = 'grab';
+                });
+                container.addEventListener('mousemove', (e) => {
+                    if (!isDown) return;
+                    e.preventDefault();
+                    const x = e.pageX - container.offsetLeft;
+                    const walk = (x - startX) * 1.2;
+                    container.scrollLeft = scrollLeft - walk;
+                });
+            }
+            makeScrollableDrag(filmstripContainer);
+
+            // Load user video file
+            let isLoadingVideo = false;
+            async function loadVideo(file) {
+                if (isLoadingVideo) return;
+                if (!file.type.startsWith('video/')) {
+                    alert('Please select a valid video file');
+                    return;
+                }
+                isLoadingVideo = true;
+                usingCustomVideo = true;
+
+                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+                const url = URL.createObjectURL(file);
+                video.src = url;
+                video.classList.remove('hidden');
+                defaultCanvas.classList.add('hidden');
+                activeSceneLabel.innerText = file.name;
+                syncSidebarIndicators();
+                video.load();
+
+                filmstripContainer.innerHTML = '<div class="text-white/40 text-sm w-full text-center py-6"><i class="fas fa-spinner fa-pulse mr-2"></i> Generating filmstrip...</div>';
+
+                video.addEventListener('loadedmetadata', async () => {
+                    durationSpan.innerText = formatTime(video.duration);
+                    updateTimelineFromVideo();
+                    video.play().catch(() => {});
+                    const frames = await generateFilmstrip(file);
+                    renderFilmstrip(frames);
+                    isLoadingVideo = false;
+                }, { once: true });
+
+                video.addEventListener('error', () => {
+                    isLoadingVideo = false;
+                    alert('Error loading video');
+                }, { once: true });
+            }
+
+            function resetToDefaultAstraShowcase() {
+                usingCustomVideo = false;
+                video.pause();
+                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+                video.removeAttribute('src');
+                video.classList.add('hidden');
+                defaultCanvas.classList.remove('hidden');
+                demoCurrentTime = 0;
+                isPlaying = true;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
+                syncSidebarIndicators();
+                buildDefaultDemoFilmstrip();
+            }
+
+            // Drag and drop + file upload
+            function setupUpload() {
+                const container = document.querySelector('.video-wrapper');
+                container.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    container.classList.add('ring-2', 'ring-blue-500/60');
+                });
+                container.addEventListener('dragleave', () => {
+                    container.classList.remove('ring-2', 'ring-blue-500/60');
+                });
+                container.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    container.classList.remove('ring-2', 'ring-blue-500/60');
+                    const file = e.dataTransfer.files[0];
+                    if (file && file.type.startsWith('video/')) loadVideo(file);
+                });
+                fileInput.addEventListener('change', (e) => {
+                    if (e.target.files.length) loadVideo(e.target.files[0]);
+                });
+                loadNewVideoBtn?.addEventListener('click', () => fileInput.click());
+                resetDemoBtn?.addEventListener('click', resetToDefaultAstraShowcase);
+            }
+
+            setupUpload();
+            syncSidebarIndicators();
+            buildDefaultDemoFilmstrip();
+            startMainLoop();
+
+            window.addEventListener('beforeunload', () => {
+                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+            });
+        })();
+    </script>
+</body>
+</html>
