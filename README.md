@@ -314,4 +314,134 @@ The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. **AMD
 
 **Note on discrepancies with your earlier README data:** Puget's testing shows the RTX 5090 at **~8 sec/frame for Starlight Mini** on 1080p 2× input. That's **0.125 fps** — which sits right in the middle of the "0.1–0.175 fps" range you already have. Good, that corroborates rather than contradicts. But note Puget tested **Starlight Mini 1.6.1**, before the 1.7.0 "~2× faster on >12GB VRAM" update — so real-world 5090 performance on 1.7.0+ should be roughly **~4 sec/frame** (~0.25 fps), which is *faster* than your README's optimistic 0.175 fps figure. Worth flagging if you want the doc to stay current.
 
-Want me to merge this cleaned Puget section into the README as a "Third-Party Benchmark (Puget Systems)" section, with a note about the 1.6.1 vs 1.7.0 version difference?
+# Multi-GPU Server Comparison — RTX PRO 6000 vs H200
+
+## The 8× RTX PRO 6000 Server Specifications
+
+| Spec | Detail |
+|---|---|
+| **GPUs** | 8× NVIDIA RTX PRO 6000 Blackwell Server Edition (96GB GDDR7 each) |
+| **Total VRAM** | 768GB across 8 cards |
+| **CPU** | Dual AMD EPYC 9555 (128 cores total) |
+| **RAM** | 768GB DDR5 ECC RDIMM |
+| **Storage** | 2× 512GB NVMe + 3× 3.84TB NVMe |
+| **PSUs** | 4× 3200W Titanium (3+1 redundant) |
+| **OS** | Ubuntu Linux 24.04 LTS |
+| **Price** | £213,576 inc VAT |
+
+This is a 4U 8-GPU server with eight RTX PRO 6000 Blackwell Server Edition cards — the same GPU model as the RunPod listing, passively cooled, no display outputs, designed for rack deployment.
+
+---
+
+## Difference Between the 8× RTX PRO 6000 and the 8× H200 Server
+
+The core difference is **what each machine is built to do well**. For Starlight Mini, neither is ideal, but the RTX PRO 6000 is the less wrong choice.
+
+| Feature | **8× RTX PRO 6000 Blackwell Server** | **8× H200 SXM** |
+|---|---|---|
+| **Architecture** | Blackwell (newest) | Hopper |
+| **VRAM per GPU** | 96 GB GDDR7 | 141 GB HBM3e |
+| **Memory Bandwidth** | ~1.6 TB/s (GDDR7) | **~4.8 TB/s** (HBM3e) |
+| **Interconnect** | **PCIe Gen5** (no NVLink) | **NVLink 4.0** (450 GB/s per chip) |
+| **Key Strength** | FP4 support, RT Cores, rendering/simulation | Massive memory bandwidth, large-model inference |
+| **Key Weakness** | Slower memory, no NVLink for multi-GPU scaling | No FP4, older architecture |
+| **Price (approx.)** | £213,576 | $289,000–$325,000 |
+
+**The H200 is a memory-bandwidth monster.** It uses HBM3e memory with ~4.8 TB/s bandwidth. That bandwidth is designed for serving massive language models with long context windows, where the GPU is constantly waiting on memory. Starlight Mini is a diffusion video model; it does not need that kind of memory throughput.
+
+**The RTX PRO 6000 is a more general-purpose Blackwell card.** It has 96GB of GDDR7 and ~1.6 TB/s bandwidth. It also supports FP4 and has RT cores, which the H200 lacks. For Starlight Mini, the extra VRAM beyond ~30GB goes unused, so the 96GB is already overkill. The H200's 141GB is even more overkill, at a higher price.
+
+**Neither machine will make Starlight Mini scale across all eight GPUs.** Topaz's multi-GPU support is limited and historically buggy. Even with a Pro license, the realistic use case is running **eight separate videos at once**, one per GPU—not making a single video render eight times faster. A Topaz staff member stated in May 2025 that Starlight Mini did not support multi-GPU yet, and later community reports show it often ignores GPU selection entirely.
+
+**The H200 server costs more and delivers nothing extra for your workload.** A comparable 8× H200 system runs well over £300,000. You would be paying a premium for memory bandwidth that Starlight Mini cannot use.
+
+**Verdict:** If you were forced to pick one of these two machines for Starlight Mini, pick the **8× RTX PRO 6000**. But the sane answer is a single RTX 5090 or a single PRO 6000, not an eight-GPU server of either type.
+
+---
+
+## Your Two-Computer Plan: Video vs. Coding/Text
+
+**You do not need two computers for this.** Your plan assumes the video machine (the 8× GPU server) would be too busy or too specialized to also handle coding and text work. That is not how this works.
+
+Here is the reality:
+
+**The video server will be idle most of the time.** Starlight Mini uses **one GPU at a time**. While it renders a video, seven of the eight GPUs in that £213k server sit completely idle. The CPU (128 cores) and RAM (768GB) are also barely touched. You could run your coding environment, text editors, browser, and even a local LLM on the same machine without any conflict.
+
+**A single RTX 5090 is the sane video card.** For Starlight Mini specifically, Puget Systems testing shows the RTX 5090 performs comparably to the RTX PRO 6000 Workstation Edition. The 5090 costs roughly £4,000. The 8-GPU server costs £213,000. You are paying 50× the price for a machine that will use one GPU at a time.
+
+**"Coding and text" does not require a second server.** If you mean writing code, running a text editor, or browsing documentation, a normal desktop PC handles that. If you mean running local LLMs for text generation, a single RTX 5090 with 32GB VRAM can run quantized 30B-class models comfortably. You do not need a second £200k server for that.
+
+### What £500,000 actually buys you, sensibly
+
+- **One** high-end workstation with an **RTX 5090** (or RTX PRO 6000 Workstation Edition if you insist on the "best" card) for Starlight Mini rendering.
+- **Plenty of fast NVMe storage** for source footage and intermediate renders.
+- **A good CPU and 64–128GB RAM** for the rest of your workflow.
+- **Money left over** for cloud rental if you ever need to test something on different hardware.
+
+**The two-computer plan is solving a problem that does not exist.** One machine can do both jobs, and it does not need to be an eight-GPU server.
+
+# Supermicro SYS-821GE-TNHR — 8× NVIDIA H200 SXM Server
+
+## Highlights
+
+| Spec | Detail |
+|---|---|
+| **Platform** | Supermicro SYS-821GE-TNHR |
+| **GPU** | 8× NVIDIA H200 SXM (HGX H200 baseboard), 700W TDP each |
+| **GPU Memory** | 141 GB HBM3e per GPU (**1,128 GB total**) |
+| **Interconnect** | NVLink with NVSwitch |
+| **CPU** | 2× 5th Gen Intel Xeon Platinum 8558P, 48C/97T, 260MB cache, 2.70 GHz, 350W TDP |
+| **System Memory** | Up to 2 TB DDR5 5600MT/s RDIMM (32× DIMM slots) |
+| **Storage** | 8× 2.5" NVMe PCIe 4.0 SSDs (3.84 TB, 1DWPD) + 1× M.2 NVMe PCIe 4.0 (960 GB) |
+| **Networking** | 8× ConnectX-7 NICs |
+| **Cooling** | Air-cooled (10 heavy-duty fans); direct liquid-cooled alternatives available |
+| **Power Supply** | 6× 3000W redundant (3+3), Titanium-rated (96% efficiency) |
+| **Form Factor** | 8U rackmount |
+
+## Key Specifications Breakdown
+
+**GPU / 01**
+- **GPU:** NVIDIA H200 SXM (HGX H200 baseboard)
+- **GPU Count:** 8× NVIDIA H200 SXM GPUs, 700W TDP each
+- **GPU Memory:** 141 GB HBM3e per GPU (1,128 GB total)
+- **Interconnect:** NVLink with NVSwitch
+
+**Host / 02**
+- **CPU:** 2× 5th Gen Intel Xeon Platinum 8558P, 48C/97T, 260M cache, 2.70 GHz, 350W TDP
+- **System Memory:** Up to 2 TB DDR5 5600MT/s RDIMM (32× DIMM slots)
+
+**I/O / 03**
+- **Storage:** 8× 2.5" NVMe PCIe 4.0 SSDs (3.84 TB, 1DWPD) + 1× M.2 NVMe PCIe 4.0 (960 GB)
+- **Networking:** 8× ConnectX-7 NICs
+
+**Power & Form / 04**
+- **Cooling:** Air-cooled (10 heavy-duty fans); direct liquid-cooled alternatives available
+- **Power Supply:** 6× 3000W redundant (3+3), Titanium-rated (96% efficiency)
+- **Form Factor:** 8U rackmount
+
+## How This Compares to the 8× RTX PRO 6000 Server
+
+| Feature | **Supermicro SYS-821GE-TNHR (8× H200 SXM)** | **8× RTX PRO 6000 Blackwell Server** |
+|---|---|---|
+| **GPU Architecture** | Hopper | Blackwell |
+| **VRAM per GPU** | 141 GB HBM3e | 96 GB GDDR7 |
+| **Total VRAM** | 1,128 GB | 768 GB |
+| **Memory Bandwidth** | ~4.8 TB/s (HBM3e) | ~1.6 TB/s (GDDR7) |
+| **Interconnect** | NVLink + NVSwitch | PCIe Gen5 (no NVLink) |
+| **CPU** | 2× Intel Xeon Platinum 8558P (48C/97T each) | Dual AMD EPYC 9555 (128 cores total) |
+| **System RAM** | Up to 2 TB DDR5 | 768 GB DDR5 |
+| **Networking** | 8× ConnectX-7 NICs | 2× 10GbE |
+| **Power** | 6× 3000W (3+3 redundant) | 4× 3200W (3+1 redundant) |
+| **Form Factor** | 8U | 4U |
+| **Price (approx.)** | ~$289,000–$325,000 | £213,576 inc VAT |
+
+## What This Means for Starlight Mini
+
+**The H200's massive memory bandwidth (~4.8 TB/s HBM3e) is wasted on Starlight Mini.** That bandwidth is built for serving large language models with long context windows and memory-bound AI workloads. Starlight Mini is a diffusion video model—it does not need that kind of memory throughput.
+
+**The NVLink/NVSwitch interconnect is also wasted.** Starlight Mini uses one GPU at a time. Even with eight H200s connected via NVSwitch, the model will not scale a single video across multiple GPUs. The realistic use case is running eight separate videos simultaneously, one per GPU.
+
+**Neither the H200 server nor the RTX PRO 6000 server will make Starlight Mini faster on a single video.** For single-video rendering, a single RTX 5090 or a single RTX PRO 6000 Workstation Edition performs comparably to any of these eight-GPU servers.
+
+**The H200 server costs significantly more and delivers nothing extra for this specific workload.** You would be paying a premium for memory bandwidth, NVLink, and HBM3e capacity that Starlight Mini cannot utilize.
+
