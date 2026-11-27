@@ -589,3 +589,6 @@ Here is the reality:
 | Original audio | Separate restoration and synchronisation |
 
 
+[![starlight-mini-resolutions.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-resolutions.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-resolutions.png)
+
+[![starlight-mini-upscale-test.png](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-upscale-test.png)](https://raw.githubusercontent.com/igiteam/sdhd/main/starlight-mini-upscale-test.png)
