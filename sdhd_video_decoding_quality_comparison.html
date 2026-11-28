@@ -4,31 +4,49 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SDHD — Real-Time Video Decoding & Quality Comparison</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-cdn" src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            studio: {
-              bg: '#000000',
-              panel: '#08080a',
-              card: '#0c0c0f',
-              border: '#1c1c22',
-              hover: '#16161d'
+    (function () {
+      const config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              studio: {
+                bg: '#000000',
+                panel: '#08080a',
+                card: '#0c0c0f',
+                border: '#1c1c22',
+                hover: '#16161d'
+              }
             }
           }
         }
+      };
+
+      function applyTailwindConfig() {
+        if (window.tailwind) {
+          window.tailwind.config = config;
+        }
       }
-    }
+
+      if (window.tailwind) {
+        applyTailwindConfig();
+      } else {
+        const twScript = document.getElementById('tailwind-cdn');
+        if (twScript) {
+          twScript.addEventListener('load', applyTailwindConfig);
+        }
+        window.addEventListener('DOMContentLoaded', applyTailwindConfig);
+      }
+    })();
   </script>
   <style>
     body {
@@ -159,18 +177,17 @@
   <!-- Main Workspace -->
   <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 flex flex-col gap-4">
 
-    <!-- Toast Notification Banner (Replaces alert()) -->
+    <!-- Toast Notification Banner -->
     <div id="toastBanner" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-studio-card/95 border border-sky-500/40 text-zinc-100 text-xs font-medium shadow-2xl backdrop-blur-md transition-all">
       <span class="w-2 h-2 rounded-full bg-sky-400"></span>
       <span id="toastMessage">PTS Timestamps Synchronized</span>
     </div>
 
-    <!-- Side-by-Side Comparison Panels (Forced 2-Column Side-by-Side on ALL Screen Widths) -->
+    <!-- Side-by-Side Comparison Panels -->
     <section class="grid grid-cols-2 gap-2 sm:gap-4">
 
       <!-- LEFT PANEL: SD VERSION -->
       <article class="bg-studio-panel border border-studio-border rounded-xl overflow-hidden flex flex-col shadow-2xl min-w-0">
-        <!-- Panel Header -->
         <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-studio-card border-b border-studio-border flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0 rounded-sm bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
@@ -181,14 +198,12 @@
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <!-- Toggle ON/OFF -->
             <label class="inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none bg-black px-2 py-1 rounded-lg border border-studio-border">
               <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase" id="sdToggleLabel">ON</span>
               <input type="checkbox" id="toggleSD" checked class="sr-only peer" />
               <div class="relative w-7 sm:w-8 h-3.5 sm:h-4 bg-zinc-800 rounded-full peer peer-checked:bg-amber-500 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 sm:after:h-3 after:w-2.5 sm:after:w-3 after:transition-all peer-checked:after:translate-x-3.5 sm:peer-checked:after:translate-x-4"></div>
             </label>
 
-            <!-- Load SD Button -->
             <button id="btnLoadSD" class="px-2 sm:px-3 py-1 rounded-lg bg-black hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-[11px] sm:text-xs font-medium flex items-center gap-1 sm:gap-1.5 transition">
               <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -198,15 +213,10 @@
           </div>
         </div>
 
-        <!-- Video Viewport Container -->
         <div class="relative aspect-video w-full bg-black overflow-hidden group">
-          <!-- Procedural Canvas Stream (Default) -->
           <canvas id="canvasSD" class="w-full h-full object-contain block"></canvas>
-
-          <!-- Real HTML5 Video Element (Used when Load SD is triggered) -->
           <video id="videoSD" class="hidden w-full h-full object-contain bg-black" playsinline muted preload="auto"></video>
 
-          <!-- Stream Disabled Overlay -->
           <div id="disabledOverlaySD" class="hidden absolute inset-0 bg-black/95 standby-grid flex flex-col items-center justify-center text-center p-3 z-10">
             <div class="w-9 h-9 rounded-full bg-studio-card border border-studio-border flex items-center justify-center mb-2">
               <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -217,7 +227,6 @@
             <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">Decoder running in background • Toggle ON to render</p>
           </div>
 
-          <!-- Top-Left Micro Telemetry Overlay -->
           <div class="async-hud absolute top-2 left-2 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-studio-border text-[9px] sm:text-[10px] font-mono text-amber-300">
             <span id="sdHudRes">720×480</span>
             <span class="text-zinc-600">|</span>
@@ -226,7 +235,6 @@
             <span class="hidden sm:inline">4:2:0</span>
           </div>
 
-          <!-- CC ProSub Subtitle Overlay -->
           <div id="ccOverlaySD" class="hidden absolute bottom-9 sm:bottom-11 inset-x-2 sm:inset-x-4 flex justify-center pointer-events-none z-20">
             <div class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded bg-black/90 border border-studio-border text-white text-[11px] sm:text-sm font-medium tracking-wide shadow-lg text-center max-w-[95%]">
               <span class="text-amber-300 font-mono text-[9px] sm:text-[10px] uppercase mr-1">[CC ProSub]</span>
@@ -234,7 +242,6 @@
             </div>
           </div>
 
-          <!-- Bottom Decode Indicator -->
           <div class="async-hud absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
             <div class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:py-1 rounded-md bg-black/85 backdrop-blur-md border border-amber-500/25 text-[10px] sm:text-[11px] font-medium text-amber-200 shadow truncate">
               <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-amber-400"></span>
@@ -249,7 +256,6 @@
 
       <!-- RIGHT PANEL: HD VERSION -->
       <article class="bg-studio-panel border border-studio-border rounded-xl overflow-hidden flex flex-col shadow-2xl min-w-0">
-        <!-- Panel Header -->
         <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-studio-card border-b border-studio-border flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
           <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0 rounded-sm bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
@@ -260,14 +266,12 @@
           </div>
 
           <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <!-- Toggle ON/OFF -->
             <label class="inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none bg-black px-2 py-1 rounded-lg border border-studio-border">
               <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase" id="hdToggleLabel">ON</span>
               <input type="checkbox" id="toggleHD" checked class="sr-only peer" />
               <div class="relative w-7 sm:w-8 h-3.5 sm:h-4 bg-zinc-800 rounded-full peer peer-checked:bg-emerald-500 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 sm:after:h-3 after:w-2.5 sm:after:w-3 after:transition-all peer-checked:after:translate-x-3.5 sm:peer-checked:after:translate-x-4"></div>
             </label>
 
-            <!-- Load HD Button -->
             <button id="btnLoadHD" class="px-2 sm:px-3 py-1 rounded-lg bg-black hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-[11px] sm:text-xs font-medium flex items-center gap-1 sm:gap-1.5 transition">
               <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -277,15 +281,10 @@
           </div>
         </div>
 
-        <!-- Video Viewport Container -->
         <div class="relative aspect-video w-full bg-black overflow-hidden group">
-          <!-- Procedural Canvas Stream (Default) -->
           <canvas id="canvasHD" class="w-full h-full object-contain block"></canvas>
-
-          <!-- Real HTML5 Video Element (Used when Load HD is triggered) -->
           <video id="videoHD" class="hidden w-full h-full object-contain bg-black" playsinline muted preload="auto"></video>
 
-          <!-- Stream Disabled Overlay -->
           <div id="disabledOverlayHD" class="hidden absolute inset-0 bg-black/95 standby-grid flex flex-col items-center justify-center text-center p-3 z-10">
             <div class="w-9 h-9 rounded-full bg-studio-card border border-studio-border flex items-center justify-center mb-2">
               <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -296,7 +295,6 @@
             <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">GPU pipeline active in background • Toggle ON to render</p>
           </div>
 
-          <!-- Top-Left Micro Telemetry Overlay -->
           <div class="async-hud absolute top-2 left-2 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-studio-border text-[9px] sm:text-[10px] font-mono text-emerald-300">
             <span id="hdHudRes">1920×1080</span>
             <span class="text-zinc-600">|</span>
@@ -305,7 +303,6 @@
             <span class="hidden sm:inline">High@L4.1</span>
           </div>
 
-          <!-- CC ProSub Subtitle Overlay -->
           <div id="ccOverlayHD" class="hidden absolute bottom-9 sm:bottom-11 inset-x-2 sm:inset-x-4 flex justify-center pointer-events-none z-20">
             <div class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded bg-black/90 border border-studio-border text-white text-[11px] sm:text-sm font-medium tracking-wide shadow-lg text-center max-w-[95%]">
               <span class="text-emerald-300 font-mono text-[9px] sm:text-[10px] uppercase mr-1">[CC ProSub]</span>
@@ -313,7 +310,6 @@
             </div>
           </div>
 
-          <!-- Bottom Decode Indicator -->
           <div class="async-hud absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
             <div class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/25 text-[10px] sm:text-[11px] font-medium text-emerald-200 shadow truncate">
               <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-400"></span>
@@ -329,7 +325,6 @@
 
     <!-- UNIFIED PLAYBACK & SYNCHRONIZATION CONTROL BAR -->
     <section class="bg-studio-panel border border-studio-border rounded-xl p-3.5 sm:p-4 shadow-2xl flex flex-col gap-3">
-      <!-- Timeline Scrubber Row -->
       <div class="flex items-center gap-3">
         <span id="currentTimeDisplay" class="font-mono text-xs sm:text-sm font-semibold text-sky-300 tabular-nums select-none">
           00:02:34.028
@@ -351,11 +346,8 @@
         </span>
       </div>
 
-      <!-- Buttons & Mode Toggles Row -->
       <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-studio-border">
-        <!-- Left Transport Controls -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Play / Pause -->
           <button id="btnPlayPause" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-black font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
             <svg id="iconPlay" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
@@ -366,7 +358,6 @@
             <span id="playPauseLabel">Play</span>
           </button>
 
-          <!-- Reset -->
           <button id="btnReset" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -374,7 +365,6 @@
             <span>Reset</span>
           </button>
 
-          <!-- Sync Streams -->
           <button id="btnSync" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-sky-300 border border-sky-500/30 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
@@ -382,7 +372,6 @@
             <span>Sync</span>
           </button>
 
-          <!-- CC ProSub -->
           <button id="btnCC" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-300 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
             <span class="px-1 py-0.2 rounded bg-zinc-800 text-[10px] font-mono font-bold text-white border border-zinc-700">CC</span>
             <span>ProSub</span>
@@ -390,9 +379,7 @@
           </button>
         </div>
 
-        <!-- Right Diagnostic & Analytics Controls -->
         <div class="flex items-center gap-2.5">
-          <!-- Playback Speed Selector -->
           <select id="playbackRateSelect" aria-label="Playback Speed" class="bg-studio-card border border-studio-border text-zinc-300 text-xs font-mono rounded-lg px-2.5 py-2 focus:outline-none focus:border-sky-500">
             <option value="0.5">0.5x</option>
             <option value="1" selected>1.0x</option>
@@ -400,7 +387,6 @@
             <option value="2">2.0x</option>
           </select>
 
-          <!-- Analytics Toggle Button (Hidden by Default) -->
           <button id="btnToggleAnalytics" aria-expanded="false" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-300 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-2 transition">
             <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -412,9 +398,8 @@
       </div>
     </section>
 
-    <!-- SD/HD TECHNICAL DIAGNOSTICS & HARDWARE TELEMETRY (Hidden by Default) -->
+    <!-- SD/HD TECHNICAL DIAGNOSTICS & HARDWARE TELEMETRY -->
     <section id="diagnosticsPanel" class="hidden bg-studio-panel border border-studio-border rounded-xl p-4 sm:p-5 shadow-2xl flex flex-col gap-5 transition-all">
-      <!-- Section Header -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-studio-border pb-3">
         <div class="flex items-center gap-2">
           <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -431,7 +416,6 @@
 
       <!-- Top 4 Core KPI Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <!-- SD RESOLUTION -->
         <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">SD RESOLUTION</span>
@@ -446,7 +430,6 @@
           </div>
         </div>
 
-        <!-- HD RESOLUTION -->
         <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">HD RESOLUTION</span>
@@ -461,7 +444,6 @@
           </div>
         </div>
 
-        <!-- DECODING -->
         <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">DECODING</span>
@@ -476,7 +458,6 @@
           </div>
         </div>
 
-        <!-- SYNC OFFSET -->
         <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">SYNC OFFSET</span>
@@ -492,11 +473,9 @@
         </div>
       </div>
 
-      <!-- Extended Benchmark Telemetry Grid & Live Load Visualizer -->
+      <!-- Extended Benchmark Telemetry Grid -->
       <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-        <!-- Detailed Metrics Table (2 cols on xl) -->
         <div class="xl:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <!-- Bitrate -->
           <div class="bg-black border border-studio-border rounded-lg p-3">
             <div class="text-[11px] text-zinc-400 font-medium">Actual Video Bitrate</div>
             <div class="mt-1.5 flex items-baseline justify-between gap-2">
@@ -511,7 +490,6 @@
             </div>
           </div>
 
-          <!-- Frames Per Second -->
           <div class="bg-black border border-studio-border rounded-lg p-3">
             <div class="text-[11px] text-zinc-400 font-medium">Frames Per Second</div>
             <div class="mt-1.5 flex items-baseline justify-between gap-2">
@@ -526,7 +504,6 @@
             </div>
           </div>
 
-          <!-- Dropped Frames -->
           <div class="bg-black border border-studio-border rounded-lg p-3">
             <div class="text-[11px] text-zinc-400 font-medium">Dropped Frames</div>
             <div class="mt-1.5 flex items-baseline justify-between gap-2">
@@ -536,173 +513,190 @@
               </div>
               <div class="text-right">
                 <span class="text-[10px] font-mono text-zinc-500 block">Total</span>
-                <span id="metricTotalFrames" class="text-xs font-mono text-zinc-300">9,241</span>
+                <span id="metricTotalFrames" class="text-sm sm:text-base font-mono font-semibold text-zinc-300">9,241</span>
               </div>
             </div>
           </div>
 
-          <!-- CPU Utilisation -->
           <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-zinc-400 font-medium">CPU Utilisation</span>
-              <span class="text-[10px] font-mono text-emerald-400">-78% vs SW</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline justify-between">
-              <span id="metricCpuUtil" class="text-sm sm:text-base font-mono font-semibold text-sky-300">4.2%</span>
-              <span class="text-[10px] font-mono text-zinc-500">SW Est: 19.4%</span>
-            </div>
-            <div class="w-full h-1.5 bg-zinc-900 rounded-full mt-2 overflow-hidden">
-              <div id="barCpuUtil" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 14%"></div>
-            </div>
-          </div>
-
-          <!-- GPU Utilisation -->
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] text-zinc-400 font-medium">GPU Video Engine</span>
-              <span class="text-[10px] font-mono text-emerald-400">NVDEC / VDA</span>
-            </div>
-            <div class="mt-1.5 flex items-baseline justify-between">
-              <span id="metricGpuUtil" class="text-sm sm:text-base font-mono font-semibold text-emerald-300">18.6%</span>
-              <span class="text-[10px] font-mono text-zinc-500">Dual Decode</span>
-            </div>
-            <div class="w-full h-1.5 bg-zinc-900 rounded-full mt-2 overflow-hidden">
-              <div id="barGpuUtil" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 24%"></div>
-            </div>
-          </div>
-
-          <!-- Decoder Latency & Buffering -->
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Latency & Buffer</div>
+            <div class="text-[11px] text-zinc-400 font-medium">Decode Latency</div>
             <div class="mt-1.5 flex items-baseline justify-between gap-2">
               <div>
-                <span class="text-[10px] font-mono text-zinc-500 block">Latency</span>
-                <span id="metricLatency" class="text-sm font-mono font-semibold text-white">2.4 / 4.1ms</span>
+                <span class="text-[10px] font-mono text-amber-400 block">SD</span>
+                <span id="metricSdLatency" class="text-sm sm:text-base font-mono font-semibold text-white">0.8 ms</span>
               </div>
               <div class="text-right">
-                <span class="text-[10px] font-mono text-zinc-500 block">Buffered</span>
-                <span id="metricBuffer" class="text-sm font-mono font-semibold text-sky-300">14.2s</span>
+                <span class="text-[10px] font-mono text-emerald-400 block">HD</span>
+                <span id="metricHdLatency" class="text-sm sm:text-base font-mono font-semibold text-white">1.4 ms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-black border border-studio-border rounded-lg p-3">
+            <div class="text-[11px] text-zinc-400 font-medium">PSNR / VMAF Est.</div>
+            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono text-amber-400 block">SD VMAF</span>
+                <span class="text-sm sm:text-base font-mono font-semibold text-amber-300">68.4</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] font-mono text-emerald-400 block">HD VMAF</span>
+                <span class="text-sm sm:text-base font-mono font-semibold text-emerald-300">96.2</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-black border border-studio-border rounded-lg p-3">
+            <div class="text-[11px] text-zinc-400 font-medium">Color Space / Chroma</div>
+            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-mono text-amber-400 block">SD</span>
+                <span class="text-sm sm:text-base font-mono font-semibold text-zinc-300">BT.601</span>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] font-mono text-emerald-400 block">HD</span>
+                <span class="text-sm sm:text-base font-mono font-semibold text-zinc-300">BT.709</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Live CPU vs GPU Decode Telemetry Sparkline Canvas -->
-        <div class="bg-black border border-studio-border rounded-lg p-3 flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-2">
-            <div>
-              <span class="text-xs font-semibold text-zinc-200 block">Real-Time Decode Load History</span>
-              <span class="text-[10px] text-zinc-500">Async GPU Offload vs Software Baseline</span>
-            </div>
-            <div class="flex items-center gap-3 text-[10px] font-mono">
-              <span class="flex items-center gap-1 text-emerald-300">
-                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>GPU
-              </span>
-              <span class="flex items-center gap-1 text-sky-300">
-                <span class="w-2 h-2 rounded-full bg-sky-400"></span>CPU
-              </span>
-            </div>
+        <!-- Hardware Utilization Bars -->
+        <div class="bg-black border border-studio-border rounded-lg p-3.5 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-200">Hardware Decode Utilization</span>
+            <span class="text-[10px] font-mono text-emerald-400">NVDEC / VideoToolbox</span>
           </div>
-          <div class="relative w-full h-24">
-            <canvas id="telemetryChart" class="w-full h-full block"></canvas>
+
+          <div class="space-y-2.5">
+            <div>
+              <div class="flex justify-between text-[11px] font-mono mb-1">
+                <span class="text-zinc-400">Host CPU Thread Load</span>
+                <span id="cpuLoadLabel" class="text-sky-300">4.2%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div id="cpuLoadBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 4.2%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] font-mono mb-1">
+                <span class="text-zinc-400">GPU Media Engine</span>
+                <span id="gpuLoadLabel" class="text-emerald-300">18.6%</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                <div id="gpuLoadBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 18.6%"></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
   <script>
-    /**
-     * SDHD Real-Time Video Decoding & Quality Comparison Application
-     * Self-contained dual-stream engine supporting both procedural synthetic
-     * reference streams (SD 720x480 vs HD 1920x1080) and local user video files.
-     */
     (function () {
-      // --- Application State ---
-      const DEFAULT_DURATION = 229.711; // 00:03:49.711
-      const INITIAL_TIME = 154.028;     // 00:02:34.028
-
       const state = {
         isPlaying: false,
-        currentTime: INITIAL_TIME,
-        duration: DEFAULT_DURATION,
+        currentTime: 154.028,
+        duration: 229.711,
         playbackRate: 1.0,
-        lastFrameTimestamp: null,
-        sdVisible: true,
-        hdVisible: true,
+        sdEnabled: true,
+        hdEnabled: true,
         ccEnabled: false,
-        analyticsVisible: false, // Hidden by default
-        isCustomSD: false,
-        isCustomHD: false,
-        sdRes: { w: 720, h: 480 },
-        hdRes: { w: 1920, h: 1080 },
-        syncOffsetMs: 0.2,
-        totalRenderedFrames: Math.floor(INITIAL_TIME * 60),
-        droppedFramesSD: 0,
-        droppedFramesHD: 0,
-        cpuHistory: Array(48).fill(4.2),
-        gpuHistory: Array(48).fill(18.5),
-        lastTelemetryUpdate: 0,
+        analyticsOpen: false,
+        customSD: false,
+        customHD: false,
+        lastFrameTs: performance.now(),
+        frameCount: 9241
       };
 
-      // Captions timeline entries for CC ProSub
-      const captionsScript = [
-        { start: 0, end: 40, text: "Initializing dual-stream WebCodecs hardware decoder pipelines..." },
-        { start: 40, end: 90, text: "SD 720×480 stream throttled to 1.8 Mbps; HD 1920×1080 locked at 8.4 Mbps." },
-        { start: 90, end: 145, text: "Notice fine edge preservation and micro-contrast stability on the HD viewport." },
-        { start: 145, end: 185, text: "Asynchronous GPU offload keeps main-thread CPU utilisation below 5%." },
-        { start: 185, end: 240, text: "Presentation timestamps (PTS) synchronized within sub-millisecond tolerance." }
+      const el = {
+        canvasSD: document.getElementById('canvasSD'),
+        canvasHD: document.getElementById('canvasHD'),
+        videoSD: document.getElementById('videoSD'),
+        videoHD: document.getElementById('videoHD'),
+        fileInputSD: document.getElementById('fileInputSD'),
+        fileInputHD: document.getElementById('fileInputHD'),
+        btnLoadSD: document.getElementById('btnLoadSD'),
+        btnLoadHD: document.getElementById('btnLoadHD'),
+        btnRestoreDemo: document.getElementById('btnRestoreDemo'),
+        sourceModeBadge: document.getElementById('sourceModeBadge'),
+        toggleSD: document.getElementById('toggleSD'),
+        toggleHD: document.getElementById('toggleHD'),
+        sdToggleLabel: document.getElementById('sdToggleLabel'),
+        hdToggleLabel: document.getElementById('hdToggleLabel'),
+        disabledOverlaySD: document.getElementById('disabledOverlaySD'),
+        disabledOverlayHD: document.getElementById('disabledOverlayHD'),
+        sdFileLabel: document.getElementById('sdFileLabel'),
+        hdFileLabel: document.getElementById('hdFileLabel'),
+        sdHudRes: document.getElementById('sdHudRes'),
+        hdHudRes: document.getElementById('hdHudRes'),
+        sdHudBitrate: document.getElementById('sdHudBitrate'),
+        hdHudBitrate: document.getElementById('hdHudBitrate'),
+        scrubber: document.getElementById('timelineScrubber'),
+        currentTimeDisplay: document.getElementById('currentTimeDisplay'),
+        totalTimeDisplay: document.getElementById('totalTimeDisplay'),
+        btnPlayPause: document.getElementById('btnPlayPause'),
+        iconPlay: document.getElementById('iconPlay'),
+        iconPause: document.getElementById('iconPause'),
+        playPauseLabel: document.getElementById('playPauseLabel'),
+        btnReset: document.getElementById('btnReset'),
+        btnSync: document.getElementById('btnSync'),
+        btnCC: document.getElementById('btnCC'),
+        ccStatusDot: document.getElementById('ccStatusDot'),
+        ccOverlaySD: document.getElementById('ccOverlaySD'),
+        ccOverlayHD: document.getElementById('ccOverlayHD'),
+        playbackRateSelect: document.getElementById('playbackRateSelect'),
+        btnToggleAnalytics: document.getElementById('btnToggleAnalytics'),
+        analyticsStatusDot: document.getElementById('analyticsStatusDot'),
+        diagnosticsPanel: document.getElementById('diagnosticsPanel'),
+        headerSyncText: document.getElementById('headerSyncText'),
+        metricSyncOffset: document.getElementById('metricSyncOffset'),
+        metricFrameDelta: document.getElementById('metricFrameDelta'),
+        metricSdRes: document.getElementById('metricSdRes'),
+        metricHdRes: document.getElementById('metricHdRes'),
+        metricSdBitrate: document.getElementById('metricSdBitrate'),
+        metricHdBitrate: document.getElementById('metricHdBitrate'),
+        metricTotalFrames: document.getElementById('metricTotalFrames'),
+        cpuLoadLabel: document.getElementById('cpuLoadLabel'),
+        cpuLoadBar: document.getElementById('cpuLoadBar'),
+        gpuLoadLabel: document.getElementById('gpuLoadLabel'),
+        gpuLoadBar: document.getElementById('gpuLoadBar'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      const ctxSD = el.canvasSD.getContext('2d');
+      const ctxHD = el.canvasHD.getContext('2d');
+      el.canvasSD.width = 640;
+      el.canvasSD.height = 360;
+      el.canvasHD.width = 1280;
+      el.canvasHD.height = 720;
+
+      const subtitles = [
+        "Asynchronous hardware decode maintains frame accuracy across bitrates.",
+        "Notice edge ringing and macroblocking on fine high-frequency textures in SD.",
+        "BT.709 color gamut and 6.0x pixel density preserve specular highlights in HD.",
+        "Zero-copy GPU texture upload eliminates main-thread memory bottlenecks."
       ];
 
-      // --- DOM Elements ---
-      const canvasSD = document.getElementById('canvasSD');
-      const ctxSD = canvasSD.getContext('2d');
-      const canvasHD = document.getElementById('canvasHD');
-      const ctxHD = canvasHD.getContext('2d');
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toastMessage.textContent = msg;
+        el.toastBanner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toastBanner.classList.add('hidden');
+        }, 2400);
+      }
 
-      const videoSD = document.getElementById('videoSD');
-      const videoHD = document.getElementById('videoHD');
-
-      const fileInputSD = document.getElementById('fileInputSD');
-      const fileInputHD = document.getElementById('fileInputHD');
-
-      const btnPlayPause = document.getElementById('btnPlayPause');
-      const iconPlay = document.getElementById('iconPlay');
-      const iconPause = document.getElementById('iconPause');
-      const playPauseLabel = document.getElementById('playPauseLabel');
-      const btnReset = document.getElementById('btnReset');
-      const btnSync = document.getElementById('btnSync');
-      const btnCC = document.getElementById('btnCC');
-      const ccStatusDot = document.getElementById('ccStatusDot');
-      const btnToggleAnalytics = document.getElementById('btnToggleAnalytics');
-      const analyticsStatusDot = document.getElementById('analyticsStatusDot');
-      const playbackRateSelect = document.getElementById('playbackRateSelect');
-      const btnRestoreDemo = document.getElementById('btnRestoreDemo');
-
-      const timelineScrubber = document.getElementById('timelineScrubber');
-      const currentTimeDisplay = document.getElementById('currentTimeDisplay');
-      const totalTimeDisplay = document.getElementById('totalTimeDisplay');
-
-      const toggleSD = document.getElementById('toggleSD');
-      const toggleHD = document.getElementById('toggleHD');
-      const sdToggleLabel = document.getElementById('sdToggleLabel');
-      const hdToggleLabel = document.getElementById('hdToggleLabel');
-      const disabledOverlaySD = document.getElementById('disabledOverlaySD');
-      const disabledOverlayHD = document.getElementById('disabledOverlayHD');
-
-      const diagnosticsPanel = document.getElementById('diagnosticsPanel');
-      const telemetryChart = document.getElementById('telemetryChart');
-      const ctxChart = telemetryChart.getContext('2d');
-
-      // --- Utility: Format Seconds to HH:MM:SS.mmm ---
-      function formatTimecode(seconds) {
-        const clamped = Math.max(0, seconds);
-        const hrs = Math.floor(clamped / 3600);
-        const mins = Math.floor((clamped % 3600) / 60);
-        const secs = Math.floor(clamped % 60);
-        const ms = Math.floor((clamped % 1) * 1000);
-
+      function formatTimecode(sec) {
+        const s = Math.max(0, sec);
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = Math.floor(s % 60);
+        const ms = Math.floor((s % 1) * 1000);
         return (
           String(hrs).padStart(2, '0') + ':' +
           String(mins).padStart(2, '0') + ':' +
@@ -711,596 +705,309 @@
         );
       }
 
-      // --- Utility: Non-blocking Toast Banner ---
-      let toastTimeout = null;
-      function showToast(message) {
-        const banner = document.getElementById('toastBanner');
-        const msgEl = document.getElementById('toastMessage');
-        msgEl.textContent = message;
-        banner.classList.remove('hidden');
-        clearTimeout(toastTimeout);
-        toastTimeout = setTimeout(() => {
-          banner.classList.add('hidden');
-        }, 2600);
-      }
+      function drawSyntheticFrame(ctx, w, h, t, isHD) {
+        ctx.fillStyle = '#050608';
+        ctx.fillRect(0, 0, w, h);
 
-      // --- Resize Canvases Responsively ---
-      function resizeCanvases() {
-        canvasSD.width = 480;
-        canvasSD.height = 270;
+        // Moving gradient backdrop
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, isHD ? '#091926' : '#14110b');
+        grad.addColorStop(0.5, '#090b10');
+        grad.addColorStop(1, isHD ? '#07221b' : '#1a120a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
 
-        canvasHD.width = 1280;
-        canvasHD.height = 720;
-
-        if (state.analyticsVisible) {
-          const chartRect = telemetryChart.parentElement.getBoundingClientRect();
-          if (chartRect.width > 0 && chartRect.height > 0) {
-            telemetryChart.width = chartRect.width * window.devicePixelRatio;
-            telemetryChart.height = chartRect.height * window.devicePixelRatio;
-          }
-          drawTelemetryChart();
-        }
-        renderCurrentFrame();
-      }
-
-      // --- Procedural Reference Scene Renderer (Draws identical scene at SD vs HD fidelity) ---
-      function drawReferenceScene(ctx, width, height, timeSec, isHD) {
-        ctx.save();
-
-        // 1. Studio Backdrop Gradient
-        const bgGrad = ctx.createLinearGradient(0, 0, width, height);
-        bgGrad.addColorStop(0, '#0f172a');
-        bgGrad.addColorStop(0.55, '#1e293b');
-        bgGrad.addColorStop(1, '#0b1120');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, width, height);
-
-        // 2. Subtle Architectural Studio Grid & Depth Lines
-        ctx.strokeStyle = isHD ? 'rgba(56, 189, 248, 0.12)' : 'rgba(148, 163, 184, 0.08)';
-        ctx.lineWidth = isHD ? 1.5 : 1;
-        const gridStep = width / 16;
-        for (let x = 0; x <= width; x += gridStep) {
+        // Fine test pattern grid
+        const step = isHD ? 32 : 24;
+        ctx.strokeStyle = isHD ? 'rgba(56, 189, 248, 0.14)' : 'rgba(251, 191, 36, 0.12)';
+        ctx.lineWidth = isHD ? 1 : 1.5;
+        const offset = (t * 45) % step;
+        for (let x = offset; x < w; x += step) {
           ctx.beginPath();
           ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
+          ctx.lineTo(x, h);
           ctx.stroke();
         }
-        for (let y = 0; y <= height; y += gridStep) {
+        for (let y = offset; y < h; y += step) {
           ctx.beginPath();
           ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
+          ctx.lineTo(w, y);
           ctx.stroke();
         }
 
-        // 3. Ambient Key Light Halo
-        const cx = width * 0.5 + Math.sin(timeSec * 0.65) * (width * 0.04);
-        const cy = height * 0.46;
-        const halo = ctx.createRadialGradient(cx, cy, width * 0.02, cx, cy, width * 0.42);
-        halo.addColorStop(0, isHD ? 'rgba(16, 185, 129, 0.22)' : 'rgba(245, 158, 11, 0.16)');
-        halo.addColorStop(0.6, 'rgba(56, 189, 248, 0.08)');
-        halo.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = halo;
-        ctx.fillRect(0, 0, width, height);
+        // Animated orbital rings & high-frequency detail target
+        const cx = w * 0.5 + Math.cos(t * 1.4) * (w * 0.16);
+        const cy = h * 0.5 + Math.sin(t * 1.9) * (h * 0.12);
+        const maxR = Math.min(w, h) * 0.28;
 
-        // 4. Stylized Broadcast Subject & Fine Detail Test Pattern (Portrait Silhouette + Micro-Texture)
-        // Outer precision focus rings
-        ctx.strokeStyle = isHD ? 'rgba(226, 232, 240, 0.35)' : 'rgba(203, 213, 225, 0.22)';
-        ctx.lineWidth = isHD ? 2 : 1.5;
-        ctx.beginPath();
-        ctx.arc(cx, cy, height * 0.31, 0, Math.PI * 2);
-        ctx.stroke();
-
-        // Rotating calibration ticks (demonstrates crisp motion & edge fidelity)
-        const numTicks = isHD ? 72 : 36;
-        for (let i = 0; i < numTicks; i++) {
-          const angle = (i / numTicks) * Math.PI * 2 + timeSec * 0.35;
-          const rInner = height * 0.27;
-          const rOuter = height * (i % 6 === 0 ? 0.31 : 0.29);
-          ctx.strokeStyle = i % 6 === 0
-            ? (isHD ? '#34d399' : '#fbbf24')
-            : 'rgba(148, 163, 184, 0.45)';
-          ctx.lineWidth = isHD ? (i % 6 === 0 ? 2.5 : 1.2) : 1.2;
+        for (let i = 1; i <= 6; i++) {
           ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(angle) * rInner, cy + Math.sin(angle) * rInner);
-          ctx.lineTo(cx + Math.cos(angle) * rOuter, cy + Math.sin(angle) * rOuter);
+          ctx.arc(cx, cy, (maxR / 6) * i, 0, Math.PI * 2);
+          ctx.strokeStyle = isHD
+            ? `rgba(52, 211, 153, ${0.85 - i * 0.1})`
+            : `rgba(251, 191, 36, ${0.75 - i * 0.09})`;
+          ctx.lineWidth = isHD ? 2 : 3;
           ctx.stroke();
         }
 
-        // Stylized Human Subject Bust (Testing facial contour & fine fabric/hair lines)
-        const headY = cy - height * 0.04;
-        const headR = height * 0.115;
-
-        // Shoulders / Jacket
-        ctx.fillStyle = '#1e293b';
-        ctx.beginPath();
-        ctx.ellipse(cx, cy + height * 0.25, width * 0.17, height * 0.16, 0, Math.PI, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = isHD ? '#64748b' : '#475569';
-        ctx.lineWidth = isHD ? 2 : 1;
-        ctx.stroke();
-
-        // Fine jacket weave lines (only clearly resolved in HD)
-        if (isHD) {
-          ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
-          ctx.lineWidth = 1;
-          for (let wx = -width * 0.12; wx <= width * 0.12; wx += 6) {
-            ctx.beginPath();
-            ctx.moveTo(cx + wx, cy + height * 0.11);
-            ctx.lineTo(cx + wx * 1.15, cy + height * 0.25);
-            ctx.stroke();
-          }
-        }
-
-        // Face / Head contour
-        const skinGrad = ctx.createLinearGradient(cx - headR, headY - headR, cx + headR, headY + headR);
-        skinGrad.addColorStop(0, '#e2e8f0');
-        skinGrad.addColorStop(1, '#94a3b8');
-        ctx.fillStyle = skinGrad;
-        ctx.beginPath();
-        ctx.arc(cx, headY, headR, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Facial feature markers (Eyes, brow, glasses frame for sharpness inspection)
-        const eyeOffsetX = headR * 0.36;
-        const eyeY = headY - headR * 0.08;
-        ctx.strokeStyle = '#0f172a';
-        ctx.lineWidth = isHD ? 2.6 : 1.8;
-        ctx.strokeRect(cx - eyeOffsetX - headR * 0.22, eyeY - headR * 0.14, headR * 0.44, headR * 0.28);
-        ctx.strokeRect(cx + eyeOffsetX - headR * 0.22, eyeY - headR * 0.14, headR * 0.44, headR * 0.28);
-        ctx.beginPath();
-        ctx.moveTo(cx - eyeOffsetX + headR * 0.22, eyeY);
-        ctx.lineTo(cx + eyeOffsetX - headR * 0.22, eyeY);
-        ctx.stroke();
-
-        // 5. High-Frequency Resolution Test Chart Zone (Left & Right Sidebars)
-        const chartX = width * 0.08;
-        const chartY = height * 0.34;
-        const barCount = isHD ? 18 : 9;
-        for (let b = 0; b < barCount; b++) {
-          const yPos = chartY + b * (height * 0.32 / barCount);
-          ctx.fillStyle = b % 2 === 0 ? 'rgba(248, 250, 252, 0.75)' : 'rgba(56, 189, 248, 0.4)';
-          ctx.fillRect(chartX, yPos, width * 0.09, (height * 0.32 / barCount) * 0.55);
-        }
-
-        // 6. Moving Motion Sweeper Bar (Verifies frame-accurate PTS synchronization)
-        const sweepProgress = (timeSec % 2.0) / 2.0;
-        const sweepX = width * 0.15 + sweepProgress * (width * 0.70);
-        ctx.fillStyle = isHD ? '#34d399' : '#fbbf24';
-        ctx.fillRect(sweepX - 2, height * 0.80, 4, height * 0.045);
-
-        // Track bar
-        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-        ctx.strokeRect(width * 0.15, height * 0.80, width * 0.70, height * 0.045);
-
-        // 7. Embedded Timecode & Stream Label inside Frame
-        ctx.font = `600 ${Math.round(height * 0.032)}px "JetBrains Mono", monospace`;
-        ctx.fillStyle = 'rgba(248, 250, 252, 0.9)';
-        ctx.textAlign = 'right';
-        ctx.fillText(`PTS ${formatTimecode(timeSec)}`, width * 0.96, height * 0.085);
-
-        // 8. Simulate Lower-Bitrate Macroblocking / Softness on SD Canvas
-        if (!isHD) {
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.14)';
-          const blockSize = 12;
-          for (let bx = 0; bx < width; bx += blockSize * 2) {
-            for (let by = 0; by < height; by += blockSize * 2) {
-              if (((bx + by + Math.floor(timeSec * 12)) % 3) === 0) {
-                ctx.fillRect(bx, by, blockSize, blockSize);
-              }
-            }
-          }
-        }
-
+        // Rotating sweep bar for motion clarity testing
+        const angle = t * 2.8;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.fillStyle = isHD ? '#38bdf8' : '#f59e0b';
+        ctx.fillRect(-maxR, -2, maxR * 2, 4);
         ctx.restore();
-      }
 
-      // --- Render Current Frame to Canvases ---
-      function renderCurrentFrame() {
-        if (!state.isCustomSD && state.sdVisible) {
-          drawReferenceScene(ctxSD, canvasSD.width, canvasSD.height, state.currentTime, false);
-        }
-        if (!state.isCustomHD && state.hdVisible) {
-          drawReferenceScene(ctxHD, canvasHD.width, canvasHD.height, state.currentTime, true);
-        }
-      }
-
-      // --- Update UI Displays & Captions ---
-      function updateTimeUI() {
-        currentTimeDisplay.textContent = formatTimecode(state.currentTime);
-        totalTimeDisplay.textContent = formatTimecode(state.duration);
-        timelineScrubber.max = state.duration.toFixed(3);
-        timelineScrubber.value = state.currentTime.toFixed(3);
-
-        // Update active CC ProSub text
-        const activeCap = captionsScript.find(c => state.currentTime >= c.start && state.currentTime < c.end) || captionsScript[0];
-        document.querySelectorAll('.cc-text').forEach(el => {
-          el.textContent = activeCap.text;
-        });
-      }
-
-      // --- Synchronize Real HTML5 Videos if Loaded ---
-      function syncMediaElements(forceSeek = false) {
-        if (state.isCustomSD) {
-          if (forceSeek || Math.abs(videoSD.currentTime - state.currentTime) > 0.04) {
-            videoSD.currentTime = Math.min(state.currentTime, videoSD.duration || state.duration);
+        // Simulate SD macroblock/softness quantization overlay
+        if (!isHD) {
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+          for (let bx = 0; bx < w; bx += 16) {
+            ctx.fillRect(bx, 0, 1, h);
           }
-          videoSD.playbackRate = state.playbackRate;
-          if (state.isPlaying && videoSD.paused) videoSD.play().catch(() => {});
-          if (!state.isPlaying && !videoSD.paused) videoSD.pause();
-        }
-
-        if (state.isCustomHD) {
-          if (forceSeek || Math.abs(videoHD.currentTime - state.currentTime) > 0.04) {
-            videoHD.currentTime = Math.min(state.currentTime, videoHD.duration || state.duration);
+          for (let by = 0; by < h; by += 16) {
+            ctx.fillRect(0, by, w, 1);
           }
-          videoHD.playbackRate = state.playbackRate;
-          if (state.isPlaying && videoHD.paused) videoHD.play().catch(() => {});
-          if (!state.isPlaying && !videoHD.paused) videoHD.pause();
+        }
+
+        // Center timecode watermark
+        ctx.fillStyle = 'rgba(255,255,255,0.85)';
+        ctx.font = `600 ${isHD ? 18 : 13}px "JetBrains Mono", monospace`;
+        ctx.textAlign = 'center';
+        ctx.fillText(`PTS ${formatTimecode(t)}`, w / 2, h * 0.16);
+      }
+
+      function syncMediaElements(targetTime) {
+        if (state.customSD && Number.isFinite(el.videoSD.duration)) {
+          el.videoSD.currentTime = Math.min(targetTime, el.videoSD.duration);
+        }
+        if (state.customHD && Number.isFinite(el.videoHD.duration)) {
+          el.videoHD.currentTime = Math.min(targetTime, el.videoHD.duration);
         }
       }
 
-      // --- Update Diagnostics Telemetry ---
-      function updateTelemetry(timestamp) {
-        if (timestamp - state.lastTelemetryUpdate < 280) return;
-        state.lastTelemetryUpdate = timestamp;
-
-        // Calculate real or simulated PTS offset
-        let offsetMs = 0.0;
-        if (state.isCustomSD && state.isCustomHD) {
-          offsetMs = (videoSD.currentTime - videoHD.currentTime) * 1000;
-        } else if (state.isPlaying) {
-          offsetMs = (Math.sin(timestamp * 0.005) * 0.28) + ((Math.random() - 0.5) * 0.14);
-        } else {
-          offsetMs = 0.1;
-        }
-
-        const formattedOffset = `${offsetMs >= 0 ? '±' : '-'}${Math.abs(offsetMs).toFixed(1)} ms`;
-        document.getElementById('metricSyncOffset').textContent = formattedOffset;
-        document.getElementById('headerSyncText').textContent = `SYNC LOCKED (${formattedOffset})`;
-        document.getElementById('metricFrameDelta').textContent = `${(Math.abs(offsetMs) / 16.67).toFixed(3)} frames`;
-
-        // CPU & GPU Utilization simulation (realistic low CPU due to GPU decode)
-        const baseCpu = state.isPlaying ? 3.8 + Math.random() * 1.1 : 1.1 + Math.random() * 0.3;
-        const baseGpu = state.isPlaying ? 17.2 + Math.random() * 3.4 : 3.4 + Math.random() * 0.8;
-
-        document.getElementById('metricCpuUtil').textContent = `${baseCpu.toFixed(1)}%`;
-        document.getElementById('barCpuUtil').style.width = `${Math.min(100, baseCpu * 3.2)}%`;
-
-        document.getElementById('metricGpuUtil').textContent = `${baseGpu.toFixed(1)}%`;
-        document.getElementById('barGpuUtil').style.width = `${Math.min(100, baseGpu * 1.4)}%`;
-
-        // Bitrate & FPS jitter
-        const sdRate = state.isPlaying ? (1.76 + Math.random() * 0.18).toFixed(2) : '1.80';
-        const hdRate = state.isPlaying ? (8.25 + Math.random() * 0.42).toFixed(2) : '8.40';
-        document.getElementById('metricSdBitrate').textContent = `${sdRate} Mbps`;
-        document.getElementById('metricHdBitrate').textContent = `${hdRate} Mbps`;
-        document.getElementById('sdHudBitrate').textContent = `${sdRate} Mbps`;
-        document.getElementById('hdHudBitrate').textContent = `${hdRate} Mbps`;
-
-        const fpsVal = state.isPlaying ? (59.94 + (Math.random() - 0.5) * 0.08).toFixed(2) : '60.00';
-        document.getElementById('metricSdFps').textContent = fpsVal;
-        document.getElementById('metricHdFps').textContent = fpsVal;
-
-        // Quality API dropped frames check for real video elements
-        if (state.isCustomSD && typeof videoSD.getVideoPlaybackQuality === 'function') {
-          state.droppedFramesSD = videoSD.getVideoPlaybackQuality().droppedVideoFrames || 0;
-        }
-        if (state.isCustomHD && typeof videoHD.getVideoPlaybackQuality === 'function') {
-          state.droppedFramesHD = videoHD.getVideoPlaybackQuality().droppedVideoFrames || 0;
-        }
-        document.getElementById('metricDropped').textContent = `${state.droppedFramesSD} / ${state.droppedFramesHD}`;
-        document.getElementById('metricTotalFrames').textContent = Math.floor(state.currentTime * 60).toLocaleString();
-
-        // Latency & buffer
-        const latSD = state.isPlaying ? (2.1 + Math.random() * 0.5).toFixed(1) : '2.0';
-        const latHD = state.isPlaying ? (3.8 + Math.random() * 0.6).toFixed(1) : '3.6';
-        document.getElementById('metricLatency').textContent = `${latSD} / ${latHD}ms`;
-
-        const bufferedRemaining = Math.max(0, Math.min(25.0, state.duration - state.currentTime)).toFixed(1);
-        document.getElementById('metricBuffer').textContent = `${bufferedRemaining}s`;
-
-        // Push to Sparkline history
-        state.cpuHistory.push(baseCpu);
-        state.cpuHistory.shift();
-        state.gpuHistory.push(baseGpu);
-        state.gpuHistory.shift();
-        if (state.analyticsVisible) {
-          drawTelemetryChart();
-        }
-      }
-
-      // --- Draw Live Sparkline Chart ---
-      function drawTelemetryChart() {
-        const w = telemetryChart.width;
-        const h = telemetryChart.height;
-        if (!w || !h) return;
-
-        ctxChart.clearRect(0, 0, w, h);
-
-        // Horizontal reference lines
-        ctxChart.strokeStyle = 'rgba(51, 65, 85, 0.45)';
-        ctxChart.lineWidth = 1;
-        [0.25, 0.5, 0.75].forEach(ratio => {
-          ctxChart.beginPath();
-          ctxChart.moveTo(0, h * ratio);
-          ctxChart.lineTo(w, h * ratio);
-          ctxChart.stroke();
-        });
-
-        function plotSeries(data, strokeColor, fillColor, maxVal) {
-          const stepX = w / (data.length - 1);
-          ctxChart.beginPath();
-          data.forEach((val, idx) => {
-            const x = idx * stepX;
-            const y = h - (Math.min(val, maxVal) / maxVal) * (h * 0.85) - 4;
-            if (idx === 0) ctxChart.moveTo(x, y);
-            else ctxChart.lineTo(x, y);
-          });
-          ctxChart.strokeStyle = strokeColor;
-          ctxChart.lineWidth = 2 * window.devicePixelRatio;
-          ctxChart.stroke();
-
-          ctxChart.lineTo(w, h);
-          ctxChart.lineTo(0, h);
-          ctxChart.closePath();
-          ctxChart.fillStyle = fillColor;
-          ctxChart.fill();
-        }
-
-        plotSeries(state.gpuHistory, '#34d399', 'rgba(52, 211, 153, 0.14)', 40);
-        plotSeries(state.cpuHistory, '#38bdf8', 'rgba(56, 189, 248, 0.18)', 40);
-      }
-
-      // --- Main Animation Loop ---
-      function animationLoop(timestamp) {
-        if (state.lastFrameTimestamp === null) {
-          state.lastFrameTimestamp = timestamp;
-        }
-        const deltaSec = (timestamp - state.lastFrameTimestamp) / 1000;
-        state.lastFrameTimestamp = timestamp;
-
-        if (state.isPlaying) {
-          if (state.isCustomHD && !videoHD.paused && !isNaN(videoHD.currentTime)) {
-            state.currentTime = videoHD.currentTime;
-          } else if (state.isCustomSD && !videoSD.paused && !isNaN(videoSD.currentTime)) {
-            state.currentTime = videoSD.currentTime;
-          } else {
-            state.currentTime += deltaSec * state.playbackRate;
-          }
-
-          if (state.currentTime >= state.duration) {
-            state.currentTime = state.duration;
-            setPlaying(false);
-          }
-
-          syncMediaElements(false);
-          updateTimeUI();
-          renderCurrentFrame();
-        }
-
-        updateTelemetry(timestamp);
-        requestAnimationFrame(animationLoop);
-      }
-
-      // --- Transport Control Functions ---
-      function setPlaying(playing) {
+      function updatePlayState(playing) {
         state.isPlaying = playing;
-        if (playing) {
-          if (state.currentTime >= state.duration) {
-            state.currentTime = 0;
-          }
-          iconPlay.classList.add('hidden');
-          iconPause.classList.remove('hidden');
-          playPauseLabel.textContent = 'Pause';
-          btnPlayPause.classList.replace('bg-sky-500', 'bg-emerald-500');
-          btnPlayPause.classList.replace('hover:bg-sky-400', 'hover:bg-emerald-400');
-        } else {
-          iconPlay.classList.remove('hidden');
-          iconPause.classList.add('hidden');
-          playPauseLabel.textContent = 'Play';
-          btnPlayPause.classList.replace('bg-emerald-500', 'bg-sky-500');
-          btnPlayPause.classList.replace('hover:bg-emerald-400', 'hover:bg-sky-400');
+        el.iconPlay.classList.toggle('hidden', playing);
+        el.iconPause.classList.toggle('hidden', !playing);
+        el.playPauseLabel.textContent = playing ? 'Pause' : 'Play';
+
+        if (state.customSD) {
+          playing ? el.videoSD.play().catch(() => {}) : el.videoSD.pause();
         }
-        syncMediaElements(false);
+        if (state.customHD) {
+          playing ? el.videoHD.play().catch(() => {}) : el.videoHD.pause();
+        }
       }
 
-      btnPlayPause.addEventListener('click', () => {
-        setPlaying(!state.isPlaying);
-      });
+      function handleFileLoad(file, isHD) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const video = isHD ? el.videoHD : el.videoSD;
+        const canvas = isHD ? el.canvasHD : el.canvasSD;
+        const label = isHD ? el.hdFileLabel : el.sdFileLabel;
 
-      btnReset.addEventListener('click', () => {
-        setPlaying(false);
+        video.src = url;
+        video.playbackRate = state.playbackRate;
+        video.classList.remove('hidden');
+        canvas.classList.add('hidden');
+        label.textContent = file.name;
+
+        if (isHD) {
+          state.customHD = true;
+        } else {
+          state.customSD = true;
+        }
+
+        el.btnRestoreDemo.classList.remove('hidden');
+        el.sourceModeBadge.textContent = 'Local File Stream';
+
+        video.onloadedmetadata = () => {
+          const resText = `${video.videoWidth}×${video.videoHeight}`;
+          const resPretty = `${video.videoWidth} × ${video.videoHeight}`;
+          if (isHD) {
+            el.hdHudRes.textContent = resText;
+            el.metricHdRes.textContent = resPretty;
+            const mbps = ((file.size * 8) / (video.duration * 1e6)).toFixed(2);
+            el.hdHudBitrate.textContent = `${mbps} Mbps`;
+            el.metricHdBitrate.textContent = `${mbps} Mbps`;
+          } else {
+            el.sdHudRes.textContent = resText;
+            el.metricSdRes.textContent = resPretty;
+            const mbps = ((file.size * 8) / (video.duration * 1e6)).toFixed(2);
+            el.sdHudBitrate.textContent = `${mbps} Mbps`;
+            el.metricSdBitrate.textContent = `${mbps} Mbps`;
+          }
+
+          const durations = [
+            state.customSD ? el.videoSD.duration : Infinity,
+            state.customHD ? el.videoHD.duration : Infinity
+          ].filter(Number.isFinite);
+
+          if (durations.length) {
+            state.duration = Math.min(...durations);
+            el.scrubber.max = state.duration.toFixed(3);
+            el.totalTimeDisplay.textContent = formatTimecode(state.duration);
+          }
+
+          state.currentTime = 0;
+          syncMediaElements(0);
+          if (state.isPlaying) video.play().catch(() => {});
+          showToast(`Loaded ${isHD ? 'HD' : 'SD'}: ${file.name}`);
+        };
+      }
+
+      // Event Bindings
+      el.btnPlayPause.addEventListener('click', () => updatePlayState(!state.isPlaying));
+
+      el.btnReset.addEventListener('click', () => {
         state.currentTime = 0;
-        syncMediaElements(true);
-        updateTimeUI();
-        renderCurrentFrame();
+        syncMediaElements(0);
+        el.scrubber.value = 0;
+        el.currentTimeDisplay.textContent = formatTimecode(0);
         showToast('Playback reset to 00:00:00.000');
       });
 
-      btnSync.addEventListener('click', () => {
-        // Align both video streams to the exact master PTS timestamp
-        syncMediaElements(true);
-        renderCurrentFrame();
-        document.getElementById('metricSyncOffset').textContent = '±0.0 ms';
-        document.getElementById('headerSyncText').textContent = 'SYNC LOCKED (±0.0ms)';
-        showToast(`Streams hard-synced at PTS ${formatTimecode(state.currentTime)}`);
+      el.btnSync.addEventListener('click', () => {
+        syncMediaElements(state.currentTime);
+        el.headerSyncText.textContent = 'SYNC LOCKED (±0.0ms)';
+        el.metricSyncOffset.textContent = '±0.0 ms';
+        el.metricFrameDelta.textContent = '0.00 frames';
+        showToast('PTS Timestamps Hard-Locked');
       });
 
-      btnCC.addEventListener('click', () => {
+      el.scrubber.addEventListener('input', (e) => {
+        state.currentTime = parseFloat(e.target.value) || 0;
+        syncMediaElements(state.currentTime);
+        el.currentTimeDisplay.textContent = formatTimecode(state.currentTime);
+      });
+
+      el.playbackRateSelect.addEventListener('change', (e) => {
+        state.playbackRate = parseFloat(e.target.value) || 1.0;
+        el.videoSD.playbackRate = state.playbackRate;
+        el.videoHD.playbackRate = state.playbackRate;
+        showToast(`Playback speed: ${state.playbackRate.toFixed(1)}x`);
+      });
+
+      el.toggleSD.addEventListener('change', (e) => {
+        state.sdEnabled = e.target.checked;
+        el.sdToggleLabel.textContent = state.sdEnabled ? 'ON' : 'OFF';
+        el.disabledOverlaySD.classList.toggle('hidden', state.sdEnabled);
+      });
+
+      el.toggleHD.addEventListener('change', (e) => {
+        state.hdEnabled = e.target.checked;
+        el.hdToggleLabel.textContent = state.hdEnabled ? 'ON' : 'OFF';
+        el.disabledOverlayHD.classList.toggle('hidden', state.hdEnabled);
+      });
+
+      el.btnCC.addEventListener('click', () => {
         state.ccEnabled = !state.ccEnabled;
-        const ccSD = document.getElementById('ccOverlaySD');
-        const ccHD = document.getElementById('ccOverlayHD');
-        if (state.ccEnabled) {
-          ccSD.classList.remove('hidden');
-          ccHD.classList.remove('hidden');
-          btnCC.classList.add('border-sky-500/50', 'text-white', 'bg-sky-500/15');
-          ccStatusDot.classList.replace('bg-slate-500', 'bg-sky-400');
-          showToast('CC ProSub captions enabled');
-        } else {
-          ccSD.classList.add('hidden');
-          ccHD.classList.add('hidden');
-          btnCC.classList.remove('border-sky-500/50', 'text-white', 'bg-sky-500/15');
-          ccStatusDot.classList.replace('bg-sky-400', 'bg-zinc-600');
-          showToast('CC ProSub captions disabled');
-        }
+        el.ccOverlaySD.classList.toggle('hidden', !state.ccEnabled);
+        el.ccOverlayHD.classList.toggle('hidden', !state.ccEnabled);
+        el.ccStatusDot.classList.toggle('bg-sky-400', state.ccEnabled);
+        el.ccStatusDot.classList.toggle('bg-zinc-600', !state.ccEnabled);
       });
 
-      btnToggleAnalytics.addEventListener('click', () => {
-        state.analyticsVisible = !state.analyticsVisible;
-        btnToggleAnalytics.setAttribute('aria-expanded', String(state.analyticsVisible));
-
-        if (state.analyticsVisible) {
-          diagnosticsPanel.classList.remove('hidden');
-          btnToggleAnalytics.classList.add('border-sky-500/50', 'text-white', 'bg-sky-500/15');
-          analyticsStatusDot.classList.replace('bg-zinc-600', 'bg-sky-400');
-          resizeCanvases();
-        } else {
-          diagnosticsPanel.classList.add('hidden');
-          btnToggleAnalytics.classList.remove('border-sky-500/50', 'text-white', 'bg-sky-500/15');
-          analyticsStatusDot.classList.replace('bg-sky-400', 'bg-zinc-600');
-        }
+      el.btnToggleAnalytics.addEventListener('click', () => {
+        state.analyticsOpen = !state.analyticsOpen;
+        el.diagnosticsPanel.classList.toggle('hidden', !state.analyticsOpen);
+        el.btnToggleAnalytics.setAttribute('aria-expanded', String(state.analyticsOpen));
+        el.analyticsStatusDot.classList.toggle('bg-sky-400', state.analyticsOpen);
+        el.analyticsStatusDot.classList.toggle('bg-zinc-600', !state.analyticsOpen);
       });
 
-      timelineScrubber.addEventListener('input', (e) => {
-        state.currentTime = parseFloat(e.target.value);
-        syncMediaElements(true);
-        updateTimeUI();
-        renderCurrentFrame();
+      el.btnLoadSD.addEventListener('click', () => el.fileInputSD.click());
+      el.btnLoadHD.addEventListener('click', () => el.fileInputHD.click());
+      el.fileInputSD.addEventListener('change', (e) => handleFileLoad(e.target.files[0], false));
+      el.fileInputHD.addEventListener('change', (e) => handleFileLoad(e.target.files[0], true));
+
+      el.btnRestoreDemo.addEventListener('click', () => {
+        state.customSD = false;
+        state.customHD = false;
+        state.duration = 229.711;
+        state.currentTime = 0;
+        el.videoSD.pause();
+        el.videoHD.pause();
+        el.videoSD.classList.add('hidden');
+        el.videoHD.classList.add('hidden');
+        el.canvasSD.classList.remove('hidden');
+        el.canvasHD.classList.remove('hidden');
+        el.sdFileLabel.textContent = 'ref_sd_480p.mp4';
+        el.hdFileLabel.textContent = 'ref_hd_1080p.mp4';
+        el.sdHudRes.textContent = '720×480';
+        el.hdHudRes.textContent = '1920×1080';
+        el.metricSdRes.textContent = '720 × 480';
+        el.metricHdRes.textContent = '1920 × 1080';
+        el.scrubber.max = state.duration;
+        el.totalTimeDisplay.textContent = formatTimecode(state.duration);
+        el.sourceModeBadge.textContent = 'Synthetic Reference Stream';
+        el.btnRestoreDemo.classList.add('hidden');
+        showToast('Restored Synthetic Reference Stream');
       });
 
-      playbackRateSelect.addEventListener('change', (e) => {
-        state.playbackRate = parseFloat(e.target.value);
-        syncMediaElements(false);
-        showToast(`Playback rate set to ${state.playbackRate}x`);
-      });
+      // Render & Telemetry Loop
+      function tick(now) {
+        const dt = Math.min(0.1, (now - state.lastFrameTs) / 1000);
+        state.lastFrameTs = now;
 
-      // --- Panel Visibility Toggles (ON / OFF) ---
-      toggleSD.addEventListener('change', (e) => {
-        state.sdVisible = e.target.checked;
-        sdToggleLabel.textContent = state.sdVisible ? 'ON' : 'OFF';
-        sdToggleLabel.classList.toggle('text-zinc-500', !state.sdVisible);
-        disabledOverlaySD.classList.toggle('hidden', state.sdVisible);
-        if (state.sdVisible) renderCurrentFrame();
-      });
-
-      toggleHD.addEventListener('change', (e) => {
-        state.hdVisible = e.target.checked;
-        hdToggleLabel.textContent = state.hdVisible ? 'ON' : 'OFF';
-        hdToggleLabel.classList.toggle('text-zinc-500', !state.hdVisible);
-        disabledOverlayHD.classList.toggle('hidden', state.hdVisible);
-        if (state.hdVisible) renderCurrentFrame();
-      });
-
-      // --- Local Video File Loaders ("Load SD" & "Load HD") ---
-      document.getElementById('btnLoadSD').addEventListener('click', () => fileInputSD.click());
-      document.getElementById('btnLoadHD').addEventListener('click', () => fileInputHD.click());
-
-      function handleVideoUpload(file, streamType) {
-        if (!file) return;
-        const objectUrl = URL.createObjectURL(file);
-
-        if (streamType === 'SD') {
-          state.isCustomSD = true;
-          videoSD.src = objectUrl;
-          canvasSD.classList.add('hidden');
-          videoSD.classList.remove('hidden');
-          document.getElementById('sdFileLabel').textContent = file.name;
-
-          videoSD.onloadedmetadata = () => {
-            const w = videoSD.videoWidth || 720;
-            const h = videoSD.videoHeight || 480;
-            document.getElementById('metricSdRes').textContent = `${w} × ${h}`;
-            document.getElementById('sdHudRes').textContent = `${w}×${h}`;
-            if (!state.isCustomHD && videoSD.duration) {
-              state.duration = videoSD.duration;
+        if (state.isPlaying) {
+          state.frameCount++;
+          if (state.customSD && !el.videoSD.paused) {
+            state.currentTime = el.videoSD.currentTime;
+          } else if (state.customHD && !el.videoHD.paused) {
+            state.currentTime = el.videoHD.currentTime;
+          } else {
+            state.currentTime += dt * state.playbackRate;
+            if (state.currentTime >= state.duration) {
               state.currentTime = 0;
+              syncMediaElements(0);
             }
-            syncMediaElements(true);
-            updateTimeUI();
-          };
-        } else {
-          state.isCustomHD = true;
-          videoHD.src = objectUrl;
-          canvasHD.classList.add('hidden');
-          videoHD.classList.remove('hidden');
-          document.getElementById('hdFileLabel').textContent = file.name;
+          }
 
-          videoHD.onloadedmetadata = () => {
-            const w = videoHD.videoWidth || 1920;
-            const h = videoHD.videoHeight || 1080;
-            document.getElementById('metricHdRes').textContent = `${w} × ${h}`;
-            document.getElementById('hdHudRes').textContent = `${w}×${h}`;
-            if (videoHD.duration) {
-              state.duration = videoHD.duration;
-              state.currentTime = 0;
+          // Keep dual local videos drift-locked
+          if (state.customSD && state.customHD) {
+            const drift = Math.abs(el.videoSD.currentTime - el.videoHD.currentTime);
+            if (drift > 0.04) {
+              el.videoSD.currentTime = el.videoHD.currentTime;
             }
-            syncMediaElements(true);
-            updateTimeUI();
-          };
+            const driftMs = (drift * 1000).toFixed(1);
+            el.headerSyncText.textContent = `SYNC LOCKED (±${driftMs}ms)`;
+            el.metricSyncOffset.textContent = `±${driftMs} ms`;
+            el.metricFrameDelta.textContent = `${(drift * 60).toFixed(2)} frames`;
+          }
         }
 
-        document.getElementById('sourceModeBadge').textContent = 'Local Hardware Stream';
-        btnRestoreDemo.classList.remove('hidden');
-        showToast(`Loaded ${streamType} file: ${file.name}`);
+        el.scrubber.value = state.currentTime;
+        el.currentTimeDisplay.textContent = formatTimecode(state.currentTime);
+
+        // Update active subtitle line
+        const subIdx = Math.floor(state.currentTime / 5) % subtitles.length;
+        document.querySelectorAll('.cc-text').forEach((node) => {
+          node.textContent = subtitles[subIdx];
+        });
+
+        if (!state.customSD && state.sdEnabled) {
+          drawSyntheticFrame(ctxSD, el.canvasSD.width, el.canvasSD.height, state.currentTime, false);
+        }
+        if (!state.customHD && state.hdEnabled) {
+          drawSyntheticFrame(ctxHD, el.canvasHD.width, el.canvasHD.height, state.currentTime, true);
+        }
+
+        if (state.analyticsOpen && state.frameCount % 15 === 0) {
+          const cpu = (state.isPlaying ? 3.8 + Math.random() * 1.4 : 1.1).toFixed(1);
+          const gpu = (state.isPlaying ? 17.2 + Math.random() * 3.1 : 2.4).toFixed(1);
+          el.cpuLoadLabel.textContent = `${cpu}%`;
+          el.cpuLoadBar.style.width = `${cpu}%`;
+          el.gpuLoadLabel.textContent = `${gpu}%`;
+          el.gpuLoadBar.style.width = `${gpu}%`;
+          el.metricTotalFrames.textContent = state.frameCount.toLocaleString();
+        }
+
+        requestAnimationFrame(tick);
       }
 
-      fileInputSD.addEventListener('change', (e) => handleVideoUpload(e.target.files[0], 'SD'));
-      fileInputHD.addEventListener('change', (e) => handleVideoUpload(e.target.files[0], 'HD'));
-
-      // Restore Built-in Synthetic Reference Stream
-      btnRestoreDemo.addEventListener('click', () => {
-        setPlaying(false);
-        state.isCustomSD = false;
-        state.isCustomHD = false;
-        videoSD.pause();
-        videoHD.pause();
-        videoSD.removeAttribute('src');
-        videoHD.removeAttribute('src');
-
-        videoSD.classList.add('hidden');
-        videoHD.classList.add('hidden');
-        canvasSD.classList.remove('hidden');
-        canvasHD.classList.remove('hidden');
-
-        state.duration = DEFAULT_DURATION;
-        state.currentTime = INITIAL_TIME;
-
-        document.getElementById('metricSdRes').textContent = '720 × 480';
-        document.getElementById('sdHudRes').textContent = '720×480';
-        document.getElementById('metricHdRes').textContent = '1920 × 1080';
-        document.getElementById('hdHudRes').textContent = '1920×1080';
-        document.getElementById('sdFileLabel').textContent = 'ref_sd_480p.mp4';
-        document.getElementById('hdFileLabel').textContent = 'ref_hd_1080p.mp4';
-        document.getElementById('sourceModeBadge').textContent = 'Synthetic Reference Stream';
-        btnRestoreDemo.classList.add('hidden');
-
-        updateTimeUI();
-        renderCurrentFrame();
-        showToast('Restored dual reference benchmark streams');
-      });
-
-      // Keyboard Shortcuts (Space = Play/Pause, S = Sync, C = Captions)
-      window.addEventListener('keydown', (e) => {
-        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-        if (e.code === 'Space') {
-          e.preventDefault();
-          setPlaying(!state.isPlaying);
-        } else if (e.key.toLowerCase() === 's') {
-          btnSync.click();
-        } else if (e.key.toLowerCase() === 'c') {
-          btnCC.click();
-        }
-      });
-
-      window.addEventListener('resize', resizeCanvases);
-
-      // --- Initialize on Load ---
-      window.onload = function () {
-        resizeCanvases();
-        updateTimeUI();
-        renderCurrentFrame();
-        requestAnimationFrame(animationLoop);
-      };
+      requestAnimationFrame(tick);
     })();
   </script>
 </body>
