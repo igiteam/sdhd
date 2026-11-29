@@ -383,6 +383,27 @@
                     <div id="filmstripContainer" class="filmstrip-container flex gap-2 pb-3 pt-1" style="cursor: grab; overflow-x: auto;">
                     </div>
 
+                    <!-- Timeline scrubber + Prominent Convert Button in Main Controls -->
+                    <div class="mt-3 flex flex-wrap sm:flex-nowrap items-center gap-3">
+                        <button id="playPauseBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
+                            <i class="fas fa-pause text-sm"></i>
+                        </button>
+                        <div class="flex-1 min-w-[160px] relative">
+                            <input type="range" id="timelineSlider" class="w-full" min="0" max="100" value="0" step="0.01">
+                            <div class="flex justify-between text-[11px] text-white/40 mt-1">
+                                <span id="currentTimeDisplay">00:00</span>
+                                <span id="durationDisplay">42:18</span>
+                            </div>
+                        </div>
+                        <button id="openConvertControlsBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold border border-blue-400/40 shadow-md shadow-blue-600/25 transition flex items-center gap-2 shrink-0 cursor-pointer">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <span>Convert</span>
+                        </button>
+                        <div class="hidden lg:flex text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap items-center">
+                            <i class="fas fa-magic text-blue-400 mr-1.5"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
+                        </div>
+                    </div>
+
                     <!-- Scale-to-Fit BINK / Conversion Reference Grid beside the Filmstrip Scrollbar -->
                     <div class="mt-2 pt-2.5 border-t border-white/10">
                         <div class="flex items-center justify-between mb-2 px-1">
@@ -421,27 +442,6 @@
                             <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sw_jkdf2_videos_hd_titlescreen.png" target="_blank" rel="noopener noreferrer" title="Star Wars Jedi Knight: Dark Forces II HD Title Screen" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
                                 <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sw_jkdf2_videos_hd_titlescreen.png" alt="SW JKDF2 Videos HD Title Screen" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
                             </a>
-                        </div>
-                    </div>
-
-                    <!-- Timeline scrubber + Prominent Convert Button in Main Controls -->
-                    <div class="mt-3 flex flex-wrap sm:flex-nowrap items-center gap-3">
-                        <button id="playPauseBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
-                            <i class="fas fa-pause text-sm"></i>
-                        </button>
-                        <div class="flex-1 min-w-[160px] relative">
-                            <input type="range" id="timelineSlider" class="w-full" min="0" max="100" value="0" step="0.01">
-                            <div class="flex justify-between text-[11px] text-white/40 mt-1">
-                                <span id="currentTimeDisplay">00:00</span>
-                                <span id="durationDisplay">42:18</span>
-                            </div>
-                        </div>
-                        <button id="openConvertControlsBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold border border-blue-400/40 shadow-md shadow-blue-600/25 transition flex items-center gap-2 shrink-0 cursor-pointer">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                            <span>Convert</span>
-                        </button>
-                        <div class="hidden lg:flex text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap items-center">
-                            <i class="fas fa-magic text-blue-400 mr-1.5"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
                         </div>
                     </div>
                 </div>
