@@ -1,1428 +1,1571 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Astra — Starlight Mini AI Upscale</title>
+<!-- saved from url=(0014)about:internet -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
-    <link rel="icon" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" type="image/png">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="180x180">
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="192x192">
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="512x512">
-    <meta itemprop="name" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
-    <meta property="og:title" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
-    <meta property="og:type" content="website">
-    <meta name="twitter:title" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
-    <meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Prevent browsers and intermediary caches from storing this page -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 
-    <style>
-        /* Fixed wildcard selector typo */
-        * {
-            user-select: none;
-        }
+<title>sdhd</title>
+<link rel="stylesheet" href="./sdhd_files/github-markdown.min.css">
+<style>
+  :root { color-scheme: light dark; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    background: #fff;
+    color: #111;
+  }
+  table td {padding: 6px }
+  @media (prefers-color-scheme: dark) {
+    html, body {
+      scrollbar-color: #30363d #0d1117;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    #bar::-webkit-scrollbar,
+    .sdhd-image-grid::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+      background: #0d1117;
+    }
+    html::-webkit-scrollbar-track,
+    body::-webkit-scrollbar-track,
+    #bar::-webkit-scrollbar-track,
+    .sdhd-image-grid::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+    html::-webkit-scrollbar-thumb,
+    body::-webkit-scrollbar-thumb,
+    #bar::-webkit-scrollbar-thumb,
+    .sdhd-image-grid::-webkit-scrollbar-thumb {
+      background: #21262d;
+      border: 2px solid #0d1117;
+      border-radius: 6px;
+    }
+    html::-webkit-scrollbar-thumb:hover,
+    body::-webkit-scrollbar-thumb:hover,
+    #bar::-webkit-scrollbar-thumb:hover,
+    .sdhd-image-grid::-webkit-scrollbar-thumb:hover {
+      background: #30363d;
+    }
+    html::-webkit-scrollbar-corner,
+    body::-webkit-scrollbar-corner,
+    #bar::-webkit-scrollbar-corner,
+    .sdhd-image-grid::-webkit-scrollbar-corner {
+      background: #0d1117;
+    }
 
-        /* Allow text selection inside command blocks and logs */
-        .selectable-text,
-        pre,
-        code,
-        textarea {
-            user-select: text;
-        }
+    body { background: #0d1117; color: #e6edf3; }
+    #bar {
+      background: #161b22;
+      border-color: #30363d;
+      scrollbar-color: #30363d #161b22;
+    }
+    #bar input { background: #0d1117; color: #e6edf3; border-color: #30363d; }
+    #bar button { background: #21262d; color: #e6edf3; border-color: #30363d; }
+    #bar button:hover { background: #30363d; }
+    #bar button.on { background: #238636; border-color: #2ea043; color: #fff; }
+    #bar button:disabled { opacity: 0.4; cursor: default; background: #21262d; }
+    #status { color: #8b949e; }
+  }
 
-        body {
-            background-color: #0f0f10;
-            overflow-x: hidden;
-        }
+  /* ---- top bar: horizontally scrollable on overflow ---- */
+  #bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    padding: 6px 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  #bar > * { flex: 0 0 auto; }
+  #bar input {
+    font: inherit;
+    flex: 0 0 auto;
+    padding: 3px 6px;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    flex: 1 1 480px;
+    min-width: 480px;
+    max-width: none;
+  }
+  #bar button {
+    font: inherit;
+    padding: 3px 10px;
+    border: 1px solid #bbb;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  #bar button:hover { background: #eee; }
+  #bar button.on { background: #1a7f37; border-color: #1a7f37; color: #fff; }
+  #bar button:disabled { opacity: 0.4; cursor: default; background: #fff; }
+  #bar button:disabled:hover { background: #fff; }
+  #bar button.flash { background: #238636; border-color: #2ea043; color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    #bar button:disabled { background: #21262d; }
+    #bar button:disabled:hover { background: #21262d; }
+  }
 
-        /* Custom scrollbar for filmstrip */
-        .filmstrip-container {
-            scrollbar-width: thin;
-            scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.1);
-            overflow-x: auto;
-            overflow-y: hidden;
-            cursor: grab;
-        }
+  /* ---- responsive widths ---- */
+  @media (min-width: 1100px) {
+    #bar input { flex: 1 1 640px; min-width: 640px; }
+  }
+  @media (max-width: 1099px) and (min-width: 769px) {
+    #bar input { flex: 1 1 420px; min-width: 420px; }
+  }
+  @media (max-width: 768px) and (min-width: 501px) {
+    #bar input { flex: 1 1 260px; min-width: 260px; }
+  }
+  @media (max-width: 500px) {
+    #bar { padding: 5px 6px; gap: 6px; }
+    #bar input { flex: 1 1 180px; min-width: 180px; }
+    #bar button { padding: 3px 8px; }
+  }
+  @media (max-width: 340px) {
+    #bar input { flex: 1 1 140px; min-width: 140px; }
+    #bar button { padding: 3px 7px; font-size: 11px; }
+  }
 
-        .filmstrip-container:active {
-            cursor: grabbing;
-        }
+  #status { padding: 6px 8px; color: #666; font-size: 12px; }
+  #status:empty { display: none; }
 
-        .filmstrip-container::-webkit-scrollbar {
-            height: 4px;
-        }
+  #readme-wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px 32px 64px;
+  }
+  #readme { min-height: 100px; }
+  #readme:empty { display: none; }
 
-        .filmstrip-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
+  @media (max-width: 500px) {
+    #readme-wrap { padding: 16px 14px 48px; }
+  }
 
-        .filmstrip-container::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 10px;
-        }
+  /* ---- scale-to-fit image grid ---- */
+  .sdhd-image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sdhd-image-grid a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16 / 10;
+    padding: 8px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .sdhd-image-grid img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
 
-        /* Custom scrollbar for modal/drawer */
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        .custom-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 999px;
-        }
-
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(59, 130, 246, 0.55);
-            border-radius: 999px;
-        }
-
-        /* Filmstrip frame styles */
-        .filmstrip-frame {
-            transition: all 0.15s ease;
-            cursor: pointer;
-            position: relative;
-            flex-shrink: 0;
-            border: 2px solid transparent;
-        }
-
-        .filmstrip-frame:hover {
-            transform: scaleY(1.08);
-            filter: brightness(1.1);
-            border-color: rgba(59, 130, 246, 0.6);
-            z-index: 10;
-        }
-
-        .filmstrip-frame.active-frame {
-            border-color: #3b82f6;
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
-            transform: scaleY(1.02);
-        }
-
-        /* Range slider */
-        input[type="range"] {
-            -webkit-appearance: none;
-            background: rgba(255, 255, 255, 0.12);
-            height: 4px;
-            border-radius: 10px;
-        }
-
-        input[type="range"]:focus {
-            outline: none;
-        }
-
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #3b82f6;
-            cursor: pointer;
-            box-shadow: 0 0 8px #3b82f6;
-            border: 2px solid white;
-        }
-
-        /* Collapsible panel animations */
-        .panel-content {
-            max-height: 550px;
-            overflow: hidden;
-            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease;
-        }
-
-        .panel-content.collapsed {
-            max-height: 0 !important;
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-            margin-top: 0 !important;
-            opacity: 0;
-        }
-
-        .chevron-icon {
-            transition: transform 0.25s ease;
-        }
-
-        .chevron-icon.rotated {
-            transform: rotate(180deg);
-        }
-
-        /* Video container */
-        .video-wrapper {
-            background: radial-gradient(circle at 20% 30%, rgba(10, 10, 15, 0.9), #050508);
-        }
-
-        /* Prevent layout shift */
-        .filmstrip-frame img {
-            display: block;
-            background: #1a1a1e;
-        }
-
-        select option {
-            background-color: #18181b;
-            color: #ffffff;
-        }
-
-        /* Real-time CSS filter preview driven by sidebar controls */
-        #videoPlayer.mode-precise {
-            filter: contrast(1.06) saturate(1.05) brightness(1.02);
-        }
-        #videoPlayer.mode-creative {
-            filter: contrast(1.16) saturate(1.22) brightness(1.04);
-        }
-        #videoPlayer.denoise-nyx {
-            filter: contrast(1.08) saturate(1.06) brightness(1.02);
-        }
-
-        /* Modal transition */
-        .modal-backdrop {
-            transition: opacity 0.2s ease;
-        }
-    </style>
+  #error {
+    display: none;
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 12px 16px;
+    background: #ffebe9;
+    border: 1px solid #ff818266;
+    border-radius: 6px;
+    color: #cf222e;
+    white-space: pre-wrap;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+  }
+  #error.show { display: block; }
+  @media (prefers-color-scheme: dark) {
+    #error { background: #3d1d1d; border-color: #f85149; color: #ffa198; }
+  }
+</style>
+<script src="./sdhd_files/marked.min.js"></script>
+<script src="./sdhd_files/purify.min.js"></script>
 </head>
-
-<body class="text-white font-sans antialiased">
-
-    <div class="min-h-screen flex flex-col md:flex-row bg-[#0f0f10]">
-
-        <!-- ================= SIDEBAR (Left Panel - Collapsible Sections) ================= -->
-        <aside class="w-full md:w-[380px] border-r border-white/10 bg-black/30 backdrop-blur-xl p-6 flex flex-col gap-5 overflow-y-auto md:max-h-screen shrink-0 custom-scroll">
-
-            <!-- Logo -->
-            <div class="flex items-center justify-between mb-1">
-                <div class="flex items-center gap-3 text-3xl font-semibold tracking-tight">
-                    <div class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-xl">
-                        ✦
-                    </div>
-                    <span class="text-white/90">Astra</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <a href="https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fsdhd%2Frefs%2Fheads%2Fmain%2Fsdhd_video_decoding_quality_comparison.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
-                        <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sdhdicon-white.png" alt="SD/HD icon" class="w-8 h-8 object-contain shrink-0 rounded" />
-                        <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full font-medium">
-                            SD/HD
-                        </span>
-                    </a>
-                    <a href="https://readme.macosxjs.com/?url=https%3A%2F%2Fgithub.com%2Figiteam%2Fdeep3d%2Fblob%2Fmaster%2FREADME.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
-                        <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/3dglasses.png" alt="3D icon" class="w-8 h-8 object-contain shrink-0 rounded" />
-                        <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full font-medium">
-                            3D
-                        </span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- ENHANCE Section (Collapsible) -->
-            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
-                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="enhancePanel">
-                    <h2 class="text-xl font-semibold">Enhance</h2>
-                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
-                </div>
-                <div id="enhancePanel" class="panel-content p-5 pt-0 space-y-5">
-                    <div class="flex rounded-2xl overflow-hidden border border-white/10 mt-2">
-                        <button id="preciseBtn" class="flex-1 py-3 bg-white/15 text-white font-medium transition-all">Precise</button>
-                        <button id="creativeBtn" class="flex-1 py-3 bg-transparent text-white/70 font-medium transition-all">Creative</button>
-                    </div>
-                    <p id="modeDescription" class="text-sm text-white/60 leading-relaxed">
-                        Precise mode retains the mid-late 90s live-action character of the original 640×300 .smk cutscenes while sharpening details.
-                    </p>
-                    <div class="space-y-2.5">
-                        <div class="flex items-center gap-2 text-sm text-white/80">
-                            <i class="fas fa-microchip text-xs text-blue-400"></i> <span>Primary Upscale Model</span>
-                        </div>
-                        <select id="modelSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-white/90 text-sm">
-                            <option value="Starlight Mini" selected>Topaz Starlight Mini (Generative AI)</option>
-                            <option value="Starlight Precise 2.5">Starlight Precise 2.5</option>
-                            <option value="Starlight Creative 1.8">Starlight Creative 1.8</option>
-                            <option value="Proteus Fine Tune">Proteus Fine Tune v4</option>
-                        </select>
-                    </div>
-                    <div class="space-y-2.5">
-                        <div class="flex items-center gap-2 text-sm text-white/80">
-                            <i class="fas fa-sparkles text-xs text-blue-400"></i> <span>Secondary Denoise Pass</span>
-                        </div>
-                        <select id="denoiseSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-white/90 text-sm">
-                            <option value="Nyx" selected>Topaz Nyx (Denoise Pass)</option>
-                            <option value="Nyx Fast">Nyx Fast</option>
-                            <option value="Off">Disabled</option>
-                        </select>
-                    </div>
-                    <div class="flex items-center justify-between pt-1">
-                        <span class="text-sm text-white/80">Include Dark Side cutscenes</span>
-                        <div id="toggleAllScenes" class="w-14 h-8 rounded-full bg-blue-500 relative cursor-pointer transition-all duration-200">
-                            <div class="absolute top-1 w-6 h-6 bg-white rounded-full shadow-md transition-all duration-200" style="right: 4px; left: auto;">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- UPSCALE Section (Collapsible) -->
-            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
-                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="upscalePanel">
-                    <h2 class="text-xl font-semibold">Upscale</h2>
-                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
-                </div>
-                <div id="upscalePanel" class="panel-content p-5 pt-0 space-y-4">
-                    <div class="space-y-2.5">
-                        <div class="flex justify-between text-sm text-white/80">
-                            <span>Output resolution</span>
-                            <span class="text-xs text-white/40">Source: 640 × 300 (.smk)</span>
-                        </div>
-                        <select id="resolutionSelect" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 outline-none text-sm">
-                            <option value="1080p" selected>1080p (1920 × 1080)</option>
-                            <option value="2K">2K (2560 × 1440)</option>
-                            <option value="4K">4K (3840 × 2160)</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Frame interpolation (Collapsible) -->
-            <div class="rounded-3xl bg-white/5 border border-white/10 overflow-hidden">
-                <div class="flex items-center justify-between p-5 cursor-pointer hover:bg-white/5 transition-colors" data-panel="interpolationPanel">
-                    <h2 class="text-xl font-semibold">Frame interpolation</h2>
-                    <i class="fas fa-chevron-up chevron-icon text-white/50"></i>
-                </div>
-                <div id="interpolationPanel" class="panel-content p-5 pt-0 space-y-4">
-                    <p class="text-sm text-white/60">2× frame rate doubling (15 fps → 30 fps) via Topaz Chronos Fast.</p>
-                    <div class="space-y-2">
-                        <div class="flex items-center justify-between text-xs text-white/70">
-                            <span>Interpolation model:</span>
-                            <span class="text-blue-400 font-medium">Chronos Fast (2×)</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <span class="text-xs text-white/70">15 fps → 30 fps</span>
-                            <div class="flex-1 h-1.5 bg-white/20 rounded-full overflow-hidden">
-                                <div class="w-full h-full bg-blue-500 rounded-full"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-auto space-y-3 pt-4 text-xs text-white/40 text-center border-t border-white/10">
-                <p>~35 hrs render • Starlight Mini + Chronos Fast + Nyx</p>
-                <p class="flex justify-center gap-4">
-                    <button id="loadNewVideoBtn" class="hover:text-white/80 transition cursor-pointer">
-                        <i class="fas fa-folder-open mr-1"></i>Load local video
-                    </button>
-                    <button id="resetDemoBtn" class="hover:text-white/80 transition cursor-pointer">
-                        <i class="fas fa-rotate-left mr-1"></i>Reset DF2 preview
-                    </button>
-                </p>
-            </div>
-        </aside>
-
-        <!-- ================= MAIN CONTENT ================= -->
-        <main class="flex-1 flex flex-col p-5 md:p-7 overflow-hidden">
-
-            <!-- Video Preview Panel -->
-            <div class="video-wrapper rounded-3xl border border-white/10 bg-black/40 backdrop-blur-sm overflow-hidden w-full flex flex-col">
-                <div class="relative aspect-video bg-black/90 flex items-center justify-center overflow-hidden">
-                    <!-- HTML5 Video Player (active when user loads a video file) -->
-                    <video id="videoPlayer" class="w-full h-full object-contain mode-precise hidden" playsinline preload="auto"></video>
-
-                    <!-- Default Astra Canvas Stage (renders animated Dark Forces 2: Jedi Knight 1080p Upscale showcase by default) -->
-                    <canvas id="defaultStageCanvas" width="1280" height="720" class="w-full h-full object-contain"></canvas>
-
-                    <!-- Top-left floating badge -->
-                    <div class="absolute top-3 left-3 flex items-center gap-2 bg-black/65 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-full text-xs text-white/85 pointer-events-none">
-                        <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-                        <span id="stageSourceBadge">Starlight Mini 1080p • 30fps (Chronos Fast + Nyx)</span>
-                    </div>
-
-                    <!-- Top-right quick actions (Import Video + Prominent Convert Button) -->
-                    <div class="absolute top-3 right-3 flex items-center gap-2">
-                        <label for="videoUploadInput" class="px-3.5 py-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 rounded-full text-xs font-medium cursor-pointer transition flex items-center gap-1.5">
-                            <i class="fas fa-upload text-blue-400"></i>
-                            <span>Import video</span>
-                        </label>
-                        <input id="videoUploadInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
-
-                        <button id="openConvertTopBtn" type="button" class="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 rounded-full text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 shadow-lg shadow-blue-600/30">
-                            <i class="fas fa-shuffle"></i>
-                            <span>Convert</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- iOS Style Filmstrip (full video thumbnails scrollable) -->
-                <div class="px-4 pt-3 pb-2 border-t border-white/10">
-                    <div class="flex justify-between items-center mb-2 px-1">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-medium text-white/60 tracking-wide">
-                                <i class="far fa-images mr-1"></i> FILMSTRIP
-                            </span>
-                            <span id="activeSceneLabel" class="text-[11px] text-blue-400 font-medium">
-                                Scene 01 — Valley of the Jedi (Light Side)
-                            </span>
-                        </div>
-                        <span id="frameCountBadge" class="text-[11px] bg-white/10 px-2 py-0.5 rounded-full">24 frames</span>
-                    </div>
-
-                    <!-- Scrollable filmstrip container with grab scroll -->
-                    <div id="filmstripContainer" class="filmstrip-container flex gap-2 pb-3 pt-1" style="cursor: grab; overflow-x: auto;">
-                    </div>
-
-                    <!-- Timeline scrubber + Prominent Convert Button in Main Controls -->
-                    <div class="mt-2 flex flex-wrap sm:flex-nowrap items-center gap-3">
-                        <button id="playPauseBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
-                            <i class="fas fa-pause text-sm"></i>
-                        </button>
-                        <div class="flex-1 min-w-[160px] relative">
-                            <input type="range" id="timelineSlider" class="w-full" min="0" max="100" value="0" step="0.01">
-                            <div class="flex justify-between text-[11px] text-white/40 mt-1">
-                                <span id="currentTimeDisplay">00:00</span>
-                                <span id="durationDisplay">42:18</span>
-                            </div>
-                        </div>
-                        <button id="openConvertControlsBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold border border-blue-400/40 shadow-md shadow-blue-600/25 transition flex items-center gap-2 shrink-0 cursor-pointer">
-                            <i class="fas fa-wand-magic-sparkles"></i>
-                            <span>Convert</span>
-                        </button>
-                        <div class="hidden lg:flex text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap items-center">
-                            <i class="fas fa-magic text-blue-400 mr-1.5"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Status indicators -->
-            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
-                    <i class="fas fa-wand-magic text-blue-400 text-sm"></i>
-                    <div><span class="font-semibold">Model:</span> <span id="enhanceModeIndicator">Starlight Mini (Precise)</span></div>
-                </div>
-                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
-                    <i class="fas fa-expand-alt text-blue-400 text-sm"></i>
-                    <div><span class="font-semibold">Upscale:</span> <span id="upscaleIndicator">640×300 → 1080p</span></div>
-                </div>
-                <div class="bg-white/5 rounded-xl border border-white/10 p-2.5 flex items-center gap-2">
-                    <i class="fas fa-film text-blue-400 text-sm"></i>
-                    <div><span class="font-semibold">Pass 2:</span> <span id="globalEffectSpan">Chronos Fast 30fps + Nyx</span></div>
-                </div>
-            </div>
-
-            <!-- Project Notes / Creator Log Card -->
-            <div class="mt-4 rounded-2xl bg-white/5 border border-white/10 p-4 md:p-5 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="text-sm font-semibold text-white/95">Star Wars Jedi Knight: Dark Forces II — All Cutscenes (1080p AI Upscale)</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span class="bg-white/10 text-white/80 px-2.5 py-0.5 rounded-full">640×300 15fps .smk → 1080p 30fps</span>
-                        <span class="bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full">~35 hrs render</span>
-                    </div>
-                </div>
-                <p class="text-xs md:text-sm text-white/75 leading-relaxed">
-                    So, it took some 35 hours of processing on a fairly high end machine, but here's my upscale of all the cutscenes from <span class="text-white font-medium">Dark Forces 2: Jedi Knight</span> in 1080p. The original <span class="text-white/90 font-mono">640×300 15 fps .smk</span> video files were upscaled using <span class="text-blue-300">Topaz Video AI</span> using the new <span class="text-blue-300">Starlight Mini</span> generative AI model. Secondary processing using Topaz again, this time doubling the frame rate with <span class="text-blue-300">Chronos Fast</span> and denoising with <span class="text-blue-300">Nyx</span>. The Dark Side alternate cutscenes are at the end.
-                </p>
-                <p class="text-xs md:text-sm text-white/65 leading-relaxed border-t border-white/10 pt-2.5">
-                    I'm pretty happy with the results, they look much better and I think faithfully retain the mid-late 90s cheesiness of the originals. This isn't perfect though - the tech is still a work in progress. Still a bit of a milestone I think though.
-                </p>
-            </div>
-        </main>
-    </div>
-
-    <!-- ================= SDHD CONVERT MODAL / DRAWER ================= -->
-    <div id="convertModalBackdrop" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
-        <div id="convertModalPanel" class="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-[#131418] border border-white/15 shadow-2xl flex flex-col overflow-hidden">
-
-            <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.03]">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
-                        <i class="fas fa-shuffle text-base"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-lg font-semibold text-white">SDHD Pipeline Converter &amp; Command Builder</h3>
-                        <p class="text-xs text-white/55">Legacy .smk / .bik / BINK / DVD → Starlight Mini 2× → Proteus / Chronos Fast / Nyx → Remake Master</p>
-                    </div>
-                </div>
-                <button id="closeConvertModalBtn" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition cursor-pointer" aria-label="Close converter">
-                    <i class="fas fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Modal Body -->
-            <div class="p-6 overflow-y-auto custom-scroll space-y-6">
-
-                <!-- Active Clip / Target Context Banner -->
-                <div class="rounded-2xl bg-blue-500/10 border border-blue-400/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fas fa-film text-blue-400"></i>
-                        <span class="text-white/75">Active Source / Scene:</span>
-                        <span id="convertActiveClipName" class="font-semibold text-blue-200">01. Nar Shaddaa Cantina — Kyle &amp; 8t88</span>
-                    </div>
-                    <div class="flex items-center gap-2 text-white/60">
-                        <span>Playhead:</span>
-                        <span id="convertPlayheadTime" class="font-mono text-white/90">00:00</span>
-                    </div>
-                </div>
-
-                <!-- Conversion Configuration Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <!-- Source Format -->
-                    <div class="space-y-2">
-                        <label for="convertSourceFormat" class="block text-xs font-medium text-white/75">
-                            <i class="fas fa-file-video text-blue-400 mr-1.5"></i>Source Format
-                        </label>
-                        <select id="convertSourceFormat" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
-                            <option value="smk" selected>Smacker (.smk) — 640×300 15fps</option>
-                            <option value="bik">Bink Video (.bik / RAD)</option>
-                            <option value="dvd">DVD / PS1 / PS2 / Wii Capture</option>
-                            <option value="mp4">Modern MP4 / H.264 / ProRes</option>
-                        </select>
-                    </div>
-
-                    <!-- Pipeline Pass Stage -->
-                    <div class="space-y-2">
-                        <label for="convertPassStage" class="block text-xs font-medium text-white/75">
-                            <i class="fas fa-layer-group text-blue-400 mr-1.5"></i>Pipeline Stage
-                        </label>
-                        <select id="convertPassStage" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
-                            <option value="pre_ingest">Pre-Pass: Legacy → Clean Intermediate</option>
-                            <option value="pass1_starlight" selected>Pass 1: Starlight Mini (2× Base)</option>
-                            <option value="pass2_polish">Pass 2: Proteus + Chronos + Nyx</option>
-                            <option value="remake_export">Final: Remake Master / .bik / .smk</option>
-                        </select>
-                    </div>
-
-                    <!-- Target Resolution -->
-                    <div class="space-y-2">
-                        <label for="convertTargetRes" class="block text-xs font-medium text-white/75">
-                            <i class="fas fa-expand text-blue-400 mr-1.5"></i>Target Resolution
-                        </label>
-                        <select id="convertTargetRes" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
-                            <option value="1080p" selected>1080p (1920 × 1080)</option>
-                            <option value="2K">2K (2560 × 1440)</option>
-                            <option value="4K">4K (3840 × 2160)</option>
-                        </select>
-                    </div>
-
-                    <!-- Target Frame Rate -->
-                    <div class="space-y-2">
-                        <label for="convertTargetFps" class="block text-xs font-medium text-white/75">
-                            <i class="fas fa-gauge-high text-blue-400 mr-1.5"></i>Target Frame Rate
-                        </label>
-                        <select id="convertTargetFps" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
-                            <option value="30" selected>30 fps (Chronos Fast 2×)</option>
-                            <option value="60">60 fps (Smooth Remake)</option>
-                            <option value="native">Keep Source / Native</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Two-Pass SDHD Workflow Summary Strip -->
-                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
-                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
-                        <div class="text-blue-400 font-semibold mb-0.5">0. Ingest</div>
-                        <div class="text-white/75">.smk / .bik / DVD → ProRes 422 HQ</div>
-                    </div>
-                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
-                        <div class="text-blue-400 font-semibold mb-0.5">1. Starlight Mini</div>
-                        <div class="text-white/75">2× temporal AI upscale (no stacked filters)</div>
-                    </div>
-                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
-                        <div class="text-blue-400 font-semibold mb-0.5">2. Pass 2 Polish</div>
-                        <div class="text-white/75">Proteus + Chronos Fast + Nyx</div>
-                    </div>
-                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
-                        <div class="text-blue-400 font-semibold mb-0.5">3. igiteam Remake</div>
-                        <div class="text-white/75">Master + Resolve + .bik/.smk sync</div>
-                    </div>
-                </div>
-
-                <!-- Generated Command Block -->
-                <div class="space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-semibold text-white/85">
-                            <i class="fas fa-terminal text-blue-400 mr-1.5"></i>Generated SDHD Conversion &amp; Pipeline Command
-                        </span>
-                        <div class="flex items-center gap-2">
-                            <span id="copyStatusBadge" class="text-[11px] text-emerald-400 hidden">
-                                <i class="fas fa-check mr-1"></i>Copied!
-                            </span>
-                            <button id="copyCommandBtn" type="button" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white transition cursor-pointer flex items-center gap-1.5">
-                                <i class="far fa-copy"></i>
-                                <span>Copy Command</span>
-                            </button>
-                        </div>
-                    </div>
-                    <pre id="generatedCommandBlock" class="selectable-text w-full rounded-2xl bg-black/80 border border-white/15 p-4 text-xs font-mono text-blue-200 overflow-x-auto leading-relaxed custom-scroll"></pre>
-                </div>
-
-                <!-- Simulated Conversion Progress & Live Log -->
-                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <div class="text-xs font-semibold text-white/90">Simulated Local Conversion &amp; Pipeline Runner</div>
-                            <div id="simStatusLabel" class="text-[11px] text-white/55">Ready — RTX 5090 (32GB) / Local Workstation Profile</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button id="runSimConvertBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5">
-                                <i class="fas fa-play"></i>
-                                <span>Run Conversion</span>
-                            </button>
-                            <button id="downloadRecipeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-medium transition cursor-pointer flex items-center gap-1.5">
-                                <i class="fas fa-download"></i>
-                                <span>Export Log &amp; Recipe</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Progress Bar -->
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-[11px] text-white/60 font-mono">
-                            <span id="simStepText">Idle</span>
-                            <span id="simPercentText">0%</span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-                            <div id="simProgressBar" class="h-full w-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 transition-all duration-150 rounded-full"></div>
-                        </div>
-                    </div>
-
-                    <!-- Console Log Output -->
-                    <div id="simLogBox" class="selectable-text h-36 overflow-y-auto custom-scroll rounded-xl bg-black/75 border border-white/10 p-3 font-mono text-[11px] text-white/75 space-y-1">
-                        <div class="text-white/40">[SDHD] Converter ready. Select source format, pass stage, target resolution, and frame rate.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        (function () {
-            // ---------- DOM Elements ----------
-            const video = document.getElementById('videoPlayer');
-            const defaultCanvas = document.getElementById('defaultStageCanvas');
-            const defaultCtx = defaultCanvas.getContext('2d');
-            const fileInput = document.getElementById('videoUploadInput');
-            const playPauseBtn = document.getElementById('playPauseBtn');
-            const timelineSlider = document.getElementById('timelineSlider');
-            const currentTimeSpan = document.getElementById('currentTimeDisplay');
-            const durationSpan = document.getElementById('durationDisplay');
-            const filmstripContainer = document.getElementById('filmstripContainer');
-            const frameCountBadge = document.getElementById('frameCountBadge');
-            const activeSceneLabel = document.getElementById('activeSceneLabel');
-            const stageSourceBadge = document.getElementById('stageSourceBadge');
-
-            // Sidebar controls
-            const preciseBtn = document.getElementById('preciseBtn');
-            const creativeBtn = document.getElementById('creativeBtn');
-            const modeDescription = document.getElementById('modeDescription');
-            const enhanceModeIndicator = document.getElementById('enhanceModeIndicator');
-            const modelSelect = document.getElementById('modelSelect');
-            const denoiseSelect = document.getElementById('denoiseSelect');
-            const resolutionSelect = document.getElementById('resolutionSelect');
-            const upscaleIndicator = document.getElementById('upscaleIndicator');
-            const globalToggle = document.getElementById('toggleAllScenes');
-            const globalEffectSpan = document.getElementById('globalEffectSpan');
-            const pipelineBadge = document.getElementById('pipelineBadge');
-            const loadNewVideoBtn = document.getElementById('loadNewVideoBtn');
-            const resetDemoBtn = document.getElementById('resetDemoBtn');
-
-            // Convert Modal & Controls
-            const openConvertTopBtn = document.getElementById('openConvertTopBtn');
-            const openConvertControlsBtn = document.getElementById('openConvertControlsBtn');
-            const convertModalBackdrop = document.getElementById('convertModalBackdrop');
-            const closeConvertModalBtn = document.getElementById('closeConvertModalBtn');
-            const convertActiveClipName = document.getElementById('convertActiveClipName');
-            const convertPlayheadTime = document.getElementById('convertPlayheadTime');
-            const convertSourceFormat = document.getElementById('convertSourceFormat');
-            const convertPassStage = document.getElementById('convertPassStage');
-            const convertTargetRes = document.getElementById('convertTargetRes');
-            const convertTargetFps = document.getElementById('convertTargetFps');
-            const generatedCommandBlock = document.getElementById('generatedCommandBlock');
-            const copyCommandBtn = document.getElementById('copyCommandBtn');
-            const copyStatusBadge = document.getElementById('copyStatusBadge');
-            const runSimConvertBtn = document.getElementById('runSimConvertBtn');
-            const downloadRecipeBtn = document.getElementById('downloadRecipeBtn');
-            const simStatusLabel = document.getElementById('simStatusLabel');
-            const simStepText = document.getElementById('simStepText');
-            const simPercentText = document.getElementById('simPercentText');
-            const simProgressBar = document.getElementById('simProgressBar');
-            const simLogBox = document.getElementById('simLogBox');
-
-            // State
-            let usingCustomVideo = false;
-            let currentMode = 'Precise';
-            let includeDarkSide = true;
-            let isPlaying = true;
-            let animationId = null;
-            let currentFilmstripFrames = [];
-            let simTimer = null;
-            let isSimRunning = false;
-
-            // Default showcase timeline state (42m 18s total cutscene reel)
-            const DEFAULT_DURATION = 42 * 60 + 18; // 2538 seconds
-            let demoCurrentTime = 0;
-            let lastRafTime = performance.now();
-
-            const df2Cutscenes = [
-                { title: "01. Nar Shaddaa Cantina — Kyle & 8t88", side: "Light", palette: ["#0c192c", "#1d4ed8", "#38bdf8"] },
-                { title: "02. Jerec's Vengeance — Sulon Homestead", side: "Light", palette: ["#1c1917", "#b45309", "#f59e0b"] },
-                { title: "03. Morgan Katarn's Holodisc & Lightsaber", side: "Light", palette: ["#052e16", "#15803d", "#4ade80"] },
-                { title: "04. Baron's Hed — Yun & Sariss Confrontation", side: "Light", palette: ["#1e1b4b", "#4338ca", "#818cf8"] },
-                { title: "05. Fuel Station Launch — Pursuit of Jerec", side: "Light", palette: ["#172554", "#2563eb", "#93c5fd"] },
-                { title: "06. Falling Tower — Boc Destroys the Map", side: "Light", palette: ["#27150c", "#c2410c", "#fb923c"] },
-                { title: "07. Valley of the Jedi — Maw Duel", side: "Light", palette: ["#1f1218", "#be123c", "#fda4af"] },
-                { title: "08. Light Side Ending — Valley Liberated", side: "Light", palette: ["#082f49", "#0284c7", "#7dd3fc"] },
-                { title: "09. [DARK SIDE] Yun Spared / Path Turns", side: "Dark", palette: ["#18080c", "#991b1b", "#f87171"] },
-                { title: "10. [DARK SIDE] Jan Ors Refusal on Sulon", side: "Dark", palette: ["#1a090d", "#b91c1c", "#ef4444"] },
-                { title: "11. [DARK SIDE] Defeating Jerec in the Valley", side: "Dark", palette: ["#23070b", "#dc2626", "#fca5a5"] },
-                { title: "12. [DARK SIDE] Emperor Kyle Katarn Ending", side: "Dark", palette: ["#140508", "#7f1d1d", "#f87171"] }
-            ];
-
-            // Collapsible panels logic
-            function initCollapsiblePanels() {
-                const headers = document.querySelectorAll('[data-panel]');
-                headers.forEach(header => {
-                    header.addEventListener('click', () => {
-                        const panelId = header.getAttribute('data-panel');
-                        const panel = document.getElementById(panelId);
-                        const chevron = header.querySelector('.chevron-icon');
-                        if (panel.classList.contains('collapsed')) {
-                            panel.classList.remove('collapsed');
-                            chevron.classList.remove('rotated');
-                        } else {
-                            panel.classList.add('collapsed');
-                            chevron.classList.add('rotated');
-                        }
-                    });
-                });
-                document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('collapsed'));
-            }
-            initCollapsiblePanels();
-
-            // Update indicators and sync modal defaults
-            function syncSidebarIndicators() {
-                const res = resolutionSelect.value;
-                upscaleIndicator.innerText = `640×300 → ${res}`;
-
-                const model = modelSelect.value;
-                enhanceModeIndicator.innerText = `${model} (${currentMode})`;
-
-                const denoise = denoiseSelect.value;
-                globalEffectSpan.innerText = denoise === 'Off'
-                    ? 'Chronos Fast 30fps'
-                    : `Chronos Fast 30fps + ${denoise}`;
-                pipelineBadge.innerText = denoise === 'Off'
-                    ? `${model}`
-                    : `${model} + ${denoise}`;
-
-                stageSourceBadge.innerText = `${model} ${res} • 30fps (Chronos Fast${denoise !== 'Off' ? ' + ' + denoise : ''})`;
-
-                if (usingCustomVideo) {
-                    video.classList.toggle('mode-precise', currentMode === 'Precise');
-                    video.classList.toggle('mode-creative', currentMode === 'Creative');
-                }
-
-                // Keep convert target resolution synced if modal isn't mid-edit
-                if (convertTargetRes && !convertModalBackdrop.classList.contains('flex')) {
-                    convertTargetRes.value = res;
-                }
-                buildConversionCommand();
-            }
-
-            resolutionSelect.addEventListener('change', syncSidebarIndicators);
-            modelSelect.addEventListener('change', syncSidebarIndicators);
-            denoiseSelect.addEventListener('change', syncSidebarIndicators);
-
-            // Enhance mode handler
-            function setMode(mode) {
-                currentMode = mode;
-                if (mode === 'Precise') {
-                    modeDescription.innerText = 'Precise mode retains the mid-late 90s live-action character of the original 640×300 .smk cutscenes while sharpening details.';
-                    preciseBtn.classList.add('bg-white/15', 'text-white');
-                    preciseBtn.classList.remove('bg-transparent', 'text-white/70');
-                    creativeBtn.classList.add('bg-transparent', 'text-white/70');
-                    creativeBtn.classList.remove('bg-white/15', 'text-white');
-                } else {
-                    modeDescription.innerText = 'Creative mode applies stronger generative detail synthesis to 90s FMV textures and lighting.';
-                    creativeBtn.classList.add('bg-white/15', 'text-white');
-                    creativeBtn.classList.remove('bg-transparent', 'text-white/70');
-                    preciseBtn.classList.add('bg-transparent', 'text-white/70');
-                    preciseBtn.classList.remove('bg-white/15', 'text-white');
-                }
-                syncSidebarIndicators();
-            }
-            preciseBtn?.addEventListener('click', () => setMode('Precise'));
-            creativeBtn?.addEventListener('click', () => setMode('Creative'));
-
-            // Toggle Dark Side cutscenes inclusion
-            function updateToggleUI() {
-                const knob = globalToggle.querySelector('div');
-                if (includeDarkSide) {
-                    globalToggle.classList.add('bg-blue-500');
-                    globalToggle.classList.remove('bg-white/20');
-                    knob.style.right = '4px';
-                    knob.style.left = 'auto';
-                } else {
-                    globalToggle.classList.add('bg-white/20');
-                    globalToggle.classList.remove('bg-blue-500');
-                    knob.style.right = 'auto';
-                    knob.style.left = '4px';
-                }
-                if (!usingCustomVideo) {
-                    buildDefaultDemoFilmstrip();
-                }
-            }
-            globalToggle?.addEventListener('click', () => {
-                includeDarkSide = !includeDarkSide;
-                updateToggleUI();
-            });
-
-            // Format seconds to mm:ss
-            function formatTime(seconds) {
-                if (isNaN(seconds) || !isFinite(seconds)) return "00:00";
-                const mins = Math.floor(seconds / 60);
-                const secs = Math.floor(seconds % 60);
-                return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-            }
-
-            // Render a stylized Dark Forces 2 FMV frame onto a canvas (for stage & filmstrip)
-            function drawDf2Frame(ctx, w, h, scene, timeSec, isThumb = false) {
-                const [c0, c1, c2] = scene.palette;
-                const grad = ctx.createLinearGradient(0, 0, w, h);
-                grad.addColorStop(0, c0);
-                grad.addColorStop(0.55, c1);
-                grad.addColorStop(1, '#07070a');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, w, h);
-
-                // Subtle 90s FMV anamorphic letterbox glow & lightsaber beam
-                const pulse = 0.5 + 0.5 * Math.sin(timeSec * 3.2);
-                ctx.save();
-                ctx.strokeStyle = c2;
-                ctx.shadowColor = c2;
-                ctx.shadowBlur = isThumb ? 6 : 24;
-                ctx.lineWidth = isThumb ? 2 : 5;
-                ctx.beginPath();
-                const x1 = w * 0.22 + Math.sin(timeSec * 0.9) * (w * 0.04);
-                const y1 = h * 0.72;
-                const x2 = w * 0.62 + Math.cos(timeSec * 1.1) * (w * 0.05);
-                const y2 = h * 0.28;
-                ctx.moveTo(x1, y1);
-                ctx.lineTo(x2, y2);
-                ctx.stroke();
-
-                // Core white saber blade
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = isThumb ? 0.8 : 2;
-                ctx.stroke();
-                ctx.restore();
-
-                // Subtle 640x300 -> 1080p split comparison guide line in main view
-                if (!isThumb) {
-                    const splitX = w * (0.5 + 0.18 * Math.sin(timeSec * 0.35));
-                    ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
-                    for (let y = 0; y < h; y += 4) {
-                        ctx.fillRect(0, y, splitX, 1.5);
-                    }
-
-                    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-                    ctx.lineWidth = 1.5;
-                    ctx.beginPath();
-                    ctx.moveTo(splitX, 0);
-                    ctx.lineTo(splitX, h);
-                    ctx.stroke();
-
-                    ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif';
-                    ctx.fillStyle = 'rgba(255,255,255,0.65)';
-                    ctx.fillText('ORIGINAL .SMK (640×300 • 15fps)', 24, h - 24);
-
-                    ctx.fillStyle = '#93c5fd';
-                    const rightLabel = `STARLIGHT MINI (${resolutionSelect.value} • 30fps)`;
-                    const metrics = ctx.measureText(rightLabel);
-                    ctx.fillText(rightLabel, w - metrics.width - 24, h - 24);
-
-                    ctx.textAlign = 'center';
-                    ctx.fillStyle = 'rgba(255,255,255,0.92)';
-                    ctx.font = '600 22px ui-sans-serif, system-ui, sans-serif';
-                    ctx.fillText(scene.title, w / 2, h / 2 - 8);
-
-                    ctx.fillStyle = 'rgba(255,255,255,0.55)';
-                    ctx.font = '400 14px ui-sans-serif, system-ui, sans-serif';
-                    ctx.fillText(`Dark Forces II: Jedi Knight • ${scene.side} Side Cutscene Reel • Alpha ${(0.85 + pulse * 0.15).toFixed(2)}`, w / 2, h / 2 + 20);
-                    ctx.textAlign = 'left';
-                }
-            }
-
-            function getActiveDefaultDuration() {
-                return includeDarkSide ? DEFAULT_DURATION : Math.floor(DEFAULT_DURATION * (8 / 12));
-            }
-
-            function getSceneForTime(sec, totalDur) {
-                const pool = includeDarkSide
-                    ? df2Cutscenes
-                    : df2Cutscenes.filter(s => s.side === "Light");
-                const idx = Math.min(pool.length - 1, Math.max(0, Math.floor((sec / Math.max(1, totalDur)) * pool.length)));
-                return { scene: pool[idx], index: idx, pool };
-            }
-
-            function buildDefaultDemoFilmstrip() {
-                const totalDur = getActiveDefaultDuration();
-                durationSpan.innerText = formatTime(totalDur);
-                if (demoCurrentTime > totalDur) demoCurrentTime = 0;
-
-                const numFrames = 24;
-                const interval = totalDur / numFrames;
-                const frames = [];
-                const thumbCanvas = document.createElement('canvas');
-                thumbCanvas.width = 120;
-                thumbCanvas.height = 68;
-                const thumbCtx = thumbCanvas.getContext('2d');
-
-                for (let i = 0; i < numFrames; i++) {
-                    const t = i * interval;
-                    const { scene } = getSceneForTime(t, totalDur);
-                    drawDf2Frame(thumbCtx, 120, 68, scene, t, true);
-                    frames.push({
-                        time: t,
-                        imgUrl: thumbCanvas.toDataURL('image/jpeg', 0.72),
-                        index: i,
-                        label: scene.title
-                    });
-                }
-                renderFilmstrip(frames);
-                updateDefaultDemoFrame(0);
-            }
-
-            function updateDefaultDemoFrame(dt) {
-                const totalDur = getActiveDefaultDuration();
-                if (isPlaying) {
-                    demoCurrentTime += dt * 12;
-                    if (demoCurrentTime >= totalDur) demoCurrentTime = 0;
-                }
-                const { scene } = getSceneForTime(demoCurrentTime, totalDur);
-                drawDf2Frame(defaultCtx, defaultCanvas.width, defaultCanvas.height, scene, performance.now() / 1000, false);
-
-                const percent = (demoCurrentTime / totalDur) * 100;
-                timelineSlider.value = percent;
-                currentTimeSpan.innerText = formatTime(demoCurrentTime);
-                activeSceneLabel.innerText = scene.title;
-
-                highlightActiveFilmstrip(demoCurrentTime);
-            }
-
-            function highlightActiveFilmstrip(currentSec) {
-                if (!currentFilmstripFrames.length) return;
-                let activeIndex = 0;
-                for (let i = 0; i < currentFilmstripFrames.length; i++) {
-                    if (currentSec >= currentFilmstripFrames[i].time) {
-                        activeIndex = i;
-                    } else {
-                        break;
-                    }
-                }
-                document.querySelectorAll('.filmstrip-frame').forEach((frame, idx) => {
-                    frame.classList.toggle('active-frame', idx === activeIndex);
-                });
-            }
-
-            // Update timeline from real <video>
-            function updateTimelineFromVideo() {
-                if (!video.duration || isNaN(video.duration)) return;
-                const percent = (video.currentTime / video.duration) * 100;
-                timelineSlider.value = percent;
-                currentTimeSpan.innerText = formatTime(video.currentTime);
-                highlightActiveFilmstrip(video.currentTime);
-            }
-
-            // Seek event
-            timelineSlider.addEventListener('input', (e) => {
-                const pct = parseFloat(e.target.value) / 100;
-                if (usingCustomVideo) {
-                    if (!video.duration) return;
-                    video.currentTime = pct * video.duration;
-                    updateTimelineFromVideo();
-                    if (isPlaying) {
-                        video.pause();
-                        isPlaying = false;
-                        playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
-                    }
-                } else {
-                    const totalDur = getActiveDefaultDuration();
-                    demoCurrentTime = pct * totalDur;
-                    updateDefaultDemoFrame(0);
-                }
-            });
-
-            // Unified RAF loop
-            function startMainLoop() {
-                if (animationId) cancelAnimationFrame(animationId);
-                lastRafTime = performance.now();
-                function loop(now) {
-                    const dt = (now - lastRafTime) / 1000;
-                    lastRafTime = now;
-                    if (usingCustomVideo) {
-                        if (video && !video.paused && video.duration) {
-                            updateTimelineFromVideo();
-                        }
-                    } else {
-                        updateDefaultDemoFrame(dt);
-                    }
-                    animationId = requestAnimationFrame(loop);
-                }
-                animationId = requestAnimationFrame(loop);
-            }
-
-            function togglePlayPause() {
-                if (usingCustomVideo) {
-                    if (!video.src || video.paused || video.ended) {
-                        video.play().catch(e => console.log("play error", e));
-                        isPlaying = true;
-                        playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
-                    } else {
-                        video.pause();
-                        isPlaying = false;
-                        playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
-                    }
-                } else {
-                    isPlaying = !isPlaying;
-                    playPauseBtn.innerHTML = isPlaying
-                        ? '<i class="fas fa-pause text-sm"></i>'
-                        : '<i class="fas fa-play text-sm ml-0.5"></i>';
-                }
-            }
-
-            playPauseBtn.addEventListener('click', togglePlayPause);
-
-            video.addEventListener('ended', () => {
-                isPlaying = false;
-                playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
-                updateTimelineFromVideo();
-            });
-            video.addEventListener('loadedmetadata', () => {
-                durationSpan.innerText = formatTime(video.duration);
-                timelineSlider.max = 100;
-                updateTimelineFromVideo();
-            });
-            video.addEventListener('timeupdate', updateTimelineFromVideo);
-            video.addEventListener('play', () => {
-                isPlaying = true;
-                playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
-            });
-            video.addEventListener('pause', () => {
-                isPlaying = false;
-                playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
-            });
-
-            // ---------- OPTIMIZED FILMSTRIP GENERATION ----------
-            async function generateFilmstrip(videoFile) {
-                return new Promise((resolve) => {
-                    const videoUrl = URL.createObjectURL(videoFile);
-                    const tempVideo = document.createElement('video');
-                    tempVideo.preload = 'auto';
-                    tempVideo.src = videoUrl;
-                    tempVideo.muted = true;
-
-                    tempVideo.addEventListener('loadedmetadata', async () => {
-                        const duration = tempVideo.duration;
-                        let numFrames = Math.min(28, Math.max(16, Math.floor(duration / 1.2)));
-                        if (duration < 5) numFrames = 12;
-                        const interval = duration / numFrames;
-
-                        const captureFrame = (time, idx) => {
-                            return new Promise((captureResolve) => {
-                                const captureVideo = document.createElement('video');
-                                captureVideo.preload = 'auto';
-                                captureVideo.muted = true;
-                                captureVideo.currentTime = time;
-                                captureVideo.src = videoUrl;
-                                captureVideo.crossOrigin = 'anonymous';
-
-                                const onSeeked = () => {
-                                    captureVideo.removeEventListener('seeked', onSeeked);
-                                    const canvas = document.createElement('canvas');
-                                    const ctx = canvas.getContext('2d');
-                                    canvas.width = 120;
-                                    canvas.height = 68;
-                                    ctx.drawImage(captureVideo, 0, 0, canvas.width, canvas.height);
-                                    const imgUrl = canvas.toDataURL('image/jpeg', 0.65);
-                                    captureVideo.pause();
-                                    captureVideo.removeAttribute('src');
-                                    captureVideo.load();
-                                    captureResolve({ time, imgUrl, index: idx });
-                                };
-
-                                captureVideo.addEventListener('seeked', onSeeked, { once: true });
-                                captureVideo.addEventListener('error', () => captureResolve(null));
-                                captureVideo.load();
-                            });
-                        };
-
-                        const capturePromises = [];
-                        for (let i = 0; i < numFrames; i++) {
-                            const time = Math.min(i * interval, Math.max(0, duration - 0.05));
-                            capturePromises.push(captureFrame(time, i));
-                        }
-                        const results = await Promise.all(capturePromises);
-                        const validFrames = results.filter(f => f !== null);
-                        URL.revokeObjectURL(videoUrl);
-                        tempVideo.remove();
-                        resolve(validFrames);
-                    });
-
-                    tempVideo.addEventListener('error', () => {
-                        URL.revokeObjectURL(videoUrl);
-                        resolve([]);
-                    });
-                });
-            }
-
-            // Render filmstrip in scrollable container
-            function renderFilmstrip(frames) {
-                filmstripContainer.innerHTML = '';
-                if (!frames || frames.length === 0) {
-                    filmstripContainer.innerHTML = '<div class="text-white/40 text-sm w-full text-center py-6">No preview frames available</div>';
-                    frameCountBadge.innerText = '0 frames';
-                    currentFilmstripFrames = [];
-                    return;
-                }
-
-                currentFilmstripFrames = frames;
-                frameCountBadge.innerText = `${frames.length} frames`;
-
-                frames.forEach((frame) => {
-                    const frameDiv = document.createElement('div');
-                    frameDiv.className = 'filmstrip-frame rounded-lg overflow-hidden bg-black/60';
-                    frameDiv.style.width = '96px';
-                    frameDiv.style.minWidth = '96px';
-                    if (frame.label) frameDiv.title = frame.label;
-                    frameDiv.innerHTML = `
-                        <img src="${frame.imgUrl}" class="w-full h-14 object-cover" loading="lazy" alt="frame" />
-                        <div class="text-[9px] text-center py-1 text-white/50 bg-black/40">${formatTime(frame.time)}</div>
-                    `;
-                    frameDiv.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        if (usingCustomVideo) {
-                            if (video.duration && frame.time <= video.duration) {
-                                video.currentTime = frame.time;
-                                updateTimelineFromVideo();
-                                if (isPlaying) {
-                                    video.pause();
-                                    isPlaying = false;
-                                    playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
-                                }
-                            }
-                        } else {
-                            demoCurrentTime = frame.time;
-                            updateDefaultDemoFrame(0);
-                        }
-                        frameDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                    });
-                    filmstripContainer.appendChild(frameDiv);
-                });
-            }
-
-            // Drag to scroll functionality
-            function makeScrollableDrag(container) {
-                let isDown = false;
-                let startX;
-                let scrollLeft;
-                container.addEventListener('mousedown', (e) => {
-                    if (e.target.closest('.filmstrip-frame')) return;
-                    isDown = true;
-                    container.style.cursor = 'grabbing';
-                    startX = e.pageX - container.offsetLeft;
-                    scrollLeft = container.scrollLeft;
-                });
-                container.addEventListener('mouseleave', () => {
-                    isDown = false;
-                    container.style.cursor = 'grab';
-                });
-                container.addEventListener('mouseup', () => {
-                    isDown = false;
-                    container.style.cursor = 'grab';
-                });
-                container.addEventListener('mousemove', (e) => {
-                    if (!isDown) return;
-                    e.preventDefault();
-                    const x = e.pageX - container.offsetLeft;
-                    const walk = (x - startX) * 1.2;
-                    container.scrollLeft = scrollLeft - walk;
-                });
-            }
-            makeScrollableDrag(filmstripContainer);
-
-            function appendSimLog(msg, colorClass = 'text-white/75') {
-                const line = document.createElement('div');
-                line.className = colorClass;
-                const stamp = new Date().toLocaleTimeString([], { hour12: false });
-                line.textContent = `[${stamp}] ${msg}`;
-                simLogBox.appendChild(line);
-                simLogBox.scrollTop = simLogBox.scrollHeight;
-            }
-
-            // Load user video file
-            let isLoadingVideo = false;
-            async function loadVideo(file) {
-                if (isLoadingVideo) return;
-                if (!file.type.startsWith('video/')) {
-                    appendSimLog('Rejected non-video file selection.', 'text-amber-400');
-                    return;
-                }
-                isLoadingVideo = true;
-                usingCustomVideo = true;
-
-                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
-                const url = URL.createObjectURL(file);
-                video.src = url;
-                video.classList.remove('hidden');
-                defaultCanvas.classList.add('hidden');
-                activeSceneLabel.innerText = file.name;
-                syncSidebarIndicators();
-                video.load();
-
-                filmstripContainer.innerHTML = '<div class="text-white/40 text-sm w-full text-center py-6"><i class="fas fa-spinner fa-pulse mr-2"></i> Generating filmstrip...</div>';
-
-                video.addEventListener('loadedmetadata', async () => {
-                    durationSpan.innerText = formatTime(video.duration);
-                    updateTimelineFromVideo();
-                    video.play().catch(() => {});
-                    const frames = await generateFilmstrip(file);
-                    renderFilmstrip(frames);
-                    isLoadingVideo = false;
-                }, { once: true });
-
-                video.addEventListener('error', () => {
-                    isLoadingVideo = false;
-                    appendSimLog('Error loading local video file.', 'text-rose-400');
-                }, { once: true });
-            }
-
-            function resetToDefaultAstraShowcase() {
-                usingCustomVideo = false;
-                video.pause();
-                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
-                video.removeAttribute('src');
-                video.classList.add('hidden');
-                defaultCanvas.classList.remove('hidden');
-                demoCurrentTime = 0;
-                isPlaying = true;
-                playPauseBtn.innerHTML = '<i class="fas fa-pause text-sm"></i>';
-                syncSidebarIndicators();
-                buildDefaultDemoFilmstrip();
-            }
-
-            // ---------- SDHD CONVERSION MODAL & COMMAND BUILDER ----------
-            function getResolutionDims(res) {
-                if (res === '4K') return '3840:2160';
-                if (res === '2K') return '2560:1440';
-                return '1920:1080';
-            }
-
-            function buildConversionCommand() {
-                if (!generatedCommandBlock) return;
-                const srcFmt = convertSourceFormat.value;
-                const stage = convertPassStage.value;
-                const res = convertTargetRes.value;
-                const fps = convertTargetFps.value;
-                const dims = getResolutionDims(res);
-                const model = modelSelect.value;
-                const denoise = denoiseSelect.value;
-                const clipSlug = (activeSceneLabel.innerText || 'df2_cutscene')
-                    .toLowerCase()
-                    .replace(/[^a-z0-9]+/g, '_')
-                    .replace(/^_|_$/g, '') || 'df2_cutscene';
-
-                const fpsFlag = fps === 'native' ? '' : ` -r ${fps}`;
-
-                if (stage === 'pre_ingest') {
-                    if (srcFmt === 'bik') {
-                        generatedCommandBlock.textContent =
-`# Step 0A — RAD Bink / Legacy Game Decode & Frame-Accurate Intermediate
-radvideo64.exe decode "${clipSlug}.bik" "${clipSlug}_raw.avi"
-ffmpeg -y -i "${clipSlug}_raw.avi" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
-                    } else if (srcFmt === 'dvd') {
-                        generatedCommandBlock.textContent =
-`# Step 0A — DVD / PS1 / PS2 / Wii Capture Deinterlace & Lossless Intermediate
-ffmpeg -y -i "${clipSlug}_capture.mkv" -vf "yadif=mode=1:parity=auto:deint=1,setsar=1" -c:v prores_ks -profile:v 3 -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
-                    } else {
-                        generatedCommandBlock.textContent =
-`# Step 0A — Legacy .smk (640x300 15fps) -> Frame-Accurate Intermediate
-ffmpeg -y -i "${clipSlug}.${srcFmt}" -vf "setsar=1" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
-                    }
-                } else if (stage === 'pass1_starlight') {
-                    generatedCommandBlock.textContent =
-`# Step 1 (Pass 1) — ${model} 2x Base Upscale (No Stacked Filters; 10GB+ / 16GB+ VRAM)
-# Run in Topaz Video AI / Video Pro (${currentMode} mode) using intermediate input:
-#   Input:  ${clipSlug}_00_intermediate.mov  ->  Output: ${clipSlug}_01_starlight2x.mov
-# Follow with clean scale to ${res} (${dims.replace(':', 'x')}) if needed:
-ffmpeg -y -i "${clipSlug}_01_starlight2x.mov" -vf "scale=${dims}:flags=lanczos" -c:v prores_ks -profile:v 2 -c:a copy "${clipSlug}_01_${res.toLowerCase()}.mov"`;
-                } else if (stage === 'pass2_polish') {
-                    const denoiseNote = denoise === 'Off' ? 'Denoise Disabled' : `${denoise} Denoise Pass`;
-                    generatedCommandBlock.textContent =
-`# Step 2 (Pass 2A/2B/2C) — Proteus Scale + Chronos Fast (${fps === 'native' ? 'Native' : fps + 'fps'}) + ${denoiseNote}
-# 1) Upscale/refine to ${res} (${dims.replace(':', 'x')}) via Proteus (or Iris/Artemis) + ${denoiseNote}
-# 2) Frame interpolation via Chronos Fast (${fps === 'native' ? 'keep rate' : '15fps -> ' + fps + 'fps'})
-ffmpeg -y -i "${clipSlug}_01_starlight2x.mov" -vf "scale=${dims}:flags=lanczos${fps !== 'native' ? ',fps=' + fps : ''}" -c:v prores_ks -profile:v 3 -c:a pcm_s24le "${clipSlug}_02_pass2_${res.toLowerCase()}.mov"`;
-                } else {
-                    generatedCommandBlock.textContent =
-`# Step 3 — Remake Master Delivery & Legacy Game Format Export (${res} @ ${fps === 'native' ? 'native' : fps + 'fps'})
-ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 320k "${clipSlug}_remake_master_${res.toLowerCase()}.mp4"
-# Optional RAD / BINK or Smacker (.smk) re-encode for legacy engine integration:
-# radvideo64.exe compress "${clipSlug}_remake_master_${res.toLowerCase()}.mp4" "${clipSlug}_hd.bik" /#100`;
-                }
-            }
-
-            function openConvertModal() {
-                convertActiveClipName.textContent = activeSceneLabel.textContent || 'Dark Forces II Cutscene';
-                convertPlayheadTime.textContent = currentTimeSpan.textContent || '00:00';
-                buildConversionCommand();
-                convertModalBackdrop.classList.remove('hidden');
-                convertModalBackdrop.classList.add('flex');
-            }
-
-            function closeConvertModal() {
-                convertModalBackdrop.classList.add('hidden');
-                convertModalBackdrop.classList.remove('flex');
-            }
-
-            openConvertTopBtn?.addEventListener('click', openConvertModal);
-            openConvertControlsBtn?.addEventListener('click', openConvertModal);
-            closeConvertModalBtn?.addEventListener('click', closeConvertModal);
-            convertModalBackdrop?.addEventListener('click', (e) => {
-                if (e.target === convertModalBackdrop) closeConvertModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !convertModalBackdrop.classList.contains('hidden')) {
-                    closeConvertModal();
-                }
-            });
-
-            [convertSourceFormat, convertPassStage, convertTargetRes, convertTargetFps].forEach(el => {
-                el?.addEventListener('change', buildConversionCommand);
-            });
-
-            // Copy command using execCommand fallback safe in iFrames
-            copyCommandBtn?.addEventListener('click', () => {
-                const text = generatedCommandBlock.textContent || '';
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                try {
-                    document.execCommand('copy');
-                    copyStatusBadge.classList.remove('hidden');
-                    setTimeout(() => copyStatusBadge.classList.add('hidden'), 1800);
-                } catch (err) {
-                    appendSimLog('Clipboard copy fallback failed; select and copy manually.', 'text-amber-400');
-                }
-                document.body.removeChild(ta);
-            });
-
-            // Simulated conversion runner
-            runSimConvertBtn?.addEventListener('click', () => {
-                if (isSimRunning) return;
-                isSimRunning = true;
-                runSimConvertBtn.disabled = true;
-                runSimConvertBtn.classList.add('opacity-60');
-
-                const steps = [
-                    { pct: 12, step: '0. Demux & Intermediate Prep', log: `Reading ${convertSourceFormat.value.toUpperCase()} source for "${convertActiveClipName.textContent}"...` },
-                    { pct: 38, step: '1. Starlight Mini Temporal Pass', log: `Running ${modelSelect.value} (${currentMode}) 2× temporal frame coherence pass...` },
-                    { pct: 68, step: '2. Proteus + Chronos Fast + Nyx', log: `Applying ${convertTargetRes.value} scaling, ${convertTargetFps.value}fps interpolation & ${denoiseSelect.value} cleanup...` },
-                    { pct: 90, step: '3. Audio Sync & Master Mux', log: `Verifying A/V sync at playhead ${convertPlayheadTime.textContent} and packaging master...` },
-                    { pct: 100, step: 'Completed (Simulated)', log: `Finished SDHD conversion recipe for ${convertTargetRes.value} @ ${convertTargetFps.value}fps.` }
-                ];
-
-                let idx = 0;
-                simProgressBar.style.width = '0%';
-                simPercentText.textContent = '0%';
-                simStatusLabel.textContent = 'Simulating local workstation conversion...';
-
-                if (simTimer) clearInterval(simTimer);
-                simTimer = setInterval(() => {
-                    const current = steps[idx];
-                    simProgressBar.style.width = `${current.pct}%`;
-                    simPercentText.textContent = `${current.pct}%`;
-                    simStepText.textContent = current.step;
-                    appendSimLog(current.log, idx === steps.length - 1 ? 'text-emerald-400' : 'text-white/80');
-                    idx++;
-                    if (idx >= steps.length) {
-                        clearInterval(simTimer);
-                        simTimer = null;
-                        isSimRunning = false;
-                        runSimConvertBtn.disabled = false;
-                        runSimConvertBtn.classList.remove('opacity-60');
-                        simStatusLabel.textContent = 'Simulation complete — Ready to export recipe & log';
-                    }
-                }, 550);
-            });
-
-            // Download conversion recipe & log file
-            downloadRecipeBtn?.addEventListener('click', () => {
-                const logLines = Array.from(simLogBox.children).map(d => d.textContent).join('\n');
-                const content = [
-                    '=== ASTRA / SDHD CONVERSION RECIPE & LOG ===',
-                    `Scene / Source: ${convertActiveClipName.textContent}`,
-                    `Source Format: ${convertSourceFormat.value}`,
-                    `Pipeline Stage: ${convertPassStage.value}`,
-                    `Target Resolution: ${convertTargetRes.value}`,
-                    `Target Frame Rate: ${convertTargetFps.value}`,
-                    `Primary Model: ${modelSelect.value} (${currentMode})`,
-                    `Secondary Denoise: ${denoiseSelect.value}`,
-                    '',
-                    '--- COMMAND ---',
-                    generatedCommandBlock.textContent || '',
-                    '',
-                    '--- LOG ---',
-                    logLines
-                ].join('\n');
-
-                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `sdhd-convert-recipe-${convertTargetRes.value.toLowerCase()}.txt`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                appendSimLog('Exported conversion recipe & log file.', 'text-blue-300');
-            });
-
-            // Drag and drop + file upload
-            function setupUpload() {
-                const container = document.querySelector('.video-wrapper');
-                container.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    container.classList.add('ring-2', 'ring-blue-500/60');
-                });
-                container.addEventListener('dragleave', () => {
-                    container.classList.remove('ring-2', 'ring-blue-500/60');
-                });
-                container.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    container.classList.remove('ring-2', 'ring-blue-500/60');
-                    const file = e.dataTransfer.files[0];
-                    if (file && file.type.startsWith('video/')) loadVideo(file);
-                });
-                fileInput.addEventListener('change', (e) => {
-                    if (e.target.files.length) loadVideo(e.target.files[0]);
-                });
-                loadNewVideoBtn?.addEventListener('click', () => fileInput.click());
-                resetDemoBtn?.addEventListener('click', resetToDefaultAstraShowcase);
-            }
-
-            setupUpload();
-            syncSidebarIndicators();
-            buildDefaultDemoFilmstrip();
-            startMainLoop();
-
-            window.addEventListener('beforeunload', () => {
-                if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
-                if (simTimer) clearInterval(simTimer);
-            });
-        })();
-    </script>
-</body>
-</html>
+<body>
+
+<div id="bar">
+  <input id="url" type="text" placeholder="https://github.com/owner/repo  ·  …/blob/main/README.md  ·  owner/repo">
+  <button id="load">Load</button>
+  <button id="engine" title="Toggle renderer: local marked.js (default, no limit) vs GitHub API (exact, 60/hr, 4KB body limit)">
+    Renderer: local
+  </button>
+  <button id="copy" title="Copy the resolved README URL to the clipboard">Copy</button>
+  <button id="open" title="Open the actual README on GitHub in a new tab">Open ↗</button>
+</div>
+<div id="status"></div>
+<div id="error"></div>
+<div id="readme-wrap">
+  <article id="readme" class="markdown-body"><p><a href="https://sdhd.macosxjs.com/"><img src="./sdhd_files/image.jpg" alt="Starlight Mini Header"></a></p>
+<h1>Topaz Starlight Mini — Upscaling Workflow, Benchmarks &amp; PC Build Guide</h1>
+<p>Topaz <strong>Starlight Mini</strong> is a local desktop diffusion-based video upscaling model from Topaz Labs designed to restore old, low-resolution, or degraded footage—such as VHS, Mini-DV, SD, interlaced, and 8–16mm film—at up to 4K resolution. Unlike older GAN models, it analyzes surrounding frames for temporal consistency and runs locally on supported windows only hardware.</p>
+<h2>Key Capabilities &amp; Output</h2>
+<ul>
+<li><strong>Target footage:</strong> Best suited for archival, vintage, compressed, or damaged video rather than clean modern source material.</li>
+<li><strong>Resolution &amp; formats:</strong> Supports outputs up to 4K (from a minimum <code>1280×720</code>) with codecs including AV1, VP9, H.264, and H.265 (plus EXR and interlaced frame handling in Video AI).</li>
+<li><strong>Visual character:</strong> Produces natural-looking faces and reduced flicker or banding, often with a softer look or subtle haze that may benefit from minor brightness or contrast tweaks.</li>
+<li><strong>Performance trade-offs:</strong> Because it uses diffusion, rendering is much slower than standard non-diffusion models, though local rendering avoids per-frame cloud credit costs.</li>
+</ul>
+<h2>Hardware &amp; Software Requirements</h2>
+<p>According to Starlight Mini documentation, running the model locally requires:</p>
+<ul>
+<li><strong>NVIDIA:</strong> <code>10GB+</code> VRAM minimum (<code>16GB+</code> recommended), compute capability <code>7.0+</code>, and <code>32GB</code> system RAM <em>(version 1.7.0 removed the Pro account requirement for Starlight Mini and roughly doubled speed on NVIDIA cards with over 12GB VRAM)</em>.</li>
+<li><strong>AMD:</strong> <code>20GB+</code> VRAM and <code>32GB</code> system RAM.</li>
+<li><strong>Mac:</strong> Apple Silicon with <code>36GB+</code> unified memory.</li>
+</ul>
+<blockquote>
+<p>For more details on the broader diffusion lineup, see <strong>Project Starlight</strong>. Users on Reddit agree that Starlight Mini uses surrounding frames to maintain temporal coherence and benefits from higher VRAM. Similarly, users in a Facebook group agree that it renders old, compressed footage and faces naturally without heavy over-smoothing, despite slow render speeds.</p>
+</blockquote>
+<p>See how Starlight Mini compares to cloud Project Starlight on archival footage like VHS and Mini-DV.</p>
+<h1>Topaz Starlight Mini — Upscaling Workflow, Benchmarks &amp; PC Build Guide</h1>
+<p>A reference guide documenting <strong>Topaz Video AI / Topaz Video Pro</strong> (specifically the <strong>Starlight Mini</strong> generative diffusion model) for upscaling retro FMV cutscenes, DVD footage, and game assets.</p>
+<hr>
+<h2>1. Model &amp; Pipeline Breakdown</h2>
+<p><strong>Starlight Mini</strong> is a temporal, multi-frame diffusion video upscaling model (using information from both preceding and following frames to maintain temporal coherence). Because it is heavily GPU- and VRAM-bound, the community-proven optimal workflow uses a <strong>two-pass pipeline</strong> rather than forcing Starlight Mini straight to 4K.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Stage / Component</th>
+<th align="left">Model / Tool</th>
+<th align="left">Purpose</th>
+<th align="left">Key Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Pass 1 (Base Upscale &amp; Detail Synthesis)</strong></td>
+<td align="left"><strong>Topaz Starlight Mini</strong> <em>(Generative AI)</em></td>
+<td align="left">Reconstructs fine detail, restores degraded 90s/00s FMV &amp; DVD textures, and maintains temporal consistency across neighboring frames.</td>
+<td align="left"><strong>2× upscale</strong> from low-res source (e.g., <code>640×300</code> or <code>720×576</code> → <code>1080p</code> / <code>~1280×776</code>). Do <strong>not</strong> stack other filters in this pass.</td>
+</tr>
+<tr>
+<td align="left"><strong>Pass 2A (Final Resolution Scale)</strong></td>
+<td align="left"><strong>Proteus</strong> <em>(or Iris / Artemis)</em></td>
+<td align="left">Scales the clean Pass 1 output up to final delivery resolution (<code>1080p</code> → <code>4K</code>).</td>
+<td align="left">Much faster than running Starlight Mini directly at 4K with nearly identical visual quality.</td>
+</tr>
+<tr>
+<td align="left"><strong>Pass 2B (Frame Rate Doubling)</strong></td>
+<td align="left"><strong>Chronos Fast</strong></td>
+<td align="left">Doubles low frame-rate sources (<code>15 fps</code> → <code>30 fps</code> or <code>24p</code>/<code>25p</code> → <code>50p</code>/<code>60p</code>).</td>
+<td align="left">Smooths choppy retro cutscene playback (e.g., <code>.smk</code> / <code>.bik</code> game files).</td>
+</tr>
+<tr>
+<td align="left"><strong>Pass 2C (Cleanup &amp; Grain)</strong></td>
+<td align="left"><strong>Nyx</strong> <em>(+ optional DaVinci Resolve)</em></td>
+<td align="left">Removes residual diffusion noise; optional <code>0.3px</code> slight blur + subtle film grain in post.</td>
+<td align="left">Prevents the "oversharpened" or "comic book" AI look on 3D-rendered/live-action FMVs.</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>2. Real-World Hardware &amp; Render Time Benchmarks</h2>
+<table>
+<thead>
+<tr>
+<th align="left">Source Footage</th>
+<th align="left">Source Spec</th>
+<th align="left">Target Spec</th>
+<th align="left">Pipeline Used</th>
+<th align="left">Hardware Spec</th>
+<th align="left">Render Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>Tears For Fears — Everybody Wants to Rule the World</strong> <em>(DVD)</em></td>
+<td align="left"><code>720×576</code> @ <code>25p</code> (<code>48 sec</code>)</td>
+<td align="left"><code>1280×776</code> @ <code>25p</code></td>
+<td align="left">Starlight Mini</td>
+<td align="left"><strong>i7-13700</strong>, <strong>64 GB DDR5</strong>, <strong>RTX 4070 Ti (12 GB)</strong></td>
+<td align="left"><strong>45m 28s</strong> <em>(~56.8× real-time; ~0.44 fps)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>Dark Forces 2: Jedi Knight</strong> <em>(All Cutscenes)</em></td>
+<td align="left"><code>640×300</code> @ <code>15 fps</code> (<code>.smk</code>)</td>
+<td align="left"><code>1920×1080</code> @ <code>30 fps</code></td>
+<td align="left"><strong>Pass 1:</strong> Starlight Mini<br><strong>Pass 2:</strong> Chronos Fast + Nyx</td>
+<td align="left">High-end desktop (NVIDIA RTX)</td>
+<td align="left"><strong>~35 hours</strong> <em>(full cutscene reel)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>C&amp;C: Red Alert 2 Intro</strong> <em>(~4 min)</em></td>
+<td align="left">Low-res FMV</td>
+<td align="left"><code>3840×2160</code> (<code>4K</code>)</td>
+<td align="left"><strong>Pass 1:</strong> Starlight Mini (2×)<br><strong>Pass 2:</strong> Proteus + Resolve</td>
+<td align="left"><strong>i5-13600K</strong>, <strong>32 GB RAM</strong>, <strong>RTX 4090 (24 GB)</strong></td>
+<td align="left"><strong>~7 hours total</strong> <em>(~6h Starlight Mini + ~1h Proteus)</em></td>
+</tr>
+<tr>
+<td align="left"><strong>4K 30-sec Clip Comparison</strong></td>
+<td align="left"><code>1080p</code> / <code>4K</code> (<code>30 sec</code>)</td>
+<td align="left"><code>4K</code></td>
+<td align="left">Starlight Mini</td>
+<td align="left"><strong>RTX 4070 (12 GB)</strong> vs <strong>RTX 5090 (32 GB)</strong></td>
+<td align="left"><strong>~8 hours</strong> <em>(4070)</em> vs <strong>~30 mins</strong> <em>(5090)</em></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>3. Recommended PC Build Specs for Game Projects</h2>
+<p>Starlight Mini scales primarily with <strong>NVIDIA Tensor Core throughput</strong> and <strong>VRAM capacity</strong> (higher VRAM allows larger temporal frame windows and prevents out-of-memory slowdowns).</p>
+<table>
+<thead>
+<tr>
+<th align="left">Component</th>
+<th align="left">Minimum Viable (Entry)</th>
+<th align="left">Sweet Spot (Price / Performance)</th>
+<th align="left">Heavy Production (Multi-Project / 4K)</th>
+<th align="left">Why It Matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>GPU (Critical)</strong></td>
+<td align="left"><strong>RTX 4070 / 4070 Ti</strong> <em>(12 GB VRAM)</em></td>
+<td align="left"><strong>RTX 4080 Super / RTX 5070 Ti / RTX 5080</strong> <em>(16 GB VRAM)</em></td>
+<td align="left"><strong>RTX 4090 (24 GB)</strong> or <strong>RTX 5090 (32 GB)</strong></td>
+<td align="left">Windows + NVIDIA CUDA/Tensor is mandatory for local Starlight Mini. <strong>16 GB+ VRAM</strong> unlocks faster temporal processing; 24–32 GB avoids VRAM bottlenecks completely.</td>
+</tr>
+<tr>
+<td align="left"><strong>CPU</strong></td>
+<td align="left">Intel i5-13600K / Ryzen 7 7700X</td>
+<td align="left">Intel i7-13700K / 14700K or Ryzen 9 7900X</td>
+<td align="left">Ryzen 9 9950X / Intel Core Ultra 9</td>
+<td align="left">Handles <code>.smk</code>/<code>.bik</code> decoding, FFmpeg encoding, and Pass 2 filter pipelines without starving the GPU.</td>
+</tr>
+<tr>
+<td align="left"><strong>System RAM</strong></td>
+<td align="left"><strong>32 GB DDR5</strong></td>
+<td align="left"><strong>64 GB DDR5</strong></td>
+<td align="left"><strong>64 GB – 128 GB DDR5</strong></td>
+<td align="left">64 GB prevents memory pressure during multi-hour renders and background video editing.</td>
+</tr>
+<tr>
+<td align="left"><strong>Storage</strong></td>
+<td align="left">1 TB NVMe Gen4 SSD</td>
+<td align="left">2 TB NVMe Gen4 SSD <em>(OS/Apps + Scratch)</em></td>
+<td align="left">2 TB NVMe Scratch + 4 TB+ Archive SSD/HDD</td>
+<td align="left">Intermediate lossless/ProRes renders between Pass 1 and Pass 2 consume large amounts of fast scratch space.</td>
+</tr>
+<tr>
+<td align="left"><strong>Cooling &amp; PSU</strong></td>
+<td align="left">750W Gold + Good Airflow</td>
+<td align="left">850W ATX 3.0 Gold + 240/360mm AIO</td>
+<td align="left">1000W–1200W ATX 3.0 Platinum + High-Airflow Case</td>
+<td align="left">Sustained 100% GPU load for <strong>6–35+ hours</strong> generates heavy sustained heat; good case exhaust is essential.</td>
+</tr>
+</tbody></table>
+<hr>
+<table>
+  <tbody><tr>
+    <td width="220" align="center" valign="middle">
+      <img src="./sdhd_files/nvidia-rtx-5090.png" width="200" alt="NVIDIA GeForce RTX 5090">
+    </td>
+    <td valign="middle">
+      <strong>RTX 5090 — 32GB</strong><br><br>
+      Excellent single-GPU workstation foundation for your restoration workload.
+    </td>
+  </tr>
+  <tr>
+    <td width="220" align="center" valign="middle">
+      <img src="./sdhd_files/nvidia-rtx-pro-6000-blackwell.png" width="200" alt="NVIDIA RTX PRO 6000">
+    </td>
+    <td valign="middle">
+      <strong>RTX PRO 6000 — 96GB</strong><br><br>
+      For workloads that genuinely need the additional VRAM, professional features or larger local AI models.
+    </td>
+  </tr>
+  <tr>
+    <td width="220" align="center" valign="middle">
+      <img src="./sdhd_files/nvidia-8-gpu-server.png" width="200" alt="Supermicro 8-GPU AI Server">
+    </td>
+    <td valign="middle">
+      <strong>8-GPU server</strong><br><br>
+      Only makes economic sense when you have enough independent jobs to keep multiple GPUs busy.
+    </td>
+  </tr>
+</tbody></table>
+
+<h2>4. Practical Tips Before Starting Long Renders</h2>
+<ol>
+<li><strong>Always 2× First, Scale to 4K Second:</strong> Feed <code>640×300</code> or <code>720×576</code> sources into <strong>Starlight Mini</strong> at <code>2×</code> (<code>1080p</code> / <code>720p</code> class), then run <strong>Proteus</strong> + <strong>Chronos Fast</strong> + <strong>Nyx</strong> in a second pass.</li>
+<li><strong>Watch Text &amp; UI Elements:</strong> Diffusion models can garble small text, HUD numbers, or distant flags—keep overlay/UI elements separate in game engines when possible, or mask them in post.</li>
+<li><strong>Disable Windows Auto-Restart:</strong> Pause Windows Updates and sleep timers before starting 12–35 hour batch jobs.</li>
+<li><strong>Archive Your Local Setup:</strong> Back up your tested <strong>Topaz Video Pro 1.7.2 (x64)</strong> installer alongside its downloaded <code>models</code> cache folder (<code>C:\ProgramData\Topaz Labs LLC\...</code>) and export finished game cutscenes as high-bitrate intermediate masters.</li>
+</ol>
+<div class="sdhd-image-grid">
+  <a href="https://raw.githubusercontent.com/igiteam/sdhd/main/BINK-RAD-TOOL-background.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/igiteam/sdhd/main/BINK-RAD-TOOL-background.png" alt="BINK-RAD-TOOL-background.png"></a>
+  <a href="https://raw.githubusercontent.com/igiteam/sdhd/main/OPENJKF2_VIDEO_SMK_CONVERT.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/igiteam/sdhd/main/OPENJKF2_VIDEO_SMK_CONVERT.png" alt="OPENJKF2_VIDEO_SMK_CONVERT.png"></a>
+  <a href="https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/igiteam/sdhd/main/bink_bik_to_smk.png" alt="bink_bik_to_smk.png"></a>
+  <a href="https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/igiteam/sdhd/main/SDHD_Comparator_Async_GPU_Decode.1.png" alt="SDHD_Comparator_Async_GPU_Decode.1.png"></a>
+  <a href="https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png" target="_blank" rel="noopener noreferrer"><img src="https://raw.githubusercontent.com/igiteam/sdhd/main/sw_jkdf2_videos_hd_titlescreen.png" alt="sw_jkdf2_videos_hd_titlescreen.png"></a>
+</div>
+<h1>Starlight Mini — Render Times &amp; Hardware Guide</h1>
+<h2>10-Second Clip (RTX 5090, 240 frames @ 24fps)</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Source → Output</th>
+<th>Reported Speed</th>
+<th>Time for 10s Clip</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Best case</strong></td>
+<td>480p → 960p (2×)</td>
+<td>~0.9–1.0 fps</td>
+<td><strong>~4–4.5 min</strong></td>
+</tr>
+<tr>
+<td><strong>Animation/clean source</strong></td>
+<td>640×480 → 1440p (3×)</td>
+<td>~0.4–0.53 fps</td>
+<td><strong>~8–10 min</strong></td>
+</tr>
+<tr>
+<td><strong>Typical HD</strong></td>
+<td>1080p → 4K (2×)</td>
+<td>~0.1–0.175 fps</td>
+<td><strong>~23–40 min</strong></td>
+</tr>
+<tr>
+<td><strong>Heavy/worst case</strong></td>
+<td>1080p → 4K (2×), complex motion</td>
+<td>~0.1 fps</td>
+<td><strong>~40 min</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>All figures are for the <strong>RTX 5090 32GB</strong> — the fastest consumer card for this workload.</li>
+<li>The 1080p→4K range (0.1–0.175 fps) reflects the spread across user reports; 0.1 fps is the conservative figure, 0.175 fps the optimistic one.</li>
+<li>A 4090 is ~12–15% slower than these numbers, so add roughly 15% if testing on one.</li>
+<li>Topaz officially warns renders can take "hours to multiple days" for longer clips — a 10-second test is the sane way to benchmark before committing.</li>
+</ul>
+<p><strong>Practical takeaway:</strong> test with a 10-second clip at your <em>actual</em> target resolution. If you're feeding it 1080p and doubling to 4K, budget <strong>~30–40 minutes per 10 seconds</strong> and plan accordingly.</p>
+<hr>
+<h2>10-Minute Video (RTX 5090, 14,400 frames @ 24fps)</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Measured Speed (RTX 5090)</th>
+<th>Estimated Time for 10-Minute Video</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Low-resolution animation</strong> (640×480, 3× magnification)</td>
+<td>~0.53 fps</td>
+<td><strong>~7.5 hours</strong></td>
+</tr>
+<tr>
+<td><strong>1080p source</strong> (2× magnification)</td>
+<td>~0.1–0.175 fps</td>
+<td><strong>~22.8–40 hours</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Key data source:</strong> In user tests, the RTX 5090 renders 1080p 2× magnification at only about 0.175 fps, roughly 12–15% faster than the RTX 4090. Another user directly reported 1080p 2× magnification only achieves 0.1 fps. Additionally, reports of rendering a 20-second clip taking 2–3 hours also align with the order of magnitude above.</p>
+<hr>
+<h2>"Best Graphics Card" Assessment</h2>
+<p>For Starlight Mini, the conclusion is very clear: <strong>the RTX 5090 32GB is the best choice for consumer/prosumer users, and there is no "next tier" option worth the extra expense.</strong></p>
+<ul>
+<li><strong>RTX 5090 vs RTX 4090:</strong> The 5090 is approximately <strong>12–15% faster</strong>, with limited improvement, but it is indeed the fastest consumer-grade card.</li>
+<li><strong>RTX 5090 vs RTX PRO 6000 (96GB):</strong> Professional-grade cards show almost no advantage. Topaz official unofficial testing showed that the RTX PRO 6000 renders a 10-second clip in 31 minutes, while the 5090 takes 37 minutes — a difference of only <strong>6 minutes</strong>. Other users have observed that Starlight Mini's VRAM usage never exceeds 30GB, so the 5090's 32GB is basically sufficient, and the extra VRAM on professional cards goes to waste.</li>
+<li><strong>Puget Systems' professional testing</strong> also confirms: if you don't need professional drivers or multi-GPU, <strong>the RTX 5090's performance is comparable to the RTX PRO 6000</strong>.</li>
+</ul>
+<p><strong>In simple terms:</strong> don't count on the H100 or RTX PRO 6000 to save you. Their high prices don't translate into faster rendering speeds for Starlight Mini. The RTX 5090 is the current performance ceiling, but even so, for 1080p footage, a 10-minute clip basically means <strong>rendering overnight or longer</strong>.</p>
+<h1>Windows Cloud Host Rental — Starlight Mini Reality Check</h1>
+<p>Starlight Mini needs <strong>Windows + a display driver + DirectX support</strong>. Running it on cloud Windows VMs is itself a major minefield: Topaz officially does not support VM licensing, and users have reported that even with an H100 on Azure Windows VMs, the GPU is not recognized at all because H100 lacks Windows display drivers.</p>
+<h2>Windows Cloud Host Rental Cost Comparison (RTX 5090 level)</h2>
+<table>
+<thead>
+<tr>
+<th>Provider / Solution</th>
+<th>Windows Support</th>
+<th>Graphics Card Model</th>
+<th>VRAM</th>
+<th>Price (USD)</th>
+<th>Price per Hour</th>
+<th>Key Limitations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>HOSTKEY</strong></td>
+<td>Virtual server (Windows optional)</td>
+<td>RTX 5090</td>
+<td>32GB</td>
+<td>€449/month (≈$0.624/hr)</td>
+<td><strong>~$0.62/hr</strong></td>
+<td>Actual hourly availability uncertain; server-grade environment, may also have driver issues</td>
+</tr>
+<tr>
+<td><strong>LowEndTalk listing (LA)</strong></td>
+<td>Windows VPS</td>
+<td>RTX 5090</td>
+<td>Not specified</td>
+<td>$300/month</td>
+<td><strong>~$0.41/hr</strong></td>
+<td>Forum listing, reliability unknown, no formal SLA</td>
+</tr>
+<tr>
+<td><strong>Shadow PC Pro (Power)</strong></td>
+<td>✅ Native Windows 11</td>
+<td>RTX A4500 (20GB VRAM)</td>
+<td>20GB</td>
+<td>Monthly subscription</td>
+<td><strong>Not billed hourly</strong></td>
+<td><strong>Not a 5090</strong>; VRAM insufficient; Max 8-hour sessions (Always On extra)</td>
+</tr>
+<tr>
+<td><strong>Vast.ai / RunPod (Linux)</strong></td>
+<td>❌ Linux</td>
+<td>RTX 5090</td>
+<td>32GB</td>
+<td>$0.37–$1.19/hr</td>
+<td>Low</td>
+<td><strong>Cannot run Starlight Mini GUI</strong>, ruled out</td>
+</tr>
+</tbody></table>
+<h1>NVIDIA GeForce RTX 5090 — Key Specifications</h1>
+<p>The NVIDIA GeForce RTX 5090 features <strong>32 GB of GDDR7 VRAM</strong> on a <strong>512-bit memory bus</strong>, delivering up to <strong>1,792 GB/s (~1.79 TB/s)</strong> of memory bandwidth on the Blackwell architecture.</p>
+<h2>Key Specifications</h2>
+<ul>
+<li><strong>VRAM:</strong> 32 GB GDDR7 (512-bit bus, ~1.79 TB/s bandwidth)</li>
+<li><strong>GPU &amp; Cores:</strong> Blackwell GB202, <strong>21,760 CUDA cores</strong>, 170 4th-gen RT cores, 680 5th-gen Tensor cores (<strong>3,352 AI TOPS</strong>)</li>
+<li><strong>Clock Speeds:</strong> 2.01 GHz base / ~2.41 GHz reference boost (higher on factory-OC partner models)</li>
+<li><strong>Power &amp; Interface:</strong> <strong>575W TDP</strong> (1000W+ PSU recommended), PCIe 5.0 x16, DisplayPort 2.1 / HDMI 2.1, DLSS 4</li>
+</ul>
+<h2>What 32 GB GDDR7 Enables</h2>
+<ul>
+<li><strong>Gaming:</strong> Handles 4K and high-refresh/8K workloads with full ray tracing and DLSS 4 without memory bottlenecks.</li>
+<li><strong>AI &amp; Local LLMs:</strong> Supports larger models, longer context windows, and higher batch sizes for fine-tuning (such as 7B–30B models) or quantized 70B+ inference compared to 24 GB cards.</li>
+<li><strong>3D &amp; Creative Work:</strong> Fits most complex 3D rendering scenes, heavy textures, and generative video/image pipelines in VRAM.</li>
+</ul>
+<p><a href="./sdhd_files/starlight-mini-model.png"><img src="./sdhd_files/starlight-mini-model.png" alt="starlight-mini-model.png"></a></p>
+<p><a href="./sdhd_files/starlight-mini-model-example.png"><img src="./sdhd_files/starlight-mini-model-example.png" alt="starlight-mini-model-example.png"></a></p>
+<p>I've read the Puget Systems article. Here's the cleaned-up version, stripped of ads, navigation, Disqus, and tracking junk, keeping the hardware testing data and image links stacked vertically as you asked.</p>
+<hr>
+<h1>Best Consumer GPUs for Topaz's Starlight Models (Puget Systems)</h1>
+<h2>Introduction</h2>
+<p>Enhancing video footage can be hardware-intensive, especially with AI models. Some models are cloud-only because their requirements exceed even high-end desktops. Topaz Video is available via web and desktop app, with proprietary AI models. Some are "precise" (improve specific aspects without altering pixels), others are "creative"/generative diffusion models like Starlight, which reconstruct each frame while maintaining temporal consistency.</p>
+<p>Each Starlight variant targets specific enhancement types, and access depends on local vs. remote processing. Topaz's web platform offers some Starlight models plus the more complex Astra set, but processing is cloud-only, costs credits, and limits models/codecs. High-end workstations can run Topaz Video locally via NeuroServer to process all Starlight variants without cloud costs. No public benchmark existed for current-gen GPU performance on these models locally, so Puget conducted their own tests.</p>
+<h2>Testing Methodology</h2>
+<p>All testing was manual in <strong>Topaz Video version 1.6.1</strong>. Scope: Starlight Mini, Starlight Sharp, Starlight Fast 2, Starlight Precise 2.5. (Starlight Precise 2.6 was not available during testing; now in v1.7.)</p>
+<p>Source clip: <strong>1920×1080, H.264 8-bit 4:2:0 AVC, .mp4, 23.976 FPS, 10 seconds runtime.</strong> For each variant, <strong>60 frames (~2.5 seconds)</strong> were processed rather than the full 10 seconds to keep testing manageable. All clips upscaled <strong>2×</strong> (max output 4K/3840×2160).</p>
+<p>Five back-to-back exports per card to capture variance. Total Processing Time (TPT) extracted from Topaz log files, averaged across five runs, divided by 60 frames = <strong>seconds per frame (SPF)</strong>. SPF chosen over FPS because even the fastest model takes &gt;1 second per frame.</p>
+<p>TPT reflects only actual processing work — <strong>not</strong> model loading, NeuroServer optimization, or export. Real-world usage takes longer.</p>
+<table>
+<thead>
+<tr>
+<th>Source Video Format</th>
+<th>Frames Processed</th>
+<th>Upscale Settings</th>
+<th>Starlight Variant</th>
+<th># of Processing Runs</th>
+<th>SPF Calculation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1920×1080 8bit 4:2:0, 23.976 FPS</td>
+<td>60 Frames (2.5 seconds)</td>
+<td>2x</td>
+<td>Mini / Fast 2 (Local) / Sharp / Precise 2.5</td>
+<td>5</td>
+<td>Average TPT of Runs 1–5 ÷ 60 frames</td>
+</tr>
+</tbody></table>
+<p>Processing settings: max process 1, max memory 100%, single GPU. GPU settings optimized for single-video processing; default image sequence frame rate matched clip at 23.976 FPS. Encoding codec: <strong>ProRes 422 LT</strong> for all exports (to isolate processing from encoding performance). Other codecs, input resolutions, and output settings were not tested. Longer clips should scale directly with frame count.</p>
+<h2>Test Setup</h2>
+<p><strong>Test Platform:</strong></p>
+<ul>
+<li>CPU: AMD Ryzen Threadripper PRO 9965WX</li>
+<li>Cooler: Asetek 836S-M1A 360mm</li>
+<li>Motherboard: ASUS Pro WS WRX90E-SAGE SE (BIOS 1317)</li>
+<li>RAM: 2× DDR5-6400 ECC Reg. 16GB (128GB total)</li>
+<li>PSU: EVGA SuperNOVA 1600W P2</li>
+<li>Storage: Samsung 980 Pro 2TB</li>
+<li>OS: Windows 11 Pro 64-bit (26200)</li>
+</ul>
+<p><strong>AMD GPU:</strong> Sapphire Nitro+ Radeon RX 9070 XT OC (Driver 26.6.4)</p>
+<p><strong>NVIDIA GPUs:</strong> RTX 5090, RTX 5080, ASUS PRIME RTX 5070 Ti OC, RTX 5070, PNY RTX 5060 Ti (16GB) (Driver 610.62)</p>
+<p><strong>Software:</strong> Topaz Video 1.6.1</p>
+<p>The Threadripper PRO 9965WX platform was chosen after testing several CPUs; it performed <strong>10% faster</strong> than consumer-class models like Intel Core Ultra 7 270K Plus and AMD Ryzen 9 9950X3D. Consumer CPUs are acceptable (Topaz Video is mainly GPU-intensive), but Threadripper eliminates bottlenecks and provides extra PCIe bandwidth. Workstation-class Threadripper PRO chosen over standard Threadripper for additional PCIe bandwidth to test 1–4 GPU scaling (upcoming article). Intel Arc B580 excluded (incompatible with all these models). Drivers were latest at testing start; newer versions may change results.</p>
+<h2>Starlight Consumer GPU Performance Analysis</h2>
+<p>Each variant serves a specific purpose — some optimize speed, others detail recovery. Workflows may use one variant or a combination.</p>
+<h3>Starlight Mini</h3>
+<p>Designed to restore heavily degraded footage (film, archival). <strong>NVIDIA only.</strong></p>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Seconds per Frame (SPF)</th>
+<th>Relative Performance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RTX 5090</strong></td>
+<td><strong>~8 sec</strong></td>
+<td><strong>Fastest</strong> (baseline)</td>
+</tr>
+<tr>
+<td>RTX 5080</td>
+<td>~13 sec</td>
+<td>~60% slower than 5090</td>
+</tr>
+<tr>
+<td>RTX 5070 Ti</td>
+<td>~14.3 sec</td>
+<td>~10% slower than 5080</td>
+</tr>
+<tr>
+<td>RTX 5070</td>
+<td>~20 sec</td>
+<td>Much slower</td>
+</tr>
+<tr>
+<td>RTX 5060 Ti (16GB)</td>
+<td>~27 sec</td>
+<td>~26% slower than 5070</td>
+</tr>
+</tbody></table>
+<p>For archival restoration without strict time constraints, a slower budget GPU is viable. Faster cards matter for longer clips or larger volumes.</p>
+<h3>Starlight Sharp</h3>
+<p>Enhances low-resolution footage, specializes in recovering fine facial features and small distant faces. <strong>NVIDIA only; requires ≥16GB VRAM</strong> (RTX 5070 excluded).</p>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Seconds per Frame (SPF)</th>
+<th>Relative Performance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RTX 5090</strong></td>
+<td><strong>~1 sec</strong></td>
+<td><strong>Fastest</strong> (baseline)</td>
+</tr>
+<tr>
+<td>RTX 5080</td>
+<td>&lt;3 sec</td>
+<td>Near-identical to 5070 Ti</td>
+</tr>
+<tr>
+<td>RTX 5070 Ti</td>
+<td>&lt;3 sec</td>
+<td>Near-identical to 5080</td>
+</tr>
+<tr>
+<td>RTX 5060 Ti (16GB)</td>
+<td>~5 sec</td>
+<td>Slowest</td>
+</tr>
+</tbody></table>
+<p>For Starlight Sharp, the <strong>RTX 5070 Ti offers the best cost-to-performance ratio</strong>; the 5090 suits multi-variant workflows or high volume.</p>
+<h3>Starlight Fast 2 (Local)</h3>
+<p>Works with higher-quality footage, optimized for speed on consumer NVIDIA GPUs. <strong>NVIDIA only; requires ≥16GB VRAM</strong> (RTX 5070 excluded).</p>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Seconds per Frame (SPF)</th>
+<th>Relative Performance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RTX 5090</strong></td>
+<td><strong>~1 sec</strong></td>
+<td><strong>Fastest</strong> (&gt;10× faster than others)</td>
+</tr>
+<tr>
+<td>RTX 5060 Ti (16GB)</td>
+<td>~14–16 sec</td>
+<td>Edges out RTX 5080</td>
+</tr>
+<tr>
+<td>RTX 5070 Ti</td>
+<td>~14–16 sec</td>
+<td>—</td>
+</tr>
+<tr>
+<td>RTX 5080</td>
+<td>~14–16 sec</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>The 5060 Ti edging out the 5080 suggests a <strong>memory bottleneck</strong>: the faster 5080 is more affected by VRAM constraints relative to its compute potential. All current-gen consumer cards cap at 16GB, so &gt;16GB behavior is untested. The 5090 is the clear choice for best performance (&gt;10× faster, far eclipsing its price).</p>
+<h3>Starlight Precise 2.5</h3>
+<p>Works best with high-quality video, <strong>not</strong> well-suited for heavily degraded footage. Designed to improve AI-generated content with a soft/plastic/artificial look. <strong>Only model supporting AMD.</strong></p>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Seconds per Frame (SPF)</th>
+<th>Relative Performance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>RTX 5090</strong></td>
+<td><strong>~5 sec</strong></td>
+<td><strong>Fastest</strong> (baseline)</td>
+</tr>
+<tr>
+<td>RTX 5080</td>
+<td>~6.85 sec</td>
+<td>37% slower than 5090</td>
+</tr>
+<tr>
+<td>RTX 5070 Ti</td>
+<td>~8.2 sec</td>
+<td>~20% gap vs 5080</td>
+</tr>
+<tr>
+<td>RTX 5070</td>
+<td>~14 sec</td>
+<td>Substantially slower</td>
+</tr>
+<tr>
+<td>RTX 5060 Ti (16GB)</td>
+<td>~16.8 sec</td>
+<td>20% slower than 5070</td>
+</tr>
+<tr>
+<td>AMD RX 9070 XT</td>
+<td>~54 sec</td>
+<td>&gt;3× slower than slowest NVIDIA</td>
+</tr>
+</tbody></table>
+<p>The ~20% gap between 5080 and 5070 Ti may make the cheaper card appealing. <strong>AMD not recommended</strong> — NVIDIA delivers much better performance and compatibility across all variants (assuming VRAM requirements met).</p>
+<h2>Which GPU Is Best for Topaz Video's Starlight?</h2>
+<p><strong>RTX 5090</strong> is the clear choice for single consumer GPU maximizing performance across all Starlight variants — but it's expensive. For full flexibility across all variants on a budget, the pool narrows to <strong>RTX 5080, 5070 Ti, and 5060 Ti (16GB)</strong>. The <strong>5080</strong> maximizes performance in that group; the <strong>5070 Ti</strong> is often very close for budget-constrained users.</p>
+<p><strong>RTX 5060 Ti (16GB)</strong> is most affordable but has extremely long processing times — only for non-time-constrained users with short clips. The 16GB version is hard to find; the 8GB version is insufficient for most models.</p>
+<p><strong>RTX 5070's 12GB VRAM</strong> only supports Starlight Mini and Precise 2.5 — poor fit for all variants.</p>
+<p><strong>AMD RX 9070 XT</strong> is technically compatible with Precise 2.5 only, and performance is too low to recommend. NVIDIA with ≥16GB is better for all Starlight variants plus Topaz's classical GAN models.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Full Official Name</th>
+<th>VRAM</th>
+<th>RunPod Price</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>NVIDIA RTX PRO 6000 Blackwell Server Edition</strong></td>
+<td><strong>96GB</strong></td>
+<td><strong>$2.69/hr</strong></td>
+<td>The "best" card on the list. Server-grade Blackwell. Fastest for Starlight Mini, but 96GB goes unused (model never exceeds ~30GB).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>NVIDIA GeForce RTX 5090</strong></td>
+<td><strong>32GB</strong></td>
+<td><strong>$1.39/hr</strong></td>
+<td>Consumer flagship. ~16% slower than the PRO 6000 on Starlight Mini, but half the rental price and enough VRAM.</td>
+</tr>
+</tbody></table>
+<p><a href="./sdhd_files/Starlight-Video-Clip-1024x575.png"><img src="./sdhd_files/Starlight-Video-Clip-1024x575.png" alt="Starlight Video Clip"></a></p>
+<p><a href="./sdhd_files/Topaz-Video-Starlight-Screenshot-1024x558.png"><img src="./sdhd_files/Topaz-Video-Starlight-Screenshot-1024x558.png" alt="Topaz Video Starlight Screenshot"></a></p>
+<p><a href="./sdhd_files/Settings-1-of-3.png"><img src="./sdhd_files/Settings-1-of-3.png" alt="Processing Settings"></a></p>
+<p><a href="./sdhd_files/Settings-2-of-3.png"><img src="./sdhd_files/Settings-2-of-3.png" alt="GPU Settings"></a></p>
+<p><a href="./sdhd_files/Settings-3-of-3.png"><img src="./sdhd_files/Settings-3-of-3.png" alt="Default Export Settings"></a></p>
+<p><a href="./sdhd_files/Consumer_StarlightMini_Score_Topaz161_v04-978x1024.png"><img src="./sdhd_files/Consumer_StarlightMini_Score_Topaz161_v04-978x1024.png" alt="Consumer Starlight Mini Score"></a></p>
+<p><a href="./sdhd_files/Consumer_StarlightSharp_Score_Topaz161_v03-978x1024.png"><img src="./sdhd_files/Consumer_StarlightSharp_Score_Topaz161_v03-978x1024.png" alt="Consumer Starlight Sharp Score"></a></p>
+<p><a href="./sdhd_files/Consumer_StarlightFast2_Score_Topaz161_v03-978x1024.png"><img src="./sdhd_files/Consumer_StarlightFast2_Score_Topaz161_v03-978x1024.png" alt="Consumer Starlight Fast 2 Score"></a></p>
+<p><a href="./sdhd_files/Consumer_StarlightPrecise25_Score_Topaz161_v03-978x1024.png"><img src="./sdhd_files/Consumer_StarlightPrecise25_Score_Topaz161_v03-978x1024.png" alt="Consumer Starlight Precise 2.5 Score"></a></p>
+<p><a href="./sdhd_files/computer-icon-150x150.png"><img src="./sdhd_files/computer-icon-150x150.png" alt="Computer Icon"></a></p>
+<hr>
+<p><strong>Note on discrepancies with your earlier README data:</strong> Puget's testing shows the RTX 5090 at <strong>~8 sec/frame for Starlight Mini</strong> on 1080p 2× input. That's <strong>0.125 fps</strong> — which sits right in the middle of the "0.1–0.175 fps" range you already have. Good, that corroborates rather than contradicts. But note Puget tested <strong>Starlight Mini 1.6.1</strong>, before the 1.7.0 "<del>2× faster on &gt;12GB VRAM" update — so real-world 5090 performance on 1.7.0+ should be roughly **</del>4 sec/frame** (~0.25 fps), which is <em>faster</em> than your README's optimistic 0.175 fps figure. Worth flagging if you want the doc to stay current.</p>
+<h2><strong>1. The workflow is sound</strong></h2>
+<p>Your proposed pipeline:</p>
+<h3>Pass 1</h3>
+<p><strong>Topaz Starlight Mini</strong></p>
+<p>AI reconstruction, temporal consistency, restoration of damaged textures and details.</p>
+<h3>Pass 2A</h3>
+<p><strong>Proteus / Iris / Artemis</strong></p>
+<p>Additional scaling and image enhancement to reach 4K.</p>
+<h3>Pass 2B</h3>
+<p><strong>Chronos Fast</strong></p>
+<p>Frame interpolation to increase frame rate.</p>
+<h3>Pass 2C</h3>
+<p><strong>Nyx / DaVinci Resolve</strong></p>
+<p>Noise cleanup, grain restoration and final colour correction.</p>
+<h3>Final output</h3>
+<p><strong>1080p / 4K remastered game footage</strong></p>
+<p>This is a sensible architecture. Each stage has a different responsibility.</p>
+<h2>SDHD – Video Restoration, Conversion &amp; Production</h2>
+<h3>Core Areas</h3>
+<ol>
+<li><strong>Video restoration:</strong> Topaz Starlight Mini, Proteus, Chronos and Nyx.</li>
+<li><strong>Legacy game video conversion:</strong> BINK, Smacker (<code>.smk</code>) and <code>.bik</code> workflows.</li>
+<li><strong>Hardware research:</strong> RTX 5090, RTX 4090, RTX PRO 6000 and H200 comparisons.</li>
+<li><strong>Production planning:</strong> Render-time benchmarks, storage, RAM, GPU and workstation specifications.</li>
+<li><strong>Integration with igiteam:</strong> A pipeline connecting original game assets, the Mac development environment and restored cinematics.</li>
+</ol>
+<h3>Eight-GPU Parallel Video Processing</h3>
+<p>An eight-GPU server can process eight separate videos simultaneously, with one video assigned to each GPU. This is the key advantage when restoring large collections of game cinematics and video footage.</p>
+<p>The distinction:</p>
+<ul>
+<li><strong>1 GPU:</strong> Processes 1 video at a time.</li>
+<li><strong>8 GPUs:</strong> Can process 8 independent videos concurrently.</li>
+<li><strong>Total throughput:</strong> Potentially 8 videos in the time it takes one GPU to process one video, assuming comparable per-GPU performance and no shared-resource bottlenecks.</li>
+</ul>
+<h3>Example: Eight Simultaneous Restoration Jobs</h3>
+<table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>Assigned workload</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPU 1</td>
+<td>Dark Forces 2 cinematics</td>
+</tr>
+<tr>
+<td>GPU 2</td>
+<td>Red Alert 2 cinematics</td>
+</tr>
+<tr>
+<td>GPU 3</td>
+<td>Project IGI cinematics</td>
+</tr>
+<tr>
+<td>GPU 4</td>
+<td>Hidden &amp; Dangerous cinematics</td>
+</tr>
+<tr>
+<td>GPU 5</td>
+<td>Jedi Knight cinematics</td>
+</tr>
+<tr>
+<td>GPU 6</td>
+<td>GoldenEye cinematics</td>
+</tr>
+<tr>
+<td>GPU 7</td>
+<td>Medal of Honor cinematics</td>
+</tr>
+<tr>
+<td>GPU 8</td>
+<td>Wii cutscene restoration</td>
+</tr>
+</tbody></table>
+<h3>The Actual Advantage</h3>
+<p><strong>Eight simultaneous restoration jobs instead of eight sequential jobs.</strong></p>
+<p>This is a completely different proposition when processing entire game libraries containing hours of footage.</p>
+<p>The goal is to maximise total restoration throughput by running independent video-processing workloads across all eight GPUs, rather than attempting to make a single video render eight times faster.</p>
+<p>Topaz must support independent concurrent processing across the GPUs. The system also needs sufficient licensing, memory, CPU capacity and storage bandwidth to keep all eight GPUs working efficiently.</p>
+<h1>Multi-GPU Server Comparison — RTX PRO 6000 vs H200</h1>
+<h2>The 8× RTX PRO 6000 Server Specifications</h2>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GPUs</strong></td>
+<td>8× NVIDIA RTX PRO 6000 Blackwell Server Edition (96GB GDDR7 each)</td>
+</tr>
+<tr>
+<td><strong>Total VRAM</strong></td>
+<td>768GB across 8 cards</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Dual AMD EPYC 9555 (128 cores total)</td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>768GB DDR5 ECC RDIMM</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>2× 512GB NVMe + 3× 3.84TB NVMe</td>
+</tr>
+<tr>
+<td><strong>PSUs</strong></td>
+<td>4× 3200W Titanium (3+1 redundant)</td>
+</tr>
+<tr>
+<td><strong>OS</strong></td>
+<td>Ubuntu Linux 24.04 LTS</td>
+</tr>
+<tr>
+<td><strong>Price</strong></td>
+<td>£213,576 inc VAT</td>
+</tr>
+</tbody></table>
+<p>This is a 4U 8-GPU server with eight RTX PRO 6000 Blackwell Server Edition cards — the same GPU model as the RunPod listing, passively cooled, no display outputs, designed for rack deployment.</p>
+<hr>
+<h2>Difference Between the 8× RTX PRO 6000 and the 8× H200 Server</h2>
+<p>The core difference is <strong>what each machine is built to do well</strong>. For Starlight Mini, neither is ideal, but the RTX PRO 6000 is the less wrong choice.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><strong>8× RTX PRO 6000 Blackwell Server</strong></th>
+<th><strong>8× H200 SXM</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Architecture</strong></td>
+<td>Blackwell (newest)</td>
+<td>Hopper</td>
+</tr>
+<tr>
+<td><strong>VRAM per GPU</strong></td>
+<td>96 GB GDDR7</td>
+<td>141 GB HBM3e</td>
+</tr>
+<tr>
+<td><strong>Memory Bandwidth</strong></td>
+<td>~1.6 TB/s (GDDR7)</td>
+<td><strong>~4.8 TB/s</strong> (HBM3e)</td>
+</tr>
+<tr>
+<td><strong>Interconnect</strong></td>
+<td><strong>PCIe Gen5</strong> (no NVLink)</td>
+<td><strong>NVLink 4.0</strong> (450 GB/s per chip)</td>
+</tr>
+<tr>
+<td><strong>Key Strength</strong></td>
+<td>FP4 support, RT Cores, rendering/simulation</td>
+<td>Massive memory bandwidth, large-model inference</td>
+</tr>
+<tr>
+<td><strong>Key Weakness</strong></td>
+<td>Slower memory, no NVLink for multi-GPU scaling</td>
+<td>No FP4, older architecture</td>
+</tr>
+<tr>
+<td><strong>Price (approx.)</strong></td>
+<td>£213,576</td>
+<td>$289,000–$325,000</td>
+</tr>
+</tbody></table>
+<p><strong>The H200 is a memory-bandwidth monster.</strong> It uses HBM3e memory with ~4.8 TB/s bandwidth. That bandwidth is designed for serving massive language models with long context windows, where the GPU is constantly waiting on memory. Starlight Mini is a diffusion video model; it does not need that kind of memory throughput.</p>
+<p><strong>The RTX PRO 6000 is a more general-purpose Blackwell card.</strong> It has 96GB of GDDR7 and ~1.6 TB/s bandwidth. It also supports FP4 and has RT cores, which the H200 lacks. For Starlight Mini, the extra VRAM beyond ~30GB goes unused, so the 96GB is already overkill. The H200's 141GB is even more overkill, at a higher price.</p>
+<p><strong>Neither machine will make Starlight Mini scale across all eight GPUs.</strong> Topaz's multi-GPU support is limited and historically buggy. Even with a Pro license, the realistic use case is running <strong>eight separate videos at once</strong>, one per GPU—not making a single video render eight times faster. A Topaz staff member stated in May 2025 that Starlight Mini did not support multi-GPU yet, and later community reports show it often ignores GPU selection entirely.</p>
+<p><strong>The H200 server costs more and delivers nothing extra for your workload.</strong> A comparable 8× H200 system runs well over £300,000. You would be paying a premium for memory bandwidth that Starlight Mini cannot use.</p>
+<p><strong>Verdict:</strong> If you were forced to pick one of these two machines for Starlight Mini, pick the <strong>8× RTX PRO 6000</strong>. But the sane answer is a single RTX 5090 or a single PRO 6000, not an eight-GPU server of either type.</p>
+<hr>
+<h2>Your Two-Computer Plan: Video vs. Coding/Text</h2>
+<p><strong>You do not need two computers for this.</strong> Your plan assumes the video machine (the 8× GPU server) would be too busy or too specialized to also handle coding and text work. That is not how this works.</p>
+<p>Here is the reality:</p>
+<p><strong>The video server will be idle most of the time.</strong> Starlight Mini uses <strong>one GPU at a time</strong>. While it renders a video, seven of the eight GPUs in that £213k server sit completely idle. The CPU (128 cores) and RAM (768GB) are also barely touched. You could run your coding environment, text editors, browser, and even a local LLM on the same machine without any conflict.</p>
+<p><strong>A single RTX 5090 is the sane video card.</strong> For Starlight Mini specifically, Puget Systems testing shows the RTX 5090 performs comparably to the RTX PRO 6000 Workstation Edition. The 5090 costs roughly £4,000. The 8-GPU server costs £213,000. You are paying 50× the price for a machine that will use one GPU at a time.</p>
+<p><strong>"Coding and text" does not require a second server.</strong> If you mean writing code, running a text editor, or browsing documentation, a normal desktop PC handles that. If you mean running local LLMs for text generation, a single RTX 5090 with 32GB VRAM can run quantized 30B-class models comfortably. You do not need a second £200k server for that.</p>
+<h3>What £500,000 actually buys you, sensibly</h3>
+<ul>
+<li><strong>One</strong> high-end workstation with an <strong>RTX 5090</strong> (or RTX PRO 6000 Workstation Edition if you insist on the "best" card) for Starlight Mini rendering.</li>
+<li><strong>Plenty of fast NVMe storage</strong> for source footage and intermediate renders.</li>
+<li><strong>A good CPU and 64–128GB RAM</strong> for the rest of your workflow.</li>
+<li><strong>Money left over</strong> for cloud rental if you ever need to test something on different hardware.</li>
+</ul>
+<p><strong>The two-computer plan is solving a problem that does not exist.</strong> One machine can do both jobs, and it does not need to be an eight-GPU server.</p>
+<h1>Supermicro SYS-821GE-TNHR — 8× NVIDIA H200 SXM Server</h1>
+<h2>Highlights</h2>
+<table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Platform</strong></td>
+<td>Supermicro SYS-821GE-TNHR</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>8× NVIDIA H200 SXM (HGX H200 baseboard), 700W TDP each</td>
+</tr>
+<tr>
+<td><strong>GPU Memory</strong></td>
+<td>141 GB HBM3e per GPU (<strong>1,128 GB total</strong>)</td>
+</tr>
+<tr>
+<td><strong>Interconnect</strong></td>
+<td>NVLink with NVSwitch</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>2× 5th Gen Intel Xeon Platinum 8558P, 48C/97T, 260MB cache, 2.70 GHz, 350W TDP</td>
+</tr>
+<tr>
+<td><strong>System Memory</strong></td>
+<td>Up to 2 TB DDR5 5600MT/s RDIMM (32× DIMM slots)</td>
+</tr>
+<tr>
+<td><strong>Storage</strong></td>
+<td>8× 2.5" NVMe PCIe 4.0 SSDs (3.84 TB, 1DWPD) + 1× M.2 NVMe PCIe 4.0 (960 GB)</td>
+</tr>
+<tr>
+<td><strong>Networking</strong></td>
+<td>8× ConnectX-7 NICs</td>
+</tr>
+<tr>
+<td><strong>Cooling</strong></td>
+<td>Air-cooled (10 heavy-duty fans); direct liquid-cooled alternatives available</td>
+</tr>
+<tr>
+<td><strong>Power Supply</strong></td>
+<td>6× 3000W redundant (3+3), Titanium-rated (96% efficiency)</td>
+</tr>
+<tr>
+<td><strong>Form Factor</strong></td>
+<td>8U rackmount</td>
+</tr>
+</tbody></table>
+<h2>Key Specifications Breakdown</h2>
+<p><strong>GPU / 01</strong></p>
+<ul>
+<li><strong>GPU:</strong> NVIDIA H200 SXM (HGX H200 baseboard)</li>
+<li><strong>GPU Count:</strong> 8× NVIDIA H200 SXM GPUs, 700W TDP each</li>
+<li><strong>GPU Memory:</strong> 141 GB HBM3e per GPU (1,128 GB total)</li>
+<li><strong>Interconnect:</strong> NVLink with NVSwitch</li>
+</ul>
+<p><strong>Host / 02</strong></p>
+<ul>
+<li><strong>CPU:</strong> 2× 5th Gen Intel Xeon Platinum 8558P, 48C/97T, 260M cache, 2.70 GHz, 350W TDP</li>
+<li><strong>System Memory:</strong> Up to 2 TB DDR5 5600MT/s RDIMM (32× DIMM slots)</li>
+</ul>
+<p><strong>I/O / 03</strong></p>
+<ul>
+<li><strong>Storage:</strong> 8× 2.5" NVMe PCIe 4.0 SSDs (3.84 TB, 1DWPD) + 1× M.2 NVMe PCIe 4.0 (960 GB)</li>
+<li><strong>Networking:</strong> 8× ConnectX-7 NICs</li>
+</ul>
+<p><strong>Power &amp; Form / 04</strong></p>
+<ul>
+<li><strong>Cooling:</strong> Air-cooled (10 heavy-duty fans); direct liquid-cooled alternatives available</li>
+<li><strong>Power Supply:</strong> 6× 3000W redundant (3+3), Titanium-rated (96% efficiency)</li>
+<li><strong>Form Factor:</strong> 8U rackmount</li>
+</ul>
+<h2>How This Compares to the 8× RTX PRO 6000 Server</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><strong>Supermicro SYS-821GE-TNHR (8× H200 SXM)</strong></th>
+<th><strong>8× RTX PRO 6000 Blackwell Server</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>GPU Architecture</strong></td>
+<td>Hopper</td>
+<td>Blackwell</td>
+</tr>
+<tr>
+<td><strong>VRAM per GPU</strong></td>
+<td>141 GB HBM3e</td>
+<td>96 GB GDDR7</td>
+</tr>
+<tr>
+<td><strong>Total VRAM</strong></td>
+<td>1,128 GB</td>
+<td>768 GB</td>
+</tr>
+<tr>
+<td><strong>Memory Bandwidth</strong></td>
+<td>~4.8 TB/s (HBM3e)</td>
+<td>~1.6 TB/s (GDDR7)</td>
+</tr>
+<tr>
+<td><strong>Interconnect</strong></td>
+<td>NVLink + NVSwitch</td>
+<td>PCIe Gen5 (no NVLink)</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>2× Intel Xeon Platinum 8558P (48C/97T each)</td>
+<td>Dual AMD EPYC 9555 (128 cores total)</td>
+</tr>
+<tr>
+<td><strong>System RAM</strong></td>
+<td>Up to 2 TB DDR5</td>
+<td>768 GB DDR5</td>
+</tr>
+<tr>
+<td><strong>Networking</strong></td>
+<td>8× ConnectX-7 NICs</td>
+<td>2× 10GbE</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>6× 3000W (3+3 redundant)</td>
+<td>4× 3200W (3+1 redundant)</td>
+</tr>
+<tr>
+<td><strong>Form Factor</strong></td>
+<td>8U</td>
+<td>4U</td>
+</tr>
+<tr>
+<td><strong>Price (approx.)</strong></td>
+<td>~$289,000–$325,000</td>
+<td>£213,576 inc VAT</td>
+</tr>
+</tbody></table>
+<h2>What This Means for Starlight Mini</h2>
+<p><strong>The H200's massive memory bandwidth (~4.8 TB/s HBM3e) is wasted on Starlight Mini.</strong> That bandwidth is built for serving large language models with long context windows and memory-bound AI workloads. Starlight Mini is a diffusion video model—it does not need that kind of memory throughput.</p>
+<p><strong>The NVLink/NVSwitch interconnect is also wasted.</strong> Starlight Mini uses one GPU at a time. Even with eight H200s connected via NVSwitch, the model will not scale a single video across multiple GPUs. The realistic use case is running eight separate videos simultaneously, one per GPU.</p>
+<p><strong>Neither the H200 server nor the RTX PRO 6000 server will make Starlight Mini faster on a single video.</strong> For single-video rendering, a single RTX 5090 or a single RTX PRO 6000 Workstation Edition performs comparably to any of these eight-GPU servers.</p>
+<h2><strong>igiteam remastering pipeline</strong></h2>
+<ol>
+<li><p><strong>Original game</strong></p>
+<p>Extract original cinematics, FMVs, textures and audio from the source game.</p>
+</li>
+<li><p><strong>Mac development environment</strong></p>
+<p>Develop the remake, rebuild environments, implement gameplay and integrate assets.</p>
+</li>
+<li><p><strong>SDHD restoration</strong></p>
+<p>Process original video through Starlight Mini, Proteus, Chronos and Nyx.</p>
+</li>
+<li><p><strong>Post-production</strong></p>
+<p>Review the restored footage, correct colour, preserve audio and prepare final video masters.</p>
+</li>
+<li><p><strong>Back to the remake</strong></p>
+<p>Integrate the finished cinematics into the game, test playback and check synchronisation.</p>
+</li>
+<li><p><strong>Release</strong></p>
+<p>Deliver the finished remake with improved presentation and preserved original content.</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Original material</th>
+<th>Potential improvement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PS1/PS2 cinematics</td>
+<td>AI reconstruction and 4K output</td>
+</tr>
+<tr>
+<td>PC <code>.smk</code> videos</td>
+<td>Improved resolution and frame rate</td>
+</tr>
+<tr>
+<td>Wii cutscenes</td>
+<td>Restoration and cleanup</td>
+</tr>
+<tr>
+<td>DVD game footage</td>
+<td>Noise reduction and upscaling</td>
+</tr>
+<tr>
+<td>Gameplay recordings</td>
+<td>Higher-resolution presentation</td>
+</tr>
+<tr>
+<td>Original audio</td>
+<td>Separate restoration and synchronisation</td>
+</tr>
+</tbody></table>
+<p><a href="./sdhd_files/starlight-mini-resolutions.png"><img src="./sdhd_files/starlight-mini-resolutions.png" alt="starlight-mini-resolutions.png"></a></p>
+<p><a href="./sdhd_files/starlight-mini-upscale-test.png"><img src="./sdhd_files/starlight-mini-upscale-test.png" alt="starlight-mini-upscale-test.png"></a></p>
+</article>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  const GITHUB_API   = "https://api.github.com";
+  const RAW_BASE     = "https://raw.githubusercontent.com/";
+  const GITHUB_BLOB  = "https://github.com/";
+  const MARKDOWN_API = "https://api.github.com/markdown/raw";
+  const PROXY        = "https://api.codetabs.com/v1/proxy/?quest=";
+
+  const urlEl     = document.getElementById("url");
+  const loadBtn   = document.getElementById("load");
+  const engineBtn = document.getElementById("engine");
+  const copyBtn   = document.getElementById("copy");
+  const openBtn   = document.getElementById("open");
+  const statusEl  = document.getElementById("status");
+  const errorEl   = document.getElementById("error");
+  const readmeEl  = document.getElementById("readme");
+
+  const BASE_TITLE = "GitHub README Reader";
+
+  let engine = "local";
+  let lastTarget = null;
+  let lastMarkdown = null;
+
+  function setStatus(m) { statusEl.textContent = m || ""; }
+  function showError(m) {
+    errorEl.textContent = "⚠ " + m;
+    errorEl.classList.add("show");
+  }
+  function clearError() {
+    errorEl.textContent = "";
+    errorEl.classList.remove("show");
+  }
+
+  function setLinkButtons(enabled) {
+    copyBtn.disabled = !enabled;
+    openBtn.disabled = !enabled;
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function flash(btn, text) {
+    const original = btn.textContent;
+    btn.textContent = text;
+    btn.classList.add("flash");
+    setTimeout(function () {
+      btn.textContent = original;
+      btn.classList.remove("flash");
+    }, 1200);
+  }
+
+  copyBtn.addEventListener("click", async function () {
+    if (!lastTarget) return;
+    const url = lastTarget.htmlUrl;
+    const ok = await copyText(url);
+    if (ok) {
+      flash(copyBtn, "Copied!");
+    } else {
+      window.prompt("Copy this URL:", url);
+    }
+  });
+
+  openBtn.addEventListener("click", function () {
+    if (!lastTarget) return;
+    window.open(lastTarget.htmlUrl, "_blank", "noopener,noreferrer");
+  });
+
+  marked.setOptions({
+    gfm: true,
+    breaks: false,
+    headerIds: true,
+    mangle: false,
+  });
+
+  function parseInput(input) {
+    input = (input || "").trim();
+    if (!input) return null;
+
+    if (!/^https?:/i.test(input) && !input.includes("raw.githubusercontent.com")) {
+      const m = input.match(/^([^\/\s]+)\/([^\/\s#?]+)/);
+      if (m) return { kind: "repo", owner: m[1], repo: m[2].replace(/\.git$/, "") };
+      return null;
+    }
+
+    let u;
+    try { u = new URL(input); } catch (e) { return null; }
+
+    if (/^raw\.githubusercontent\.com$/i.test(u.hostname)) {
+      const parts = u.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+      if (parts.length < 4) return null;
+      return {
+        kind: "raw",
+        owner: parts[0], repo: parts[1], branch: parts[2],
+        path: parts.slice(3).join("/"),
+      };
+    }
+
+    if (!/^github\.com$/i.test(u.hostname)) return null;
+    const parts = u.pathname.split("/").filter(Boolean).map(decodeURIComponent);
+    if (parts.length < 2) return null;
+
+    const owner = parts[0];
+    const repo  = parts[1].replace(/\.git$/, "");
+
+    if (parts.length === 2) return { kind: "repo", owner, repo };
+    if (parts[2] === "blob" && parts.length >= 5) {
+      return { kind: "file", owner, repo, branch: parts[3], path: parts.slice(4).join("/") };
+    }
+    return { kind: "repo", owner, repo };
+  }
+
+  async function fetchText(url) {
+    const attempts = [
+      () => fetch(url, { cache: "default" }),
+      () => fetch(PROXY + encodeURIComponent(url), { cache: "default" }),
+    ];
+    let lastErr;
+    for (const attempt of attempts) {
+      try {
+        const res = await attempt();
+        if (!res.ok) throw new Error("HTTP " + res.status + " " + res.statusText + " for " + url);
+        return await res.text();
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr;
+  }
+
+  async function ghJson(url) {
+    const res = await fetch(url, {
+      cache: "default",
+      headers: {
+        Accept: "application/vnd.github+json"
+      }
+    });
+    if (res.status === 404) throw new Error("Not found: " + url);
+    if (res.status === 403) throw new Error("GitHub API rate limit hit. Wait an hour or use a token.");
+    if (!res.ok) throw new Error("GitHub API " + res.status + " " + res.statusText);
+    return res.json();
+  }
+
+  async function resolveReadme(owner, repo) {
+    try {
+      const info = await ghJson(GITHUB_API + "/repos/" + owner + "/" + repo + "/readme");
+      if (info && info.download_url) {
+        const m = info.download_url.match(/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/([^/]+)\//);
+        return {
+          owner, repo,
+          branch: m ? m[1] : "HEAD",
+          path: info.path,
+          url: info.download_url,
+          htmlUrl: info.html_url,
+        };
+      }
+    } catch (e) { /* fall through */ }
+
+    const repoInfo = await ghJson(GITHUB_API + "/repos/" + owner + "/" + repo);
+    const branch = repoInfo.default_branch || "main";
+    const candidates = ["README.md", "readme.md", "Readme.md", "README.markdown", "README"];
+    for (const name of candidates) {
+      const url = RAW_BASE + owner + "/" + repo + "/" + branch + "/" + name;
+      try {
+        const res = await fetch(url, { method: "HEAD", cache: "default" });
+        if (res.ok) {
+          return {
+            owner, repo, branch, path: name, url,
+            htmlUrl: GITHUB_BLOB + owner + "/" + repo + "/blob/" + branch + "/" + name,
+          };
+        }
+      } catch (e) { /* keep probing */ }
+    }
+    throw new Error("No README found in " + owner + "/" + repo + " on branch " + branch);
+  }
+
+  function absolutize(html, ctx) {
+    const container = document.createElement("div");
+    container.innerHTML = html;
+
+    const repoDir = ctx.path.includes("/")
+      ? ctx.path.slice(0, ctx.path.lastIndexOf("/") + 1)
+      : "";
+    const rawBase  = RAW_BASE    + ctx.owner + "/" + ctx.repo + "/" + ctx.branch + "/" + repoDir;
+    const blobBase = GITHUB_BLOB + ctx.owner + "/" + ctx.repo + "/blob/" + ctx.branch + "/" + repoDir;
+
+    container.querySelectorAll("img[src], source[src], video[poster]").forEach(function (el) {
+      const attr = el.hasAttribute("src") ? "src" : "poster";
+      const v = el.getAttribute(attr);
+      if (!v) return;
+      if (/^(https?:|data:|mailto:|#)/i.test(v)) return;
+      try { el.setAttribute(attr, new URL(v, rawBase).href); } catch (e) {}
+    });
+
+    container.querySelectorAll("a[href]").forEach(function (a) {
+      const v = a.getAttribute("href");
+      if (!v) return;
+      if (/^(https?:|mailto:|#)/i.test(v)) return;
+      try {
+        a.setAttribute("href", new URL(v, blobBase).href);
+        a.setAttribute("target", "_blank");
+        a.setAttribute("rel", "noopener noreferrer");
+      } catch (e) {}
+    });
+
+    return container.innerHTML;
+  }
+
+  function renderLocal(markdown, ctx) {
+    const rawHtml = marked.parse(markdown);
+    const fixed   = absolutize(rawHtml, ctx);
+    return window.DOMPurify ? DOMPurify.sanitize(fixed) : fixed;
+  }
+
+  async function renderGithub(markdown) {
+    const chunks = [];
+    let current = "";
+    const MAX = 3500;
+    for (const block of markdown.split(/\n{2,}/)) {
+      const piece = block + "\n\n";
+      if (current.length + piece.length > MAX && current) {
+        chunks.push(current);
+        current = piece;
+      } else {
+        current += piece;
+      }
+    }
+    if (current.trim()) chunks.push(current);
+    if (!chunks.length) chunks.push(markdown);
+
+    let out = "";
+    for (const chunk of chunks) {
+      const res = await fetch(MARKDOWN_API, {
+        method: "POST",
+        body: chunk,
+        cache: "default",
+        headers: {
+          "Content-Type": "text/x-markdown"
+        }
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => "");
+        throw new Error(
+          "GitHub Markdown API HTTP " + res.status +
+          " (rate limit 60/hr)." + (body ? " " + body : "")
+        );
+      }
+      out += await res.text();
+    }
+    return out;
+  }
+
+  async function render(markdown, ctx) {
+    if (engine === "github") {
+      const html = await renderGithub(markdown);
+      const fixed = absolutize(html, ctx);
+      return window.DOMPurify ? DOMPurify.sanitize(fixed) : fixed;
+    }
+    return renderLocal(markdown, ctx);
+  }
+
+  async function run(input) {
+    const parsed = parseInput(input);
+    if (!parsed) {
+      document.title = BASE_TITLE;
+      setLinkButtons(false);
+      showError("Couldn't parse that. Try https://github.com/owner/repo or owner/repo.");
+      return;
+    }
+
+    clearError();
+    readmeEl.innerHTML = "";
+    lastTarget = null;
+    lastMarkdown = null;
+    setLinkButtons(false);
+    setStatus("Resolving…");
+
+    try {
+      let target;
+      if (parsed.kind === "repo") {
+        target = await resolveReadme(parsed.owner, parsed.repo);
+      } else {
+        const rawPath = parsed.path.split("/").map(encodeURIComponent).join("/");
+        target = {
+          owner: parsed.owner,
+          repo: parsed.repo,
+          branch: parsed.branch,
+          path: parsed.path,
+          url: RAW_BASE + parsed.owner + "/" + parsed.repo + "/" + parsed.branch + "/" + rawPath,
+          htmlUrl: GITHUB_BLOB + parsed.owner + "/" + parsed.repo + "/blob/" + parsed.branch + "/" + rawPath,
+        };
+      }
+
+      lastTarget = target;
+      urlEl.value = target.htmlUrl;
+
+      document.title = target.repo;
+
+      setStatus("Fetching markdown… (" + (engine === "github" ? "GitHub API" : "local") + ")");
+      const md = await fetchText(target.url);
+      lastMarkdown = md;
+
+      setStatus("Rendering " + md.length.toLocaleString() + " bytes…");
+      const html = await render(md, target);
+
+      setStatus("");
+      readmeEl.innerHTML = html;
+      setLinkButtons(true);
+
+      try {
+        history.replaceState(null, "", "?url=" + encodeURIComponent(target.htmlUrl));
+      } catch (e) { /* file:// */ }
+    } catch (err) {
+      console.error(err);
+      setStatus("");
+      readmeEl.innerHTML = "";
+      document.title = BASE_TITLE;
+      setLinkButtons(false);
+      showError(err.message || String(err));
+    }
+  }
+
+  loadBtn.addEventListener("click", function () { run(urlEl.value); });
+  urlEl.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") run(urlEl.value);
+  });
+
+  engineBtn.addEventListener("click", async function () {
+    engine = (engine === "local") ? "github" : "local";
+    engineBtn.textContent = "Renderer: " + engine;
+    engineBtn.classList.toggle("on", engine === "github");
+
+    if (lastMarkdown && lastTarget) {
+      clearError();
+      setStatus("Re-rendering (" + engine + ")…");
+      try {
+        const html = await render(lastMarkdown, lastTarget);
+        readmeEl.innerHTML = html;
+        setStatus("");
+      } catch (err) {
+        setStatus("");
+        readmeEl.innerHTML = "";
+        document.title = BASE_TITLE;
+        showError(err.message || String(err));
+      }
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  const initial = params.get("url");
+  if (initial) {
+    urlEl.value = initial;
+    run(initial);
+  }
+})();
+</script>
+
+
+</body></html>
