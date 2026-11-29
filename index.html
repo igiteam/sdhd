@@ -19,9 +19,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
-        /* Fixed wildcard selector typo */
+        :root {
+            color-scheme: dark;
+        }
+
         * {
             user-select: none;
+            scrollbar-width: thin;
+            scrollbar-color: #27272a #0f0f10;
         }
 
         /* Allow text selection inside command blocks and logs */
@@ -32,15 +37,57 @@
             user-select: text;
         }
 
+        html,
         body {
             background-color: #0f0f10;
             overflow-x: hidden;
         }
 
+        /* Dark scrollbars across page, filmstrip, sidebar, and modal */
+        html::-webkit-scrollbar,
+        body::-webkit-scrollbar,
+        .filmstrip-container::-webkit-scrollbar,
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+            background: #0f0f10;
+        }
+
+        html::-webkit-scrollbar-track,
+        body::-webkit-scrollbar-track,
+        .filmstrip-container::-webkit-scrollbar-track,
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #141416;
+            border-radius: 999px;
+        }
+
+        html::-webkit-scrollbar-thumb,
+        body::-webkit-scrollbar-thumb,
+        .filmstrip-container::-webkit-scrollbar-thumb,
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border: 1px solid #0f0f10;
+            border-radius: 999px;
+        }
+
+        html::-webkit-scrollbar-thumb:hover,
+        body::-webkit-scrollbar-thumb:hover,
+        .filmstrip-container::-webkit-scrollbar-thumb:hover,
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+
+        html::-webkit-scrollbar-corner,
+        body::-webkit-scrollbar-corner,
+        .filmstrip-container::-webkit-scrollbar-corner,
+        .custom-scroll::-webkit-scrollbar-corner {
+            background: #0f0f10;
+        }
+
         /* Custom scrollbar for filmstrip */
         .filmstrip-container {
             scrollbar-width: thin;
-            scrollbar-color: #3b82f6 rgba(255, 255, 255, 0.1);
+            scrollbar-color: #27272a #141416;
             overflow-x: auto;
             overflow-y: hidden;
             cursor: grab;
@@ -48,36 +95,6 @@
 
         .filmstrip-container:active {
             cursor: grabbing;
-        }
-
-        .filmstrip-container::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .filmstrip-container::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
-
-        .filmstrip-container::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 10px;
-        }
-
-        /* Custom scrollbar for modal/drawer */
-        .custom-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-
-        .custom-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.04);
-            border-radius: 999px;
-        }
-
-        .custom-scroll::-webkit-scrollbar-thumb {
-            background: rgba(59, 130, 246, 0.55);
-            border-radius: 999px;
         }
 
         /* Filmstrip frame styles */
@@ -366,8 +383,35 @@
                     <div id="filmstripContainer" class="filmstrip-container flex gap-2 pb-3 pt-1" style="cursor: grab; overflow-x: auto;">
                     </div>
 
+                    <!-- Scale-to-Fit BINK / Conversion Reference Grid beside the Filmstrip Scrollbar -->
+                    <div class="mt-2 pt-2.5 border-t border-white/10">
+                        <div class="flex items-center justify-between mb-2 px-1">
+                            <span class="text-[11px] font-medium text-white/60 tracking-wide">
+                                <i class="fas fa-photo-film text-blue-400 mr-1.5"></i>BINK / .SMK CONVERSION &amp; DECODE TOOLS
+                            </span>
+                            <span class="text-[10px] text-white/40">Scale-to-fit reference grid</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                            <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/BINK-RAD-TOOL-background.png" target="_blank" rel="noopener noreferrer" title="BINK RAD Video Tools" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
+                                <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/BINK-RAD-TOOL-background.png" alt="BINK RAD Tool" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
+                            </a>
+                            <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/OPENJKF2_VIDEO_SMK_CONVERT.png" target="_blank" rel="noopener noreferrer" title="OpenJKDF2 Video SMK Convert" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
+                                <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/OPENJKF2_VIDEO_SMK_CONVERT.png" alt="OpenJKDF2 Video SMK Convert" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
+                            </a>
+                            <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/bink_bik_to_smk.png" target="_blank" rel="noopener noreferrer" title="BINK .bik to .smk Conversion" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
+                                <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/bink_bik_to_smk.png" alt="BINK BIK to SMK" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
+                            </a>
+                            <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/SDHD_Comparator_Async_GPU_Decode.1.png" target="_blank" rel="noopener noreferrer" title="SDHD Comparator Async GPU Decode" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
+                                <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/SDHD_Comparator_Async_GPU_Decode.1.png" alt="SDHD Comparator Async GPU Decode" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
+                            </a>
+                            <a href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sw_jkdf2_videos_hd_titlescreen.png" target="_blank" rel="noopener noreferrer" title="Star Wars Jedi Knight: Dark Forces II HD Title Screen" class="group aspect-[16/10] bg-black/70 hover:bg-white/[0.06] border border-white/10 hover:border-blue-400/50 rounded-xl p-1.5 flex items-center justify-center overflow-hidden transition">
+                                <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sw_jkdf2_videos_hd_titlescreen.png" alt="SW JKDF2 Videos HD Title Screen" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-[1.03] transition-transform">
+                            </a>
+                        </div>
+                    </div>
+
                     <!-- Timeline scrubber + Prominent Convert Button in Main Controls -->
-                    <div class="mt-2 flex flex-wrap sm:flex-nowrap items-center gap-3">
+                    <div class="mt-3 flex flex-wrap sm:flex-nowrap items-center gap-3">
                         <button id="playPauseBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
                             <i class="fas fa-pause text-sm"></i>
                         </button>
@@ -720,7 +764,6 @@
                     video.classList.toggle('mode-creative', currentMode === 'Creative');
                 }
 
-                // Keep convert target resolution synced if modal isn't mid-edit
                 if (convertTargetRes && !convertModalBackdrop.classList.contains('flex')) {
                     convertTargetRes.value = res;
                 }
@@ -793,7 +836,6 @@
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, w, h);
 
-                // Subtle 90s FMV anamorphic letterbox glow & lightsaber beam
                 const pulse = 0.5 + 0.5 * Math.sin(timeSec * 3.2);
                 ctx.save();
                 ctx.strokeStyle = c2;
@@ -809,13 +851,11 @@
                 ctx.lineTo(x2, y2);
                 ctx.stroke();
 
-                // Core white saber blade
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = isThumb ? 0.8 : 2;
                 ctx.stroke();
                 ctx.restore();
 
-                // Subtle 640x300 -> 1080p split comparison guide line in main view
                 if (!isThumb) {
                     const splitX = w * (0.5 + 0.18 * Math.sin(timeSec * 0.35));
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
@@ -923,7 +963,6 @@
                 });
             }
 
-            // Update timeline from real <video>
             function updateTimelineFromVideo() {
                 if (!video.duration || isNaN(video.duration)) return;
                 const percent = (video.currentTime / video.duration) * 100;
@@ -932,7 +971,6 @@
                 highlightActiveFilmstrip(video.currentTime);
             }
 
-            // Seek event
             timelineSlider.addEventListener('input', (e) => {
                 const pct = parseFloat(e.target.value) / 100;
                 if (usingCustomVideo) {
@@ -951,7 +989,6 @@
                 }
             });
 
-            // Unified RAF loop
             function startMainLoop() {
                 if (animationId) cancelAnimationFrame(animationId);
                 lastRafTime = performance.now();
@@ -1011,7 +1048,6 @@
                 playPauseBtn.innerHTML = '<i class="fas fa-play text-sm ml-0.5"></i>';
             });
 
-            // ---------- OPTIMIZED FILMSTRIP GENERATION ----------
             async function generateFilmstrip(videoFile) {
                 return new Promise((resolve) => {
                     const videoUrl = URL.createObjectURL(videoFile);
@@ -1074,7 +1110,6 @@
                 });
             }
 
-            // Render filmstrip in scrollable container
             function renderFilmstrip(frames) {
                 filmstripContainer.innerHTML = '';
                 if (!frames || frames.length === 0) {
@@ -1119,7 +1154,6 @@
                 });
             }
 
-            // Drag to scroll functionality
             function makeScrollableDrag(container) {
                 let isDown = false;
                 let startX;
@@ -1158,7 +1192,6 @@
                 simLogBox.scrollTop = simLogBox.scrollHeight;
             }
 
-            // Load user video file
             let isLoadingVideo = false;
             async function loadVideo(file) {
                 if (isLoadingVideo) return;
@@ -1230,8 +1263,6 @@
                     .replace(/[^a-z0-9]+/g, '_')
                     .replace(/^_|_$/g, '') || 'df2_cutscene';
 
-                const fpsFlag = fps === 'native' ? '' : ` -r ${fps}`;
-
                 if (stage === 'pre_ingest') {
                     if (srcFmt === 'bik') {
                         generatedCommandBlock.textContent =
@@ -1299,7 +1330,6 @@ ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 1
                 el?.addEventListener('change', buildConversionCommand);
             });
 
-            // Copy command using execCommand fallback safe in iFrames
             copyCommandBtn?.addEventListener('click', () => {
                 const text = generatedCommandBlock.textContent || '';
                 const ta = document.createElement('textarea');
@@ -1319,7 +1349,6 @@ ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 1
                 document.body.removeChild(ta);
             });
 
-            // Simulated conversion runner
             runSimConvertBtn?.addEventListener('click', () => {
                 if (isSimRunning) return;
                 isSimRunning = true;
@@ -1358,7 +1387,6 @@ ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 1
                 }, 550);
             });
 
-            // Download conversion recipe & log file
             downloadRecipeBtn?.addEventListener('click', () => {
                 const logLines = Array.from(simLogBox.children).map(d => d.textContent).join('\n');
                 const content = [
@@ -1390,7 +1418,6 @@ ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 1
                 appendSimLog('Exported conversion recipe & log file.', 'text-blue-300');
             });
 
-            // Drag and drop + file upload
             function setupUpload() {
                 const container = document.querySelector('.video-wrapper');
                 container.addEventListener('dragover', (e) => {
