@@ -23,63 +23,920 @@
   <meta name="twitter:description" content="Dual-Pipeline PTS Synchronizer & Hardware GPU VideoDecoder Offload Benchmark for SD and HD streams." />
   <meta name="twitter:image" content="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sdhdicon.png" />
 
-  <script id="tailwind-cdn" src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>
-    (function () {
-      const config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Inter', 'system-ui', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-            },
-            colors: {
-              studio: {
-                bg: '#000000',
-                panel: '#08080a',
-                card: '#0c0c0f',
-                border: '#1c1c22',
-                hover: '#16161d'
-              }
-            }
-          }
-        }
-      };
-
-      function applyTailwindConfig() {
-        if (window.tailwind) {
-          window.tailwind.config = config;
-        }
-      }
-
-      if (window.tailwind) {
-        applyTailwindConfig();
-      } else {
-        const twScript = document.getElementById('tailwind-cdn');
-        if (twScript) {
-          twScript.addEventListener('load', applyTailwindConfig);
-        }
-        window.addEventListener('DOMContentLoaded', applyTailwindConfig);
-      }
-    })();
-  </script>
   <style>
-    body {
-      background-color: #000000;
-      color: #e4e4e7;
-      font-family: 'Inter', sans-serif;
+    :root {
+      --bg-studio: #000000;
+      --bg-panel: #08080a;
+      --bg-card: #0c0c0f;
+      --bg-hover: #16161d;
+      --border-studio: #1c1c22;
+      --text-primary: #e4e4e7;
+      --text-white: #ffffff;
+      --text-muted: #71717a;
+      --text-sub: #a1a1aa;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
     }
 
-    /* Custom Range Scrubber Styling */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-studio);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+    }
+
+    body ::selection {
+      background-color: rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .select-none {
+      user-select: none;
+    }
+
+    .pointer-events-none {
+      pointer-events: none;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--border-studio);
+      background-color: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner {
+        padding: 12px 24px;
+      }
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon-frame {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      padding: 1px;
+      box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.12);
+      flex-shrink: 0;
+    }
+
+    .brand-icon-box {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-icon-svg {
+      width: 20px;
+      height: 20px;
+      color: #38bdf8;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-white);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 16px;
+      }
+    }
+
+    .brand-title-sub {
+      color: #a1a1aa;
+      font-weight: 400;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title-sub {
+        display: inline;
+      }
+    }
+
+    .source-badge {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: #18181b;
+      color: #d4d4d8;
+      border: 1px solid var(--border-studio);
+    }
+
+    .brand-subtitle {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #71717a;
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .brand-subtitle {
+        display: block;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 640px) {
+      .header-actions {
+        gap: 12px;
+      }
+    }
+
+    .pill-gpu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .dot-emerald {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .pill-sync {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: rgba(14, 165, 233, 0.1);
+      border: 1px solid rgba(14, 165, 233, 0.25);
+      color: #7dd3fc;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    .icon-xs {
+      width: 14px;
+      height: 14px;
+      color: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    .btn-demo {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background-color: var(--bg-card);
+      color: #d4d4d8;
+      border: 1px solid var(--border-studio);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-demo:hover {
+      background-color: var(--bg-hover);
+    }
+
+    /* Main Workspace */
+    .workspace-main {
+      flex: 1;
+      max-width: 1600px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 12px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .workspace-main {
+        padding: 16px 24px 32px;
+      }
+    }
+
+    /* Toast */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      background-color: rgba(12, 12, 15, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #f4f4f5;
+      font-size: 12px;
+      font-weight: 500;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .toast-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    /* Comparison Grid */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .comparison-grid {
+        gap: 16px;
+      }
+    }
+
+    .stream-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-studio);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      min-width: 0;
+    }
+
+    .panel-header {
+      padding: 8px 10px;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-studio);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .panel-header {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    @media (min-width: 640px) {
+      .panel-title-group {
+        gap: 10px;
+      }
+    }
+
+    .indicator-sd {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background-color: #fbbf24;
+      box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+      flex-shrink: 0;
+    }
+
+    .indicator-hd {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background-color: #34d399;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .indicator-sd,
+      .indicator-hd {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    .panel-heading {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .panel-heading {
+        font-size: 14px;
+      }
+    }
+
+    .tag-sd {
+      display: none;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 999px;
+      background-color: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .tag-hd {
+      display: none;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: 999px;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    @media (min-width: 640px) {
+      .tag-sd,
+      .tag-hd {
+        display: inline-block;
+      }
+    }
+
+    .panel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .panel-controls {
+        gap: 10px;
+      }
+    }
+
+    /* Switch */
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      background-color: #000000;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-studio);
+    }
+
+    .switch-text {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 640px) {
+      .switch-text {
+        font-size: 11px;
+      }
+    }
+
+    .sr-only-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .switch-track {
+      position: relative;
+      width: 28px;
+      height: 14px;
+      background-color: #27272a;
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .switch-track {
+        width: 32px;
+        height: 16px;
+      }
+    }
+
+    .switch-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      background-color: #ffffff;
+      border-radius: 999px;
+      transition: transform 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .switch-thumb {
+        width: 12px;
+        height: 12px;
+      }
+    }
+
+    .sr-only-input:checked + .switch-track.track-sd {
+      background-color: #f59e0b;
+    }
+
+    .sr-only-input:checked + .switch-track.track-hd {
+      background-color: #10b981;
+    }
+
+    .sr-only-input:checked + .switch-track .switch-thumb {
+      transform: translateX(14px);
+    }
+
+    @media (min-width: 640px) {
+      .sr-only-input:checked + .switch-track .switch-thumb {
+        transform: translateX(16px);
+      }
+    }
+
+    .btn-load {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background-color: #000000;
+      color: #e4e4e7;
+      border: 1px solid var(--border-studio);
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-load {
+        padding: 4px 12px;
+        font-size: 12px;
+        gap: 6px;
+      }
+    }
+
+    .btn-load:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-load:active {
+      transform: scale(0.98);
+    }
+
+    .upload-icon-sd {
+      width: 12px;
+      height: 12px;
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .upload-icon-hd {
+      width: 12px;
+      height: 12px;
+      color: #34d399;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .upload-icon-sd,
+      .upload-icon-hd {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    /* Viewport */
+    .viewport-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    .media-surface {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background-color: #000000;
+    }
+
+    .disabled-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.95);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      z-index: 10;
+    }
+
+    .standby-grid {
+      background-image: radial-gradient(#1c1c22 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .disabled-icon-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-studio);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+
+    .disabled-icon-svg {
+      width: 16px;
+      height: 16px;
+      color: #a1a1aa;
+    }
+
+    .disabled-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 600;
+      color: #d4d4d8;
+    }
+
+    .disabled-sub {
+      margin: 2px 0 0;
+      font-size: 11px;
+      color: #71717a;
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .disabled-sub {
+        display: block;
+      }
+    }
+
+    .hud-top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      border: 1px solid var(--border-studio);
+      font-size: 9px;
+      font-family: var(--font-mono);
+    }
+
+    @media (min-width: 640px) {
+      .hud-top-left {
+        font-size: 10px;
+      }
+    }
+
+    .hud-top-left.sd {
+      color: #fcd34d;
+    }
+
+    .hud-top-left.hd {
+      color: #6ee7b7;
+    }
+
+    .hud-sep {
+      color: #52525b;
+    }
+
+    .hud-extra-sm {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .hud-extra-sm {
+        display: inline;
+      }
+    }
+
+    .cc-overlay {
+      position: absolute;
+      bottom: 36px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    @media (min-width: 640px) {
+      .cc-overlay {
+        bottom: 44px;
+        left: 16px;
+        right: 16px;
+      }
+    }
+
+    .cc-bubble {
+      padding: 4px 10px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.9);
+      border: 1px solid var(--border-studio);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      max-width: 95%;
+    }
+
+    @media (min-width: 640px) {
+      .cc-bubble {
+        padding: 6px 14px;
+        font-size: 14px;
+      }
+    }
+
+    .cc-tag-sd {
+      color: #fcd34d;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    .cc-tag-hd {
+      color: #6ee7b7;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      text-transform: uppercase;
+      margin-right: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .cc-tag-sd,
+      .cc-tag-hd {
+        font-size: 10px;
+      }
+    }
+
+    .hud-bottom-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .hud-chip-sd {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      font-size: 10px;
+      font-weight: 500;
+      color: #fde68a;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hud-chip-hd {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 10px;
+      font-weight: 500;
+      color: #a7f3d0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .hud-chip-sd,
+      .hud-chip-hd {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+    }
+
+    .chip-dot-sd {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #fbbf24;
+      flex-shrink: 0;
+    }
+
+    .chip-dot-hd {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #34d399;
+      flex-shrink: 0;
+    }
+
+    .chip-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-pill {
+      display: none;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background-color: rgba(0, 0, 0, 0.8);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: #a1a1aa;
+      border: 1px solid var(--border-studio);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 160px;
+    }
+
+    @media (min-width: 768px) {
+      .file-pill {
+        display: inline-block;
+      }
+    }
+
+    /* Playback Bar */
+    .control-bar {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-studio);
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .control-bar {
+        padding: 16px;
+      }
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .timecode-current {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: #7dd3fc;
+    }
+
+    @media (min-width: 640px) {
+      .timecode-current {
+        font-size: 14px;
+      }
+    }
+
+    .timecode-total {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #a1a1aa;
+    }
+
+    @media (min-width: 640px) {
+      .timecode-total {
+        font-size: 14px;
+      }
+    }
+
+    .scrubber-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
     input[type="range"].timeline-scrubber {
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
       cursor: pointer;
+      width: 100%;
+      z-index: 10;
     }
 
     input[type="range"].timeline-scrubber::-webkit-slider-runnable-track {
@@ -121,72 +978,615 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.75);
     }
 
-    /* Subtle CRT / Broadcast grid pattern for disabled video state */
-    .standby-grid {
-      background-image: radial-gradient(#1c1c22 1px, transparent 1px);
-      background-size: 16px 16px;
+    .transport-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-studio);
+    }
+
+    .transport-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background-color: #0ea5e9;
+      color: #000000;
+      border: none;
+      font-weight: 600;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.2);
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-play {
+        font-size: 14px;
+      }
+    }
+
+    .btn-play:hover {
+      background-color: #38bdf8;
+    }
+
+    .btn-play:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      color: #e4e4e7;
+      border: 1px solid var(--border-studio);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-secondary {
+        font-size: 14px;
+      }
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sync {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      color: #7dd3fc;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-sync {
+        font-size: 14px;
+      }
+    }
+
+    .btn-sync:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-sync:active {
+      transform: scale(0.98);
+    }
+
+    .btn-cc {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      color: #d4d4d8;
+      border: 1px solid var(--border-studio);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-cc {
+        font-size: 14px;
+      }
+    }
+
+    .btn-cc:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-cc:active {
+      transform: scale(0.98);
+    }
+
+    .cc-badge {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background-color: #27272a;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: #ffffff;
+      border: 1px solid #3f3f46;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: #52525b;
+      margin-left: 2px;
+    }
+
+    .status-dot.active {
+      background-color: #38bdf8;
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .speed-select {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-studio);
+      color: #d4d4d8;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      border-radius: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .speed-select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+    }
+
+    .btn-analytics {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background-color: var(--bg-card);
+      color: #d4d4d8;
+      border: 1px solid var(--border-studio);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-analytics {
+        font-size: 14px;
+      }
+    }
+
+    .btn-analytics:hover {
+      background-color: var(--bg-hover);
+    }
+
+    .btn-analytics:active {
+      transform: scale(0.98);
+    }
+
+    /* Diagnostics Panel */
+    .diagnostics-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-studio);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .diagnostics-panel {
+        padding: 20px;
+      }
+    }
+
+    .diagnostics-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-studio);
+      padding-bottom: 12px;
+    }
+
+    .diagnostics-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .diagnostics-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #e4e4e7;
+    }
+
+    @media (min-width: 640px) {
+      .diagnostics-title {
+        font-size: 14px;
+      }
+    }
+
+    .diagnostics-meta {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: #71717a;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-studio);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a1a1aa;
+    }
+
+    .kpi-pill-amber {
+      padding: 2px 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      border-radius: 4px;
+      background-color: rgba(245, 158, 11, 0.1);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .kpi-pill-emerald {
+      padding: 2px 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      border-radius: 4px;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .kpi-pill-sky {
+      padding: 2px 6px;
+      font-size: 10px;
+      font-family: var(--font-mono);
+      border-radius: 4px;
+      background-color: rgba(14, 165, 233, 0.1);
+      color: #7dd3fc;
+      border: 1px solid rgba(14, 165, 233, 0.2);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-value {
+        font-size: 24px;
+      }
+    }
+
+    .kpi-value.sky {
+      color: #7dd3fc;
+    }
+
+    .kpi-value.emerald {
+      color: #6ee7b7;
+    }
+
+    .kpi-footer {
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-codec {
+      font-family: var(--font-mono);
+      color: #71717a;
+    }
+
+    .kpi-offloaded {
+      color: #34d399;
+      font-weight: 500;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (min-width: 1280px) {
+      .telemetry-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .telemetry-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .telemetry-metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .telemetry-metrics-grid {
+        grid-column: span 2 / span 2;
+      }
+    }
+
+    .metric-box {
+      background-color: #000000;
+      border: 1px solid var(--border-studio);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .metric-box-title {
+      font-size: 11px;
+      color: #a1a1aa;
+      font-weight: 500;
+    }
+
+    .metric-split {
+      margin-top: 6px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-sublabel-amber {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: #fbbf24;
+      display: block;
+    }
+
+    .metric-sublabel-emerald {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: #34d399;
+      display: block;
+    }
+
+    .metric-sublabel-muted {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: #71717a;
+      display: block;
+    }
+
+    .metric-num {
+      font-size: 14px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--text-white);
+    }
+
+    @media (min-width: 640px) {
+      .metric-num {
+        font-size: 16px;
+      }
+    }
+
+    .metric-num.emerald {
+      color: #6ee7b7;
+    }
+
+    .metric-num.amber {
+      color: #fcd34d;
+    }
+
+    .metric-num.zinc {
+      color: #d4d4d8;
+    }
+
+    .util-card {
+      background-color: #000000;
+      border: 1px solid var(--border-studio);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .util-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .util-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .util-engine {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      color: #34d399;
+    }
+
+    .util-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .util-row-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      margin-bottom: 4px;
+    }
+
+    .util-label-muted {
+      color: #a1a1aa;
+    }
+
+    .util-val-sky {
+      color: #7dd3fc;
+    }
+
+    .util-val-emerald {
+      color: #6ee7b7;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background-color: #18181b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill-sky {
+      height: 100%;
+      background-color: #38bdf8;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill-emerald {
+      height: 100%;
+      background-color: #34d399;
+      transition: width 0.3s ease;
     }
 
     @keyframes pulseGlow {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.45; }
     }
+
     .animate-pulse-slow {
       animation: pulseGlow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+<body>
 
   <!-- Hidden Native File Inputs -->
   <input type="file" id="fileInputSD" accept="video/*" class="hidden" />
   <input type="file" id="fileInputHD" accept="video/*" class="hidden" />
 
   <!-- Top Engineering Header -->
-  <header class="border-b border-studio-border bg-black/95 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+  <header class="site-header">
+    <div class="header-inner">
       <!-- Brand & Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 p-[1px] shadow-lg shadow-sky-500/10">
-          <div class="w-full h-full bg-black rounded-[7px] flex items-center justify-center">
-            <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div class="brand-group">
+        <div class="brand-icon-frame">
+          <div class="brand-icon-box">
+            <svg class="brand-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2" />
             </svg>
           </div>
         </div>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">
-              SDHD <span class="text-zinc-400 font-normal hidden sm:inline">— Real-Time Video Decoding & Quality Comparison</span>
+          <div class="brand-title-row">
+            <h1 class="brand-title">
+              SDHD <span class="brand-title-sub">— Real-Time Video Decoding & Quality Comparison</span>
             </h1>
-            <span id="sourceModeBadge" class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-zinc-900 text-zinc-300 border border-studio-border">
+            <span id="sourceModeBadge" class="source-badge">
               Synthetic Reference Stream
             </span>
           </div>
-          <p class="text-[11px] text-zinc-500 hidden md:block">
+          <p class="brand-subtitle">
             Dual-Pipeline PTS Synchronizer • Hardware GPU VideoDecoder Offload Benchmark
           </p>
         </div>
       </div>
 
       <!-- Status Pills & Quick Actions -->
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="header-actions">
         <!-- Async GPU Pipeline Badge -->
-        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-slow"></span>
+        <div class="pill-gpu">
+          <span class="dot-emerald animate-pulse-slow"></span>
           <span>Async GPU Pipeline</span>
         </div>
 
         <!-- Sync Lock Status Badge -->
-        <div id="headerSyncBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-sky-500/10 border border-sky-500/25 text-sky-300 text-xs font-mono">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <div id="headerSyncBadge" class="pill-sync">
+          <svg class="icon-xs" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
           </svg>
           <span id="headerSyncText">SYNC LOCKED (±0.2ms)</span>
         </div>
 
         <!-- Reset Demo Stream Button (visible when local files are loaded) -->
-        <button id="btnRestoreDemo" title="Restore built-in reference stream" class="hidden px-2.5 py-1 rounded-md bg-studio-card hover:bg-studio-hover text-zinc-300 border border-studio-border text-xs font-medium transition">
+        <button id="btnRestoreDemo" title="Restore built-in reference stream" class="btn-demo hidden">
           Demo Stream
         </button>
       </div>
@@ -194,37 +1594,37 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 sm:px-6 py-4 flex flex-col gap-4">
+  <main class="workspace-main">
 
     <!-- Toast Notification Banner -->
-    <div id="toastBanner" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-2.5 rounded-lg bg-studio-card/95 border border-sky-500/40 text-zinc-100 text-xs font-medium shadow-2xl backdrop-blur-md transition-all">
-      <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+    <div id="toastBanner" class="toast-banner hidden">
+      <span class="toast-dot"></span>
       <span id="toastMessage">PTS Timestamps Synchronized</span>
     </div>
 
     <!-- Side-by-Side Comparison Panels -->
-    <section class="grid grid-cols-2 gap-2 sm:gap-4">
+    <section class="comparison-grid">
 
       <!-- LEFT PANEL: SD VERSION -->
-      <article class="bg-studio-panel border border-studio-border rounded-xl overflow-hidden flex flex-col shadow-2xl min-w-0">
-        <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-studio-card border-b border-studio-border flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-          <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0 rounded-sm bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
-            <h2 class="text-xs sm:text-sm font-semibold text-white tracking-tight truncate">SD Version</h2>
-            <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/25">
-              Lower bitrate
-            </span>
+      <article class="stream-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="indicator-sd"></span>
+            <h2 class="panel-heading">SD Version</h2>
+            <span class="tag-sd">Lower bitrate</span>
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <label class="inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none bg-black px-2 py-1 rounded-lg border border-studio-border">
-              <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase" id="sdToggleLabel">ON</span>
-              <input type="checkbox" id="toggleSD" checked class="sr-only peer" />
-              <div class="relative w-7 sm:w-8 h-3.5 sm:h-4 bg-zinc-800 rounded-full peer peer-checked:bg-amber-500 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 sm:after:h-3 after:w-2.5 sm:after:w-3 after:transition-all peer-checked:after:translate-x-3.5 sm:peer-checked:after:translate-x-4"></div>
+          <div class="panel-controls">
+            <label class="switch-label">
+              <span class="switch-text" id="sdToggleLabel">ON</span>
+              <input type="checkbox" id="toggleSD" checked class="sr-only-input" />
+              <div class="switch-track track-sd">
+                <div class="switch-thumb"></div>
+              </div>
             </label>
 
-            <button id="btnLoadSD" class="px-2 sm:px-3 py-1 rounded-lg bg-black hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-[11px] sm:text-xs font-medium flex items-center gap-1 sm:gap-1.5 transition">
-              <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button id="btnLoadSD" class="btn-load">
+              <svg class="upload-icon-sd" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
               <span>Load SD</span>
@@ -232,41 +1632,41 @@
           </div>
         </div>
 
-        <div class="relative aspect-video w-full bg-black overflow-hidden group">
-          <canvas id="canvasSD" class="w-full h-full object-contain block"></canvas>
-          <video id="videoSD" class="hidden w-full h-full object-contain bg-black" playsinline muted preload="auto"></video>
+        <div class="viewport-box">
+          <canvas id="canvasSD" class="media-surface"></canvas>
+          <video id="videoSD" class="media-surface hidden" playsinline muted preload="auto"></video>
 
-          <div id="disabledOverlaySD" class="hidden absolute inset-0 bg-black/95 standby-grid flex flex-col items-center justify-center text-center p-3 z-10">
-            <div class="w-9 h-9 rounded-full bg-studio-card border border-studio-border flex items-center justify-center mb-2">
-              <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <div id="disabledOverlaySD" class="disabled-overlay standby-grid hidden">
+            <div class="disabled-icon-circle">
+              <svg class="disabled-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
               </svg>
             </div>
-            <p class="text-xs font-semibold text-zinc-300">SD Viewport Output Disabled</p>
-            <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">Decoder running in background • Toggle ON to render</p>
+            <p class="disabled-title">SD Viewport Output Disabled</p>
+            <p class="disabled-sub">Decoder running in background • Toggle ON to render</p>
           </div>
 
-          <div class="async-hud absolute top-2 left-2 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-studio-border text-[9px] sm:text-[10px] font-mono text-amber-300">
+          <div class="hud-top-left sd pointer-events-none">
             <span id="sdHudRes">720×480</span>
-            <span class="text-zinc-600">|</span>
+            <span class="hud-sep">|</span>
             <span id="sdHudBitrate">1.8 Mbps</span>
-            <span class="text-zinc-600 hidden sm:inline">|</span>
-            <span class="hidden sm:inline">4:2:0</span>
+            <span class="hud-sep hud-extra-sm">|</span>
+            <span class="hud-extra-sm">4:2:0</span>
           </div>
 
-          <div id="ccOverlaySD" class="hidden absolute bottom-9 sm:bottom-11 inset-x-2 sm:inset-x-4 flex justify-center pointer-events-none z-20">
-            <div class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded bg-black/90 border border-studio-border text-white text-[11px] sm:text-sm font-medium tracking-wide shadow-lg text-center max-w-[95%]">
-              <span class="text-amber-300 font-mono text-[9px] sm:text-[10px] uppercase mr-1">[CC ProSub]</span>
+          <div id="ccOverlaySD" class="cc-overlay pointer-events-none hidden">
+            <div class="cc-bubble">
+              <span class="cc-tag-sd">[CC ProSub]</span>
               <span class="cc-text">Asynchronous hardware decode maintains frame accuracy across bitrates.</span>
             </div>
           </div>
 
-          <div class="async-hud absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:py-1 rounded-md bg-black/85 backdrop-blur-md border border-amber-500/25 text-[10px] sm:text-[11px] font-medium text-amber-200 shadow truncate">
-              <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-amber-400"></span>
-              <span class="truncate">Async mode – low CPU</span>
+          <div class="hud-bottom-bar pointer-events-none">
+            <div class="hud-chip-sd">
+              <span class="chip-dot-sd"></span>
+              <span class="chip-text">Async mode – low CPU</span>
             </div>
-            <span id="sdFileLabel" class="hidden md:inline-block px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-zinc-400 border border-studio-border truncate max-w-[160px]">
+            <span id="sdFileLabel" class="file-pill">
               ref_sd_480p.mp4
             </span>
           </div>
@@ -274,25 +1674,25 @@
       </article>
 
       <!-- RIGHT PANEL: HD VERSION -->
-      <article class="bg-studio-panel border border-studio-border rounded-xl overflow-hidden flex flex-col shadow-2xl min-w-0">
-        <div class="px-2.5 sm:px-3.5 py-2 sm:py-2.5 bg-studio-card border-b border-studio-border flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-          <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-            <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 shrink-0 rounded-sm bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"></span>
-            <h2 class="text-xs sm:text-sm font-semibold text-white tracking-tight truncate">HD Version</h2>
-            <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-medium rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
-              Higher quality
-            </span>
+      <article class="stream-panel">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="indicator-hd"></span>
+            <h2 class="panel-heading">HD Version</h2>
+            <span class="tag-hd">Higher quality</span>
           </div>
 
-          <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <label class="inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer select-none bg-black px-2 py-1 rounded-lg border border-studio-border">
-              <span class="text-[10px] sm:text-[11px] font-mono font-semibold uppercase" id="hdToggleLabel">ON</span>
-              <input type="checkbox" id="toggleHD" checked class="sr-only peer" />
-              <div class="relative w-7 sm:w-8 h-3.5 sm:h-4 bg-zinc-800 rounded-full peer peer-checked:bg-emerald-500 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-2.5 sm:after:h-3 after:w-2.5 sm:after:w-3 after:transition-all peer-checked:after:translate-x-3.5 sm:peer-checked:after:translate-x-4"></div>
+          <div class="panel-controls">
+            <label class="switch-label">
+              <span class="switch-text" id="hdToggleLabel">ON</span>
+              <input type="checkbox" id="toggleHD" checked class="sr-only-input" />
+              <div class="switch-track track-hd">
+                <div class="switch-thumb"></div>
+              </div>
             </label>
 
-            <button id="btnLoadHD" class="px-2 sm:px-3 py-1 rounded-lg bg-black hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-[11px] sm:text-xs font-medium flex items-center gap-1 sm:gap-1.5 transition">
-              <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button id="btnLoadHD" class="btn-load">
+              <svg class="upload-icon-hd" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
               </svg>
               <span>Load HD</span>
@@ -300,41 +1700,41 @@
           </div>
         </div>
 
-        <div class="relative aspect-video w-full bg-black overflow-hidden group">
-          <canvas id="canvasHD" class="w-full h-full object-contain block"></canvas>
-          <video id="videoHD" class="hidden w-full h-full object-contain bg-black" playsinline muted preload="auto"></video>
+        <div class="viewport-box">
+          <canvas id="canvasHD" class="media-surface"></canvas>
+          <video id="videoHD" class="media-surface hidden" playsinline muted preload="auto"></video>
 
-          <div id="disabledOverlayHD" class="hidden absolute inset-0 bg-black/95 standby-grid flex flex-col items-center justify-center text-center p-3 z-10">
-            <div class="w-9 h-9 rounded-full bg-studio-card border border-studio-border flex items-center justify-center mb-2">
-              <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <div id="disabledOverlayHD" class="disabled-overlay standby-grid hidden">
+            <div class="disabled-icon-circle">
+              <svg class="disabled-icon-svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
               </svg>
             </div>
-            <p class="text-xs font-semibold text-zinc-300">HD Viewport Output Disabled</p>
-            <p class="text-[11px] text-zinc-500 mt-0.5 hidden sm:block">GPU pipeline active in background • Toggle ON to render</p>
+            <p class="disabled-title">HD Viewport Output Disabled</p>
+            <p class="disabled-sub">GPU pipeline active in background • Toggle ON to render</p>
           </div>
 
-          <div class="async-hud absolute top-2 left-2 pointer-events-none flex items-center gap-1.5 px-2 py-0.5 rounded bg-black/80 backdrop-blur-sm border border-studio-border text-[9px] sm:text-[10px] font-mono text-emerald-300">
+          <div class="hud-top-left hd pointer-events-none">
             <span id="hdHudRes">1920×1080</span>
-            <span class="text-zinc-600">|</span>
+            <span class="hud-sep">|</span>
             <span id="hdHudBitrate">8.4 Mbps</span>
-            <span class="text-zinc-600 hidden sm:inline">|</span>
-            <span class="hidden sm:inline">High@L4.1</span>
+            <span class="hud-sep hud-extra-sm">|</span>
+            <span class="hud-extra-sm">High@L4.1</span>
           </div>
 
-          <div id="ccOverlayHD" class="hidden absolute bottom-9 sm:bottom-11 inset-x-2 sm:inset-x-4 flex justify-center pointer-events-none z-20">
-            <div class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded bg-black/90 border border-studio-border text-white text-[11px] sm:text-sm font-medium tracking-wide shadow-lg text-center max-w-[95%]">
-              <span class="text-emerald-300 font-mono text-[9px] sm:text-[10px] uppercase mr-1">[CC ProSub]</span>
+          <div id="ccOverlayHD" class="cc-overlay pointer-events-none hidden">
+            <div class="cc-bubble">
+              <span class="cc-tag-hd">[CC ProSub]</span>
               <span class="cc-text">Asynchronous hardware decode maintains frame accuracy across bitrates.</span>
             </div>
           </div>
 
-          <div class="async-hud absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 pointer-events-none">
-            <div class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:py-1 rounded-md bg-black/85 backdrop-blur-md border border-emerald-500/25 text-[10px] sm:text-[11px] font-medium text-emerald-200 shadow truncate">
-              <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-              <span class="truncate">HD stream – GPU accelerated / low CPU</span>
+          <div class="hud-bottom-bar pointer-events-none">
+            <div class="hud-chip-hd">
+              <span class="chip-dot-hd"></span>
+              <span class="chip-text">HD stream – GPU accelerated / low CPU</span>
             </div>
-            <span id="hdFileLabel" class="hidden md:inline-block px-2 py-0.5 rounded bg-black/80 text-[10px] font-mono text-zinc-400 border border-studio-border truncate max-w-[160px]">
+            <span id="hdFileLabel" class="file-pill">
               ref_hd_1080p.mp4
             </span>
           </div>
@@ -343,12 +1743,12 @@
     </section>
 
     <!-- UNIFIED PLAYBACK & SYNCHRONIZATION CONTROL BAR -->
-    <section class="bg-studio-panel border border-studio-border rounded-xl p-3.5 sm:p-4 shadow-2xl flex flex-col gap-3">
-      <div class="flex items-center gap-3">
-        <span id="currentTimeDisplay" class="font-mono text-xs sm:text-sm font-semibold text-sky-300 tabular-nums select-none">
+    <section class="control-bar">
+      <div class="scrubber-row">
+        <span id="currentTimeDisplay" class="timecode-current tabular-nums select-none">
           00:02:34.028
         </span>
-        <div class="relative flex-1 flex items-center">
+        <div class="scrubber-wrap">
           <input
             type="range"
             id="timelineScrubber"
@@ -356,255 +1756,255 @@
             max="229.711"
             step="0.001"
             value="154.028"
-            class="timeline-scrubber w-full z-10"
+            class="timeline-scrubber"
             aria-label="Shared Playback Timeline"
           />
         </div>
-        <span id="totalTimeDisplay" class="font-mono text-xs sm:text-sm text-zinc-400 tabular-nums select-none">
+        <span id="totalTimeDisplay" class="timecode-total tabular-nums select-none">
           00:03:49.711
         </span>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-studio-border">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="btnPlayPause" class="px-4 py-2 rounded-lg bg-sky-500 hover:bg-sky-400 active:scale-[0.98] text-black font-semibold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
-            <svg id="iconPlay" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+      <div class="transport-row">
+        <div class="transport-buttons">
+          <button id="btnPlayPause" class="btn-play">
+            <svg id="iconPlay" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z" />
             </svg>
-            <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <svg id="iconPause" width="16" height="16" class="hidden" fill="currentColor" viewBox="0 0 24 24">
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
             <span id="playPauseLabel">Play</span>
           </button>
 
-          <button id="btnReset" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-200 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-            <svg class="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button id="btnReset" class="btn-secondary">
+            <svg width="16" height="16" style="color:#a1a1aa;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span>Reset</span>
           </button>
 
-          <button id="btnSync" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-sky-300 border border-sky-500/30 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <button id="btnSync" class="btn-sync">
+            <svg width="16" height="16" style="color:#38bdf8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
             </svg>
             <span>Sync</span>
           </button>
 
-          <button id="btnCC" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-300 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-            <span class="px-1 py-0.2 rounded bg-zinc-800 text-[10px] font-mono font-bold text-white border border-zinc-700">CC</span>
+          <button id="btnCC" class="btn-cc">
+            <span class="cc-badge">CC</span>
             <span>ProSub</span>
-            <span id="ccStatusDot" class="w-1.5 h-1.5 rounded-full bg-zinc-600 ml-0.5"></span>
+            <span id="ccStatusDot" class="status-dot"></span>
           </button>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <select id="playbackRateSelect" aria-label="Playback Speed" class="bg-studio-card border border-studio-border text-zinc-300 text-xs font-mono rounded-lg px-2.5 py-2 focus:outline-none focus:border-sky-500">
+        <div class="right-controls">
+          <select id="playbackRateSelect" aria-label="Playback Speed" class="speed-select">
             <option value="0.5">0.5x</option>
             <option value="1" selected>1.0x</option>
             <option value="1.5">1.5x</option>
             <option value="2">2.0x</option>
           </select>
 
-          <button id="btnToggleAnalytics" aria-expanded="false" class="px-3.5 py-2 rounded-lg bg-studio-card hover:bg-studio-hover active:scale-[0.98] text-zinc-300 border border-studio-border text-xs sm:text-sm font-medium flex items-center gap-2 transition">
-            <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          <button id="btnToggleAnalytics" aria-expanded="false" class="btn-analytics">
+            <svg width="16" height="16" style="color:#38bdf8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
             </svg>
             <span>Analytics</span>
-            <span id="analyticsStatusDot" class="w-1.5 h-1.5 rounded-full bg-zinc-600"></span>
+            <span id="analyticsStatusDot" class="status-dot"></span>
           </button>
         </div>
       </div>
     </section>
 
     <!-- SD/HD TECHNICAL DIAGNOSTICS & HARDWARE TELEMETRY -->
-    <section id="diagnosticsPanel" class="hidden bg-studio-panel border border-studio-border rounded-xl p-4 sm:p-5 shadow-2xl flex flex-col gap-5 transition-all">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-studio-border pb-3">
-        <div class="flex items-center gap-2">
-          <svg class="w-4 h-4 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+    <section id="diagnosticsPanel" class="diagnostics-panel hidden">
+      <div class="diagnostics-header">
+        <div class="diagnostics-title-row">
+          <svg width="16" height="16" style="color:#38bdf8;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
-          <h3 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-zinc-200">
+          <h3 class="diagnostics-title">
             SD/HD Technical Diagnostics & Hardware Telemetry
           </h3>
         </div>
-        <span class="text-[11px] font-mono text-zinc-500">
+        <span class="diagnostics-meta">
           PTS Drift Threshold: &lt; 16.67ms (1 frame @ 60Hz)
         </span>
       </div>
 
       <!-- Top 4 Core KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">SD RESOLUTION</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">NTSC / 480p</span>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">SD RESOLUTION</span>
+            <span class="kpi-pill-amber">NTSC / 480p</span>
           </div>
-          <div id="metricSdRes" class="text-xl sm:text-2xl font-mono font-bold text-white mt-2">
+          <div id="metricSdRes" class="kpi-value">
             720 × 480
           </div>
-          <div class="text-[11px] text-zinc-400 mt-1 flex items-center justify-between">
+          <div class="kpi-footer">
             <span>Aspect: 3:2 / 16:9</span>
-            <span id="metricSdCodec" class="font-mono text-zinc-500">H.264 Main</span>
+            <span id="metricSdCodec" class="kpi-codec">H.264 Main</span>
           </div>
         </div>
 
-        <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">HD RESOLUTION</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">FHD / 1080p</span>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">HD RESOLUTION</span>
+            <span class="kpi-pill-emerald">FHD / 1080p</span>
           </div>
-          <div id="metricHdRes" class="text-xl sm:text-2xl font-mono font-bold text-white mt-2">
+          <div id="metricHdRes" class="kpi-value">
             1920 × 1080
           </div>
-          <div class="text-[11px] text-zinc-400 mt-1 flex items-center justify-between">
+          <div class="kpi-footer">
             <span>6.0× pixel density</span>
-            <span id="metricHdCodec" class="font-mono text-zinc-500">H.264 High</span>
+            <span id="metricHdCodec" class="kpi-codec">H.264 High</span>
           </div>
         </div>
 
-        <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">DECODING</span>
-            <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-sky-500/10 text-sky-300 border border-sky-500/20">ZERO-COPY</span>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">DECODING</span>
+            <span class="kpi-pill-sky">ZERO-COPY</span>
           </div>
-          <div class="text-xl sm:text-2xl font-mono font-bold text-sky-300 mt-2">
+          <div class="kpi-value sky">
             Hardware / GPU
           </div>
-          <div class="text-[11px] text-zinc-400 mt-1 flex items-center justify-between">
+          <div class="kpi-footer">
             <span>WebCodecs / MediaEngine</span>
-            <span class="text-emerald-400 font-medium">Offloaded</span>
+            <span class="kpi-offloaded">Offloaded</span>
           </div>
         </div>
 
-        <div class="bg-studio-card border border-studio-border rounded-xl p-3.5 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400">SYNC OFFSET</span>
-            <span id="syncQualityPill" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">LOCKED</span>
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="kpi-label">SYNC OFFSET</span>
+            <span id="syncQualityPill" class="kpi-pill-emerald">LOCKED</span>
           </div>
-          <div id="metricSyncOffset" class="text-xl sm:text-2xl font-mono font-bold text-emerald-300 mt-2 tabular-nums">
+          <div id="metricSyncOffset" class="kpi-value emerald tabular-nums">
             ±0.2 ms
           </div>
-          <div class="text-[11px] text-zinc-400 mt-1 flex items-center justify-between">
+          <div class="kpi-footer">
             <span>PTS Delta (SD − HD)</span>
-            <span id="metricFrameDelta" class="font-mono text-zinc-500">0.01 frames</span>
+            <span id="metricFrameDelta" class="kpi-codec">0.01 frames</span>
           </div>
         </div>
       </div>
 
       <!-- Extended Benchmark Telemetry Grid -->
-      <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
-        <div class="xl:col-span-2 grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Actual Video Bitrate</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+      <div class="telemetry-grid">
+        <div class="telemetry-metrics-grid">
+          <div class="metric-box">
+            <div class="metric-box-title">Actual Video Bitrate</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-amber-400 block">SD</span>
-                <span id="metricSdBitrate" class="text-sm sm:text-base font-mono font-semibold text-white">1.84 Mbps</span>
+                <span class="metric-sublabel-amber">SD</span>
+                <span id="metricSdBitrate" class="metric-num">1.84 Mbps</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-emerald-400 block">HD</span>
-                <span id="metricHdBitrate" class="text-sm sm:text-base font-mono font-semibold text-white">8.42 Mbps</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-emerald">HD</span>
+                <span id="metricHdBitrate" class="metric-num">8.42 Mbps</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Frames Per Second</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+          <div class="metric-box">
+            <div class="metric-box-title">Frames Per Second</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-amber-400 block">SD FPS</span>
-                <span id="metricSdFps" class="text-sm sm:text-base font-mono font-semibold text-white">60.0</span>
+                <span class="metric-sublabel-amber">SD FPS</span>
+                <span id="metricSdFps" class="metric-num">60.0</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-emerald-400 block">HD FPS</span>
-                <span id="metricHdFps" class="text-sm sm:text-base font-mono font-semibold text-white">60.0</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-emerald">HD FPS</span>
+                <span id="metricHdFps" class="metric-num">60.0</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Dropped Frames</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+          <div class="metric-box">
+            <div class="metric-box-title">Dropped Frames</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-zinc-500 block">SD / HD</span>
-                <span id="metricDropped" class="text-sm sm:text-base font-mono font-semibold text-emerald-300">0 / 0</span>
+                <span class="metric-sublabel-muted">SD / HD</span>
+                <span id="metricDropped" class="metric-num emerald">0 / 0</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-zinc-500 block">Total</span>
-                <span id="metricTotalFrames" class="text-sm sm:text-base font-mono font-semibold text-zinc-300">9,241</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-muted">Total</span>
+                <span id="metricTotalFrames" class="metric-num zinc">9,241</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Decode Latency</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+          <div class="metric-box">
+            <div class="metric-box-title">Decode Latency</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-amber-400 block">SD</span>
-                <span id="metricSdLatency" class="text-sm sm:text-base font-mono font-semibold text-white">0.8 ms</span>
+                <span class="metric-sublabel-amber">SD</span>
+                <span id="metricSdLatency" class="metric-num">0.8 ms</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-emerald-400 block">HD</span>
-                <span id="metricHdLatency" class="text-sm sm:text-base font-mono font-semibold text-white">1.4 ms</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-emerald">HD</span>
+                <span id="metricHdLatency" class="metric-num">1.4 ms</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">PSNR / VMAF Est.</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+          <div class="metric-box">
+            <div class="metric-box-title">PSNR / VMAF Est.</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-amber-400 block">SD VMAF</span>
-                <span class="text-sm sm:text-base font-mono font-semibold text-amber-300">68.4</span>
+                <span class="metric-sublabel-amber">SD VMAF</span>
+                <span id="metricSdVmaf" class="metric-num amber">68.4</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-emerald-400 block">HD VMAF</span>
-                <span class="text-sm sm:text-base font-mono font-semibold text-emerald-300">96.2</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-emerald">HD VMAF</span>
+                <span id="metricHdVmaf" class="metric-num emerald">96.2</span>
               </div>
             </div>
           </div>
 
-          <div class="bg-black border border-studio-border rounded-lg p-3">
-            <div class="text-[11px] text-zinc-400 font-medium">Color Space / Chroma</div>
-            <div class="mt-1.5 flex items-baseline justify-between gap-2">
+          <div class="metric-box">
+            <div class="metric-box-title">Color Space / Chroma</div>
+            <div class="metric-split">
               <div>
-                <span class="text-[10px] font-mono text-amber-400 block">SD</span>
-                <span class="text-sm sm:text-base font-mono font-semibold text-zinc-300">BT.601</span>
+                <span class="metric-sublabel-amber">SD</span>
+                <span id="metricSdColor" class="metric-num zinc">BT.601</span>
               </div>
-              <div class="text-right">
-                <span class="text-[10px] font-mono text-emerald-400 block">HD</span>
-                <span class="text-sm sm:text-base font-mono font-semibold text-zinc-300">BT.709</span>
+              <div style="text-align:right;">
+                <span class="metric-sublabel-emerald">HD</span>
+                <span id="metricHdColor" class="metric-num zinc">BT.709</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Hardware Utilization Bars -->
-        <div class="bg-black border border-studio-border rounded-lg p-3.5 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-zinc-200">Hardware Decode Utilization</span>
-            <span class="text-[10px] font-mono text-emerald-400">NVDEC / VideoToolbox</span>
+        <div class="util-card">
+          <div class="util-header">
+            <span class="util-title">Hardware Decode Utilization</span>
+            <span class="util-engine">NVDEC / VideoToolbox</span>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="util-bars">
             <div>
-              <div class="flex justify-between text-[11px] font-mono mb-1">
-                <span class="text-zinc-400">Host CPU Thread Load</span>
-                <span id="cpuLoadLabel" class="text-sky-300">4.2%</span>
+              <div class="util-row-labels">
+                <span class="util-label-muted">Host CPU Thread Load</span>
+                <span id="cpuLoadLabel" class="util-val-sky">4.2%</span>
               </div>
-              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
-                <div id="cpuLoadBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 4.2%"></div>
+              <div class="progress-track">
+                <div id="cpuLoadBar" class="progress-fill-sky" style="width: 4.2%"></div>
               </div>
             </div>
 
             <div>
-              <div class="flex justify-between text-[11px] font-mono mb-1">
-                <span class="text-zinc-400">GPU Media Engine</span>
-                <span id="gpuLoadLabel" class="text-emerald-300">18.6%</span>
+              <div class="util-row-labels">
+                <span class="util-label-muted">GPU Media Engine</span>
+                <span id="gpuLoadLabel" class="util-val-emerald">18.6%</span>
               </div>
-              <div class="w-full h-1.5 bg-zinc-900 rounded-full overflow-hidden">
-                <div id="gpuLoadBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 18.6%"></div>
+              <div class="progress-track">
+                <div id="gpuLoadBar" class="progress-fill-emerald" style="width: 18.6%"></div>
               </div>
             </div>
           </div>
@@ -728,7 +2128,6 @@
         ctx.fillStyle = '#050608';
         ctx.fillRect(0, 0, w, h);
 
-        // Moving gradient backdrop
         const grad = ctx.createLinearGradient(0, 0, w, h);
         grad.addColorStop(0, isHD ? '#091926' : '#14110b');
         grad.addColorStop(0.5, '#090b10');
@@ -736,7 +2135,6 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, w, h);
 
-        // Fine test pattern grid
         const step = isHD ? 32 : 24;
         ctx.strokeStyle = isHD ? 'rgba(56, 189, 248, 0.14)' : 'rgba(251, 191, 36, 0.12)';
         ctx.lineWidth = isHD ? 1 : 1.5;
@@ -754,7 +2152,6 @@
           ctx.stroke();
         }
 
-        // Animated orbital rings & high-frequency detail target
         const cx = w * 0.5 + Math.cos(t * 1.4) * (w * 0.16);
         const cy = h * 0.5 + Math.sin(t * 1.9) * (h * 0.12);
         const maxR = Math.min(w, h) * 0.28;
@@ -769,7 +2166,6 @@
           ctx.stroke();
         }
 
-        // Rotating sweep bar for motion clarity testing
         const angle = t * 2.8;
         ctx.save();
         ctx.translate(cx, cy);
@@ -778,7 +2174,6 @@
         ctx.fillRect(-maxR, -2, maxR * 2, 4);
         ctx.restore();
 
-        // Simulate SD macroblock/softness quantization overlay
         if (!isHD) {
           ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
           for (let bx = 0; bx < w; bx += 16) {
@@ -789,7 +2184,6 @@
           }
         }
 
-        // Center timecode watermark
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         ctx.font = `600 ${isHD ? 18 : 13}px "JetBrains Mono", monospace`;
         ctx.textAlign = 'center';
@@ -876,7 +2270,6 @@
         };
       }
 
-      // Event Bindings
       el.btnPlayPause.addEventListener('click', () => updatePlayState(!state.isPlaying));
 
       el.btnReset.addEventListener('click', () => {
@@ -924,16 +2317,14 @@
         state.ccEnabled = !state.ccEnabled;
         el.ccOverlaySD.classList.toggle('hidden', !state.ccEnabled);
         el.ccOverlayHD.classList.toggle('hidden', !state.ccEnabled);
-        el.ccStatusDot.classList.toggle('bg-sky-400', state.ccEnabled);
-        el.ccStatusDot.classList.toggle('bg-zinc-600', !state.ccEnabled);
+        el.ccStatusDot.classList.toggle('active', state.ccEnabled);
       });
 
       el.btnToggleAnalytics.addEventListener('click', () => {
         state.analyticsOpen = !state.analyticsOpen;
         el.diagnosticsPanel.classList.toggle('hidden', !state.analyticsOpen);
         el.btnToggleAnalytics.setAttribute('aria-expanded', String(state.analyticsOpen));
-        el.analyticsStatusDot.classList.toggle('bg-sky-400', state.analyticsOpen);
-        el.analyticsStatusDot.classList.toggle('bg-zinc-600', !state.analyticsOpen);
+        el.analyticsStatusDot.classList.toggle('active', state.analyticsOpen);
       });
 
       el.btnLoadSD.addEventListener('click', () => el.fileInputSD.click());
@@ -965,7 +2356,6 @@
         showToast('Restored Synthetic Reference Stream');
       });
 
-      // Render & Telemetry Loop
       function tick(now) {
         const dt = Math.min(0.1, (now - state.lastFrameTs) / 1000);
         state.lastFrameTs = now;
@@ -984,7 +2374,6 @@
             }
           }
 
-          // Keep dual local videos drift-locked
           if (state.customSD && state.customHD) {
             const drift = Math.abs(el.videoSD.currentTime - el.videoHD.currentTime);
             if (drift > 0.04) {
@@ -1000,7 +2389,6 @@
         el.scrubber.value = state.currentTime;
         el.currentTimeDisplay.textContent = formatTimecode(state.currentTime);
 
-        // Update active subtitle line
         const subIdx = Math.floor(state.currentTime / 5) % subtitles.length;
         document.querySelectorAll('.cc-text').forEach((node) => {
           node.textContent = subtitles[subIdx];
