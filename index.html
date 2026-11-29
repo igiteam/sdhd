@@ -3,24 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Astra Editor — Starlight Mini AI Upscale</title>
+    <title>Astra — Starlight Mini AI Upscale</title>
 
     <link rel="icon" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" type="image/png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="180x180">
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="192x192">
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/starlight-mini-icon.png" sizes="512x512">
-    <meta itemprop="name" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
-    <meta property="og:title" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta itemprop="name" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta property="og:title" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
     <meta property="og:type" content="website">
-    <meta name="twitter:title" content="Astra Editor — Dark Forces 2: Jedi Knight 1080p AI Upscale">
+    <meta name="twitter:title" content="Astra — Dark Forces 2: Jedi Knight 1080p AI Upscale">
     <meta name="twitter:card" content="summary_large_image">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
+        /* Fixed wildcard selector typo */
         * {
             user-select: none;
+        }
+
+        /* Allow text selection inside command blocks and logs */
+        .selectable-text,
+        pre,
+        code,
+        textarea {
+            user-select: text;
         }
 
         body {
@@ -53,6 +62,22 @@
         .filmstrip-container::-webkit-scrollbar-thumb {
             background: #3b82f6;
             border-radius: 10px;
+        }
+
+        /* Custom scrollbar for modal/drawer */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 999px;
+        }
+
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.55);
+            border-radius: 999px;
         }
 
         /* Filmstrip frame styles */
@@ -149,6 +174,11 @@
         #videoPlayer.denoise-nyx {
             filter: contrast(1.08) saturate(1.06) brightness(1.02);
         }
+
+        /* Modal transition */
+        .modal-backdrop {
+            transition: opacity 0.2s ease;
+        }
     </style>
 </head>
 
@@ -157,7 +187,7 @@
     <div class="min-h-screen flex flex-col md:flex-row bg-[#0f0f10]">
 
         <!-- ================= SIDEBAR (Left Panel - Collapsible Sections) ================= -->
-        <aside class="w-full md:w-[380px] border-r border-white/10 bg-black/30 backdrop-blur-xl p-6 flex flex-col gap-5 overflow-y-auto md:max-h-screen shrink-0">
+        <aside class="w-full md:w-[380px] border-r border-white/10 bg-black/30 backdrop-blur-xl p-6 flex flex-col gap-5 overflow-y-auto md:max-h-screen shrink-0 custom-scroll">
 
             <!-- Logo -->
             <div class="flex items-center justify-between mb-1">
@@ -167,12 +197,20 @@
                     </div>
                     <span class="text-white/90">Astra</span>
                 </div>
-                <a href="https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fsdhd%2Frefs%2Fheads%2Fmain%2Fsdhd_video_decoding_quality_comparison.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">
-                    <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sdhdicon.png" alt="SD/HD icon" class="w-10 h-10 object-contain shrink-0 rounded" />
-                    <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2.5 py-1 rounded-full font-medium">
-                        SD/HD
-                    </span>
-                </a>
+                <div class="flex items-center gap-2">
+                    <a href="https://html.macosxjs.com/?https%3A%2F%2Fraw.githubusercontent.com%2Figiteam%2Fsdhd%2Frefs%2Fheads%2Fmain%2Fsdhd_video_decoding_quality_comparison.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
+                        <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/sdhdicon-white.png" alt="SD/HD icon" class="w-8 h-8 object-contain shrink-0 rounded" />
+                        <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full font-medium">
+                            SD/HD
+                        </span>
+                    </a>
+                    <a href="https://readme.macosxjs.com/?url=https%3A%2F%2Fgithub.com%2Figiteam%2Fdeep3d%2Fblob%2Fmaster%2FREADME.md" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5">
+                        <img src="https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/3dglasses.png" alt="3D icon" class="w-8 h-8 object-contain shrink-0 rounded" />
+                        <span class="text-[11px] bg-blue-500/20 text-blue-300 border border-blue-400/30 px-2 py-0.5 rounded-full font-medium">
+                            3D
+                        </span>
+                    </a>
+                </div>
             </div>
 
             <!-- ENHANCE Section (Collapsible) -->
@@ -295,13 +333,18 @@
                         <span id="stageSourceBadge">Starlight Mini 1080p • 30fps (Chronos Fast + Nyx)</span>
                     </div>
 
-                    <!-- Top-right quick load button -->
+                    <!-- Top-right quick actions (Import Video + Prominent Convert Button) -->
                     <div class="absolute top-3 right-3 flex items-center gap-2">
                         <label for="videoUploadInput" class="px-3.5 py-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 rounded-full text-xs font-medium cursor-pointer transition flex items-center gap-1.5">
                             <i class="fas fa-upload text-blue-400"></i>
                             <span>Import video</span>
                         </label>
                         <input id="videoUploadInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/*" class="hidden">
+
+                        <button id="openConvertTopBtn" type="button" class="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white border border-blue-400/40 rounded-full text-xs font-semibold cursor-pointer transition flex items-center gap-1.5 shadow-lg shadow-blue-600/30">
+                            <i class="fas fa-shuffle"></i>
+                            <span>Convert</span>
+                        </button>
                     </div>
                 </div>
 
@@ -323,20 +366,24 @@
                     <div id="filmstripContainer" class="filmstrip-container flex gap-2 pb-3 pt-1" style="cursor: grab; overflow-x: auto;">
                     </div>
 
-                    <!-- Timeline scrubber -->
-                    <div class="mt-2 flex items-center gap-3">
-                        <button id="playPauseBtn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
+                    <!-- Timeline scrubber + Prominent Convert Button in Main Controls -->
+                    <div class="mt-2 flex flex-wrap sm:flex-nowrap items-center gap-3">
+                        <button id="playPauseBtn" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0">
                             <i class="fas fa-pause text-sm"></i>
                         </button>
-                        <div class="flex-1 relative">
+                        <div class="flex-1 min-w-[160px] relative">
                             <input type="range" id="timelineSlider" class="w-full" min="0" max="100" value="0" step="0.01">
                             <div class="flex justify-between text-[11px] text-white/40 mt-1">
                                 <span id="currentTimeDisplay">00:00</span>
                                 <span id="durationDisplay">42:18</span>
                             </div>
                         </div>
-                        <div class="text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap">
-                            <i class="fas fa-magic text-blue-400 mr-1"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
+                        <button id="openConvertControlsBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-semibold border border-blue-400/40 shadow-md shadow-blue-600/25 transition flex items-center gap-2 shrink-0 cursor-pointer">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <span>Convert</span>
+                        </button>
+                        <div class="hidden lg:flex text-white/60 text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-full whitespace-nowrap items-center">
+                            <i class="fas fa-magic text-blue-400 mr-1.5"></i> <span id="pipelineBadge">Starlight Mini + Nyx</span>
                         </div>
                     </div>
                 </div>
@@ -364,7 +411,7 @@
                     <div class="flex items-center gap-2">
                         <span class="text-sm font-semibold text-white/95">Star Wars Jedi Knight: Dark Forces II — All Cutscenes (1080p AI Upscale)</span>
                     </div>
-                    <div class="flex flex-wrap gap-1.5 text-[11px]">
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                         <span class="bg-white/10 text-white/80 px-2.5 py-0.5 rounded-full">640×300 15fps .smk → 1080p 30fps</span>
                         <span class="bg-blue-500/20 text-blue-300 px-2.5 py-0.5 rounded-full">~35 hrs render</span>
                     </div>
@@ -377,6 +424,173 @@
                 </p>
             </div>
         </main>
+    </div>
+
+    <!-- ================= SDHD CONVERT MODAL / DRAWER ================= -->
+    <div id="convertModalBackdrop" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6">
+        <div id="convertModalPanel" class="w-full max-w-4xl max-h-[92vh] rounded-3xl bg-[#131418] border border-white/15 shadow-2xl flex flex-col overflow-hidden">
+
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-white/[0.03]">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400">
+                        <i class="fas fa-shuffle text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-white">SDHD Pipeline Converter &amp; Command Builder</h3>
+                        <p class="text-xs text-white/55">Legacy .smk / .bik / BINK / DVD → Starlight Mini 2× → Proteus / Chronos Fast / Nyx → Remake Master</p>
+                    </div>
+                </div>
+                <button id="closeConvertModalBtn" type="button" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-white/70 hover:text-white transition cursor-pointer" aria-label="Close converter">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 overflow-y-auto custom-scroll space-y-6">
+
+                <!-- Active Clip / Target Context Banner -->
+                <div class="rounded-2xl bg-blue-500/10 border border-blue-400/25 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fas fa-film text-blue-400"></i>
+                        <span class="text-white/75">Active Source / Scene:</span>
+                        <span id="convertActiveClipName" class="font-semibold text-blue-200">01. Nar Shaddaa Cantina — Kyle &amp; 8t88</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-white/60">
+                        <span>Playhead:</span>
+                        <span id="convertPlayheadTime" class="font-mono text-white/90">00:00</span>
+                    </div>
+                </div>
+
+                <!-- Conversion Configuration Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Source Format -->
+                    <div class="space-y-2">
+                        <label for="convertSourceFormat" class="block text-xs font-medium text-white/75">
+                            <i class="fas fa-file-video text-blue-400 mr-1.5"></i>Source Format
+                        </label>
+                        <select id="convertSourceFormat" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
+                            <option value="smk" selected>Smacker (.smk) — 640×300 15fps</option>
+                            <option value="bik">Bink Video (.bik / RAD)</option>
+                            <option value="dvd">DVD / PS1 / PS2 / Wii Capture</option>
+                            <option value="mp4">Modern MP4 / H.264 / ProRes</option>
+                        </select>
+                    </div>
+
+                    <!-- Pipeline Pass Stage -->
+                    <div class="space-y-2">
+                        <label for="convertPassStage" class="block text-xs font-medium text-white/75">
+                            <i class="fas fa-layer-group text-blue-400 mr-1.5"></i>Pipeline Stage
+                        </label>
+                        <select id="convertPassStage" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
+                            <option value="pre_ingest">Pre-Pass: Legacy → Clean Intermediate</option>
+                            <option value="pass1_starlight" selected>Pass 1: Starlight Mini (2× Base)</option>
+                            <option value="pass2_polish">Pass 2: Proteus + Chronos + Nyx</option>
+                            <option value="remake_export">Final: Remake Master / .bik / .smk</option>
+                        </select>
+                    </div>
+
+                    <!-- Target Resolution -->
+                    <div class="space-y-2">
+                        <label for="convertTargetRes" class="block text-xs font-medium text-white/75">
+                            <i class="fas fa-expand text-blue-400 mr-1.5"></i>Target Resolution
+                        </label>
+                        <select id="convertTargetRes" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
+                            <option value="1080p" selected>1080p (1920 × 1080)</option>
+                            <option value="2K">2K (2560 × 1440)</option>
+                            <option value="4K">4K (3840 × 2160)</option>
+                        </select>
+                    </div>
+
+                    <!-- Target Frame Rate -->
+                    <div class="space-y-2">
+                        <label for="convertTargetFps" class="block text-xs font-medium text-white/75">
+                            <i class="fas fa-gauge-high text-blue-400 mr-1.5"></i>Target Frame Rate
+                        </label>
+                        <select id="convertTargetFps" class="w-full bg-white/5 border border-white/15 rounded-2xl px-3.5 py-2.5 text-sm text-white outline-none focus:border-blue-400">
+                            <option value="30" selected>30 fps (Chronos Fast 2×)</option>
+                            <option value="60">60 fps (Smooth Remake)</option>
+                            <option value="native">Keep Source / Native</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Two-Pass SDHD Workflow Summary Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                        <div class="text-blue-400 font-semibold mb-0.5">0. Ingest</div>
+                        <div class="text-white/75">.smk / .bik / DVD → ProRes 422 HQ</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                        <div class="text-blue-400 font-semibold mb-0.5">1. Starlight Mini</div>
+                        <div class="text-white/75">2× temporal AI upscale (no stacked filters)</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                        <div class="text-blue-400 font-semibold mb-0.5">2. Pass 2 Polish</div>
+                        <div class="text-white/75">Proteus + Chronos Fast + Nyx</div>
+                    </div>
+                    <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-3">
+                        <div class="text-blue-400 font-semibold mb-0.5">3. igiteam Remake</div>
+                        <div class="text-white/75">Master + Resolve + .bik/.smk sync</div>
+                    </div>
+                </div>
+
+                <!-- Generated Command Block -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-white/85">
+                            <i class="fas fa-terminal text-blue-400 mr-1.5"></i>Generated SDHD Conversion &amp; Pipeline Command
+                        </span>
+                        <div class="flex items-center gap-2">
+                            <span id="copyStatusBadge" class="text-[11px] text-emerald-400 hidden">
+                                <i class="fas fa-check mr-1"></i>Copied!
+                            </span>
+                            <button id="copyCommandBtn" type="button" class="px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-medium text-white transition cursor-pointer flex items-center gap-1.5">
+                                <i class="far fa-copy"></i>
+                                <span>Copy Command</span>
+                            </button>
+                        </div>
+                    </div>
+                    <pre id="generatedCommandBlock" class="selectable-text w-full rounded-2xl bg-black/80 border border-white/15 p-4 text-xs font-mono text-blue-200 overflow-x-auto leading-relaxed custom-scroll"></pre>
+                </div>
+
+                <!-- Simulated Conversion Progress & Live Log -->
+                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-xs font-semibold text-white/90">Simulated Local Conversion &amp; Pipeline Runner</div>
+                            <div id="simStatusLabel" class="text-[11px] text-white/55">Ready — RTX 5090 (32GB) / Local Workstation Profile</div>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="runSimConvertBtn" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fas fa-play"></i>
+                                <span>Run Conversion</span>
+                            </button>
+                            <button id="downloadRecipeBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-medium transition cursor-pointer flex items-center gap-1.5">
+                                <i class="fas fa-download"></i>
+                                <span>Export Log &amp; Recipe</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between text-[11px] text-white/60 font-mono">
+                            <span id="simStepText">Idle</span>
+                            <span id="simPercentText">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                            <div id="simProgressBar" class="h-full w-0 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 transition-all duration-150 rounded-full"></div>
+                        </div>
+                    </div>
+
+                    <!-- Console Log Output -->
+                    <div id="simLogBox" class="selectable-text h-36 overflow-y-auto custom-scroll rounded-xl bg-black/75 border border-white/10 p-3 font-mono text-[11px] text-white/75 space-y-1">
+                        <div class="text-white/40">[SDHD] Converter ready. Select source format, pass stage, target resolution, and frame rate.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -410,6 +624,28 @@
             const loadNewVideoBtn = document.getElementById('loadNewVideoBtn');
             const resetDemoBtn = document.getElementById('resetDemoBtn');
 
+            // Convert Modal & Controls
+            const openConvertTopBtn = document.getElementById('openConvertTopBtn');
+            const openConvertControlsBtn = document.getElementById('openConvertControlsBtn');
+            const convertModalBackdrop = document.getElementById('convertModalBackdrop');
+            const closeConvertModalBtn = document.getElementById('closeConvertModalBtn');
+            const convertActiveClipName = document.getElementById('convertActiveClipName');
+            const convertPlayheadTime = document.getElementById('convertPlayheadTime');
+            const convertSourceFormat = document.getElementById('convertSourceFormat');
+            const convertPassStage = document.getElementById('convertPassStage');
+            const convertTargetRes = document.getElementById('convertTargetRes');
+            const convertTargetFps = document.getElementById('convertTargetFps');
+            const generatedCommandBlock = document.getElementById('generatedCommandBlock');
+            const copyCommandBtn = document.getElementById('copyCommandBtn');
+            const copyStatusBadge = document.getElementById('copyStatusBadge');
+            const runSimConvertBtn = document.getElementById('runSimConvertBtn');
+            const downloadRecipeBtn = document.getElementById('downloadRecipeBtn');
+            const simStatusLabel = document.getElementById('simStatusLabel');
+            const simStepText = document.getElementById('simStepText');
+            const simPercentText = document.getElementById('simPercentText');
+            const simProgressBar = document.getElementById('simProgressBar');
+            const simLogBox = document.getElementById('simLogBox');
+
             // State
             let usingCustomVideo = false;
             let currentMode = 'Precise';
@@ -417,6 +653,8 @@
             let isPlaying = true;
             let animationId = null;
             let currentFilmstripFrames = [];
+            let simTimer = null;
+            let isSimRunning = false;
 
             // Default showcase timeline state (42m 18s total cutscene reel)
             const DEFAULT_DURATION = 42 * 60 + 18; // 2538 seconds
@@ -459,7 +697,7 @@
             }
             initCollapsiblePanels();
 
-            // Update indicators
+            // Update indicators and sync modal defaults
             function syncSidebarIndicators() {
                 const res = resolutionSelect.value;
                 upscaleIndicator.innerText = `640×300 → ${res}`;
@@ -481,6 +719,12 @@
                     video.classList.toggle('mode-precise', currentMode === 'Precise');
                     video.classList.toggle('mode-creative', currentMode === 'Creative');
                 }
+
+                // Keep convert target resolution synced if modal isn't mid-edit
+                if (convertTargetRes && !convertModalBackdrop.classList.contains('flex')) {
+                    convertTargetRes.value = res;
+                }
+                buildConversionCommand();
             }
 
             resolutionSelect.addEventListener('change', syncSidebarIndicators);
@@ -574,13 +818,11 @@
                 // Subtle 640x300 -> 1080p split comparison guide line in main view
                 if (!isThumb) {
                     const splitX = w * (0.5 + 0.18 * Math.sin(timeSec * 0.35));
-                    // Left side subtle 90s scanlines representing 640x300 .smk source
                     ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
                     for (let y = 0; y < h; y += 4) {
                         ctx.fillRect(0, y, splitX, 1.5);
                     }
 
-                    // Divider line
                     ctx.strokeStyle = 'rgba(255,255,255,0.35)';
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
@@ -588,7 +830,6 @@
                     ctx.lineTo(splitX, h);
                     ctx.stroke();
 
-                    // Labels on stage
                     ctx.font = '600 13px ui-sans-serif, system-ui, sans-serif';
                     ctx.fillStyle = 'rgba(255,255,255,0.65)';
                     ctx.fillText('ORIGINAL .SMK (640×300 • 15fps)', 24, h - 24);
@@ -598,7 +839,6 @@
                     const metrics = ctx.measureText(rightLabel);
                     ctx.fillText(rightLabel, w - metrics.width - 24, h - 24);
 
-                    // Center cutscene title card
                     ctx.textAlign = 'center';
                     ctx.fillStyle = 'rgba(255,255,255,0.92)';
                     ctx.font = '600 22px ui-sans-serif, system-ui, sans-serif';
@@ -606,7 +846,7 @@
 
                     ctx.fillStyle = 'rgba(255,255,255,0.55)';
                     ctx.font = '400 14px ui-sans-serif, system-ui, sans-serif';
-                    ctx.fillText(`Dark Forces II: Jedi Knight • ${scene.side} Side Cutscene Reel • Alpha ${ (0.85 + pulse * 0.15).toFixed(2) }`, w / 2, h / 2 + 20);
+                    ctx.fillText(`Dark Forces II: Jedi Knight • ${scene.side} Side Cutscene Reel • Alpha ${(0.85 + pulse * 0.15).toFixed(2)}`, w / 2, h / 2 + 20);
                     ctx.textAlign = 'left';
                 }
             }
@@ -654,7 +894,7 @@
             function updateDefaultDemoFrame(dt) {
                 const totalDur = getActiveDefaultDuration();
                 if (isPlaying) {
-                    demoCurrentTime += dt * 12; // gentle showcase scrub speed
+                    demoCurrentTime += dt * 12;
                     if (demoCurrentTime >= totalDur) demoCurrentTime = 0;
                 }
                 const { scene } = getSceneForTime(demoCurrentTime, totalDur);
@@ -909,12 +1149,21 @@
             }
             makeScrollableDrag(filmstripContainer);
 
+            function appendSimLog(msg, colorClass = 'text-white/75') {
+                const line = document.createElement('div');
+                line.className = colorClass;
+                const stamp = new Date().toLocaleTimeString([], { hour12: false });
+                line.textContent = `[${stamp}] ${msg}`;
+                simLogBox.appendChild(line);
+                simLogBox.scrollTop = simLogBox.scrollHeight;
+            }
+
             // Load user video file
             let isLoadingVideo = false;
             async function loadVideo(file) {
                 if (isLoadingVideo) return;
                 if (!file.type.startsWith('video/')) {
-                    alert('Please select a valid video file');
+                    appendSimLog('Rejected non-video file selection.', 'text-amber-400');
                     return;
                 }
                 isLoadingVideo = true;
@@ -942,7 +1191,7 @@
 
                 video.addEventListener('error', () => {
                     isLoadingVideo = false;
-                    alert('Error loading video');
+                    appendSimLog('Error loading local video file.', 'text-rose-400');
                 }, { once: true });
             }
 
@@ -959,6 +1208,187 @@
                 syncSidebarIndicators();
                 buildDefaultDemoFilmstrip();
             }
+
+            // ---------- SDHD CONVERSION MODAL & COMMAND BUILDER ----------
+            function getResolutionDims(res) {
+                if (res === '4K') return '3840:2160';
+                if (res === '2K') return '2560:1440';
+                return '1920:1080';
+            }
+
+            function buildConversionCommand() {
+                if (!generatedCommandBlock) return;
+                const srcFmt = convertSourceFormat.value;
+                const stage = convertPassStage.value;
+                const res = convertTargetRes.value;
+                const fps = convertTargetFps.value;
+                const dims = getResolutionDims(res);
+                const model = modelSelect.value;
+                const denoise = denoiseSelect.value;
+                const clipSlug = (activeSceneLabel.innerText || 'df2_cutscene')
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '_')
+                    .replace(/^_|_$/g, '') || 'df2_cutscene';
+
+                const fpsFlag = fps === 'native' ? '' : ` -r ${fps}`;
+
+                if (stage === 'pre_ingest') {
+                    if (srcFmt === 'bik') {
+                        generatedCommandBlock.textContent =
+`# Step 0A — RAD Bink / Legacy Game Decode & Frame-Accurate Intermediate
+radvideo64.exe decode "${clipSlug}.bik" "${clipSlug}_raw.avi"
+ffmpeg -y -i "${clipSlug}_raw.avi" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
+                    } else if (srcFmt === 'dvd') {
+                        generatedCommandBlock.textContent =
+`# Step 0A — DVD / PS1 / PS2 / Wii Capture Deinterlace & Lossless Intermediate
+ffmpeg -y -i "${clipSlug}_capture.mkv" -vf "yadif=mode=1:parity=auto:deint=1,setsar=1" -c:v prores_ks -profile:v 3 -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
+                    } else {
+                        generatedCommandBlock.textContent =
+`# Step 0A — Legacy .smk (640x300 15fps) -> Frame-Accurate Intermediate
+ffmpeg -y -i "${clipSlug}.${srcFmt}" -vf "setsar=1" -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le "${clipSlug}_00_intermediate.mov"`;
+                    }
+                } else if (stage === 'pass1_starlight') {
+                    generatedCommandBlock.textContent =
+`# Step 1 (Pass 1) — ${model} 2x Base Upscale (No Stacked Filters; 10GB+ / 16GB+ VRAM)
+# Run in Topaz Video AI / Video Pro (${currentMode} mode) using intermediate input:
+#   Input:  ${clipSlug}_00_intermediate.mov  ->  Output: ${clipSlug}_01_starlight2x.mov
+# Follow with clean scale to ${res} (${dims.replace(':', 'x')}) if needed:
+ffmpeg -y -i "${clipSlug}_01_starlight2x.mov" -vf "scale=${dims}:flags=lanczos" -c:v prores_ks -profile:v 2 -c:a copy "${clipSlug}_01_${res.toLowerCase()}.mov"`;
+                } else if (stage === 'pass2_polish') {
+                    const denoiseNote = denoise === 'Off' ? 'Denoise Disabled' : `${denoise} Denoise Pass`;
+                    generatedCommandBlock.textContent =
+`# Step 2 (Pass 2A/2B/2C) — Proteus Scale + Chronos Fast (${fps === 'native' ? 'Native' : fps + 'fps'}) + ${denoiseNote}
+# 1) Upscale/refine to ${res} (${dims.replace(':', 'x')}) via Proteus (or Iris/Artemis) + ${denoiseNote}
+# 2) Frame interpolation via Chronos Fast (${fps === 'native' ? 'keep rate' : '15fps -> ' + fps + 'fps'})
+ffmpeg -y -i "${clipSlug}_01_starlight2x.mov" -vf "scale=${dims}:flags=lanczos${fps !== 'native' ? ',fps=' + fps : ''}" -c:v prores_ks -profile:v 3 -c:a pcm_s24le "${clipSlug}_02_pass2_${res.toLowerCase()}.mov"`;
+                } else {
+                    generatedCommandBlock.textContent =
+`# Step 3 — Remake Master Delivery & Legacy Game Format Export (${res} @ ${fps === 'native' ? 'native' : fps + 'fps'})
+ffmpeg -y -i "${clipSlug}_02_pass2_${res.toLowerCase()}.mov" -c:v libx264 -crf 17 -preset slow -pix_fmt yuv420p -c:a aac -b:a 320k "${clipSlug}_remake_master_${res.toLowerCase()}.mp4"
+# Optional RAD / BINK or Smacker (.smk) re-encode for legacy engine integration:
+# radvideo64.exe compress "${clipSlug}_remake_master_${res.toLowerCase()}.mp4" "${clipSlug}_hd.bik" /#100`;
+                }
+            }
+
+            function openConvertModal() {
+                convertActiveClipName.textContent = activeSceneLabel.textContent || 'Dark Forces II Cutscene';
+                convertPlayheadTime.textContent = currentTimeSpan.textContent || '00:00';
+                buildConversionCommand();
+                convertModalBackdrop.classList.remove('hidden');
+                convertModalBackdrop.classList.add('flex');
+            }
+
+            function closeConvertModal() {
+                convertModalBackdrop.classList.add('hidden');
+                convertModalBackdrop.classList.remove('flex');
+            }
+
+            openConvertTopBtn?.addEventListener('click', openConvertModal);
+            openConvertControlsBtn?.addEventListener('click', openConvertModal);
+            closeConvertModalBtn?.addEventListener('click', closeConvertModal);
+            convertModalBackdrop?.addEventListener('click', (e) => {
+                if (e.target === convertModalBackdrop) closeConvertModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !convertModalBackdrop.classList.contains('hidden')) {
+                    closeConvertModal();
+                }
+            });
+
+            [convertSourceFormat, convertPassStage, convertTargetRes, convertTargetFps].forEach(el => {
+                el?.addEventListener('change', buildConversionCommand);
+            });
+
+            // Copy command using execCommand fallback safe in iFrames
+            copyCommandBtn?.addEventListener('click', () => {
+                const text = generatedCommandBlock.textContent || '';
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try {
+                    document.execCommand('copy');
+                    copyStatusBadge.classList.remove('hidden');
+                    setTimeout(() => copyStatusBadge.classList.add('hidden'), 1800);
+                } catch (err) {
+                    appendSimLog('Clipboard copy fallback failed; select and copy manually.', 'text-amber-400');
+                }
+                document.body.removeChild(ta);
+            });
+
+            // Simulated conversion runner
+            runSimConvertBtn?.addEventListener('click', () => {
+                if (isSimRunning) return;
+                isSimRunning = true;
+                runSimConvertBtn.disabled = true;
+                runSimConvertBtn.classList.add('opacity-60');
+
+                const steps = [
+                    { pct: 12, step: '0. Demux & Intermediate Prep', log: `Reading ${convertSourceFormat.value.toUpperCase()} source for "${convertActiveClipName.textContent}"...` },
+                    { pct: 38, step: '1. Starlight Mini Temporal Pass', log: `Running ${modelSelect.value} (${currentMode}) 2× temporal frame coherence pass...` },
+                    { pct: 68, step: '2. Proteus + Chronos Fast + Nyx', log: `Applying ${convertTargetRes.value} scaling, ${convertTargetFps.value}fps interpolation & ${denoiseSelect.value} cleanup...` },
+                    { pct: 90, step: '3. Audio Sync & Master Mux', log: `Verifying A/V sync at playhead ${convertPlayheadTime.textContent} and packaging master...` },
+                    { pct: 100, step: 'Completed (Simulated)', log: `Finished SDHD conversion recipe for ${convertTargetRes.value} @ ${convertTargetFps.value}fps.` }
+                ];
+
+                let idx = 0;
+                simProgressBar.style.width = '0%';
+                simPercentText.textContent = '0%';
+                simStatusLabel.textContent = 'Simulating local workstation conversion...';
+
+                if (simTimer) clearInterval(simTimer);
+                simTimer = setInterval(() => {
+                    const current = steps[idx];
+                    simProgressBar.style.width = `${current.pct}%`;
+                    simPercentText.textContent = `${current.pct}%`;
+                    simStepText.textContent = current.step;
+                    appendSimLog(current.log, idx === steps.length - 1 ? 'text-emerald-400' : 'text-white/80');
+                    idx++;
+                    if (idx >= steps.length) {
+                        clearInterval(simTimer);
+                        simTimer = null;
+                        isSimRunning = false;
+                        runSimConvertBtn.disabled = false;
+                        runSimConvertBtn.classList.remove('opacity-60');
+                        simStatusLabel.textContent = 'Simulation complete — Ready to export recipe & log';
+                    }
+                }, 550);
+            });
+
+            // Download conversion recipe & log file
+            downloadRecipeBtn?.addEventListener('click', () => {
+                const logLines = Array.from(simLogBox.children).map(d => d.textContent).join('\n');
+                const content = [
+                    '=== ASTRA / SDHD CONVERSION RECIPE & LOG ===',
+                    `Scene / Source: ${convertActiveClipName.textContent}`,
+                    `Source Format: ${convertSourceFormat.value}`,
+                    `Pipeline Stage: ${convertPassStage.value}`,
+                    `Target Resolution: ${convertTargetRes.value}`,
+                    `Target Frame Rate: ${convertTargetFps.value}`,
+                    `Primary Model: ${modelSelect.value} (${currentMode})`,
+                    `Secondary Denoise: ${denoiseSelect.value}`,
+                    '',
+                    '--- COMMAND ---',
+                    generatedCommandBlock.textContent || '',
+                    '',
+                    '--- LOG ---',
+                    logLines
+                ].join('\n');
+
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `sdhd-convert-recipe-${convertTargetRes.value.toLowerCase()}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                appendSimLog('Exported conversion recipe & log file.', 'text-blue-300');
+            });
 
             // Drag and drop + file upload
             function setupUpload() {
@@ -990,6 +1420,7 @@
 
             window.addEventListener('beforeunload', () => {
                 if (video.src && video.src.startsWith('blob:')) URL.revokeObjectURL(video.src);
+                if (simTimer) clearInterval(simTimer);
             });
         })();
     </script>
