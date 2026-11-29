@@ -1,4 +1,4 @@
-![Starlight Mini Header](https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/image.jpg)
+[![Starlight Mini Header](https://raw.githubusercontent.com/igiteam/sdhd/refs/heads/main/image.jpg)](https://sdhd.macosxjs.com)
 
 # Topaz Starlight Mini — Upscaling Workflow, Benchmarks & PC Build Guide
 
